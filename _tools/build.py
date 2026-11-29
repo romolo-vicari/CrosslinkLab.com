@@ -153,7 +153,7 @@ for oid,title,intro,fl in O:
 <div class="ort-cols">
 <div><h3>Aus dem Radar ({len(ents)})</h3><ul class="ort-list">{li}</ul></div>
 <div><h3>Projektideen an diesem Ort</h3><ul class="ort-list">{pj}</ul>
-<p style="margin-top:20px"><a class="btn btn-ghost" href="mailto:info@silent-mode.com?subject=Pilotstandort%20{esc(title).replace(' ','%20')}">Diesen Ort als Pilotstandort anbieten</a></p></div>
+<p style="margin-top:20px"><a class="btn btn-ghost" href="mailto:info@crosslinklab.com?subject=Pilotstandort%20{esc(title).replace(' ','%20')}">Diesen Ort als Pilotstandort anbieten</a></p></div>
 </div>
 </section>
 '''
@@ -432,7 +432,7 @@ ueber=uh+'''<main id="inhalt">
 <div class="wrap">
 <h2 style="margin-bottom:12px">Sprechen Sie uns an</h2>
 <p class="muted" style="margin:0 0 8px;font-size:16px;max-width:640px">Sie haben eine Idee an der Schnittstelle zweier Felder, einen möglichen Pilotstandort oder Forschungsergebnisse, die in die Praxis sollen?</p>
-<div class="contact"><span>Kontakt:</span><b>info@silent-mode.com</b><button type="button" data-copy="info@silent-mode.com">Adresse kopieren</button></div>
+<div class="contact"><span>Kontakt:</span><b>info@crosslinklab.com</b><button type="button" data-copy="info@crosslinklab.com">Adresse kopieren</button></div>
 </div>
 </section>
 </main>
@@ -520,8 +520,8 @@ ideen=ih+f'''<main id="inhalt">
 <div class="ik-block"><h2>Verwandte Projektideen &amp; Orte</h2><ul id="ik-proj" class="ort-list"></ul></div>
 <div class="ik-cta">
 <div><strong>Vertiefte Recherche anfordern</strong><p>Wir lassen KI-Agenten aktuelle Publikationen, forschende Institutionen und passende Förderprogramme zu Ihrer Idee suchen, prüfen die Ergebnisse und melden uns mit einem Steckbrief.</p></div>
-<div class="btns"><a id="ik-send" class="btn btn-mint" href="mailto:info@silent-mode.com">Idee per E-Mail einreichen</a><button type="button" id="ik-copy" class="btn btn-ghost" style="color:#F3F4EF;border-color:#F3F4EF">Text kopieren</button></div>
-<p class="ik-note" style="color:#A8B2AC">E-Mail-Programm öffnet sich nicht? Kopieren Sie den Text und senden Sie ihn an info@silent-mode.com.</p>
+<div class="btns"><a id="ik-send" class="btn btn-mint" href="mailto:info@crosslinklab.com">Idee per E-Mail einreichen</a><button type="button" id="ik-copy" class="btn btn-ghost" style="color:#F3F4EF;border-color:#F3F4EF">Text kopieren</button></div>
+<p class="ik-note" style="color:#A8B2AC">E-Mail-Programm öffnet sich nicht? Kopieren Sie den Text und senden Sie ihn an info@crosslinklab.com.</p>
 </div>
 </div>
 </div>
