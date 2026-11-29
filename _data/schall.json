@@ -1,0 +1,201 @@
+[
+  {
+    "feld": "schall",
+    "typ": "Regulierung",
+    "titel": "BEG-Förderung seit 2026: Wärmepumpen 10 dB unter EU-Schallgrenze",
+    "text": "Seit Anfang 2026 erhalten Luft-Wasser-Wärmepumpen nur noch BEG-Zuschüsse, wenn die Außeneinheit mindestens 10 dB unter dem Ökodesign-Grenzwert liegt, statt bisher 5 dB. Maßgeblich ist die Schallleistung; nicht geförderte Geräte bleiben zulässig.",
+    "trl": "9",
+    "quelle": "ingenieur.de (VDI Verlag)",
+    "url": "https://www.ingenieur.de/fachmedien/laermbekaempfung/waermepumpen-laerm-warum-2026-viele-geraete-leiser-sein-muessen/",
+    "datum": "Juli 2026",
+    "synergie": "Idee: Schallhauben mit strömungsoptimierten Kulissen könnten lautere, aber effizientere Großgeräte förderfähig aufstellbar machen, ohne die Kühl- bzw. Heizleistung durch Druckverlust zu schmälern.",
+    "synergie_feld": "kuehl",
+    "region": "europa",
+    "en": {
+      "titel": "BEG funding since 2026: heat pumps 10 dB below the EU noise limit",
+      "text": "Since early 2026, air-to-water heat pumps only receive BEG subsidies in Germany if the outdoor unit is at least 10 dB below the ecodesign limit, instead of 5 dB previously. Sound power is decisive; non-subsidised units remain permitted.",
+      "synergie": "Idea: Acoustic enclosures with flow-optimised splitters could make louder but more efficient large units eligible for funding without reducing cooling or heating capacity through pressure loss."
+    }
+  },
+  {
+    "feld": "schall",
+    "typ": "Regulierung",
+    "titel": "EU-Konsultation: Neues Energielabel für Heizgeräte mit Lärmskala",
+    "text": "Die EU-Kommission hat Entwürfe zu Ökodesign und Energielabel für Raum- und Wasserheizer samt hydraulischer Wärmepumpen zur Konsultation gestellt. Geplant sind eine A–G-Skala, neue Schallprüfverfahren und eine Geräuschskala auf dem Label.",
+    "trl": "8–9",
+    "quelle": "Europäische Kommission, GD Energie",
+    "url": "https://energy.ec.europa.eu/news/ecodesign-and-energy-labelling-commission-consults-revised-rules-space-and-water-heaters-2025-12-01_en",
+    "datum": "Dezember 2025",
+    "synergie": "Idee: Wenn Schall auf dem Label sichtbar wird, lohnt sich die gemeinsame Optimierung von Lärm und Effizienz, etwa durch adiabatische Vorkühlung, die Lüfterdrehzahlen und damit Geräusche senkt.",
+    "synergie_feld": "kuehl",
+    "region": "europa",
+    "en": {
+      "titel": "EU consultation: new energy label for heaters with a noise scale",
+      "text": "The European Commission has put drafts on ecodesign and energy labelling for space and water heaters, including hydronic heat pumps, out for consultation. Planned are an A–G scale, new noise test methods and a noise scale on the label.",
+      "synergie": "Idea: Once noise is visible on the label, optimising noise and efficiency together pays off – for example through adiabatic pre-cooling, which lowers fan speeds and thus noise."
+    }
+  },
+  {
+    "feld": "schall",
+    "typ": "Studie",
+    "titel": "Metamaterialien gegen tieffrequenten Lärm in Wärmepumpen-Lüftungskanälen",
+    "text": "Forschende der Uni Bologna bewerten Resonatoren, mikroperforierte Platten, Membranabsorber und Interferenzstrukturen für Kanäle von Wohnungs-Wärmepumpen. Da Luftströmung die Wirkung verschiebt, fordern sie gekoppelte Akustik-Strömungs-Simulationen.",
+    "trl": "2–4",
+    "quelle": "Universität Bologna, Forum Acusticum 2026 (Graz)",
+    "url": "https://dael.euracoustics.org/confs/fa2026/data/articles/000221.pdf",
+    "datum": "September 2026",
+    "synergie": "Idee: Dieselben auf Strömung abgestimmten Resonatoren könnten in Luftkanälen von Direct-Air-Capture-Anlagen eingesetzt werden, deren große Ventilatoren ebenfalls tonalen Lärm erzeugen.",
+    "synergie_feld": "co2",
+    "region": "europa",
+    "en": {
+      "titel": "Metamaterials against low-frequency noise in heat pump ducts",
+      "text": "Researchers at the University of Bologna assess resonators, micro-perforated panels, membrane absorbers and interference structures for ducts of residential heat pumps. Because airflow shifts their effect, they call for coupled acoustic–flow simulations.",
+      "synergie": "Idea: The same flow-tuned resonators could be used in the air ducts of direct air capture plants, whose large fans also produce tonal noise."
+    }
+  },
+  {
+    "feld": "schall",
+    "typ": "Material",
+    "titel": "Myzel-Verbundplatten aus Agrarabfällen als Breitband-Schallabsorber",
+    "text": "Ein EPFL-Team lässt Pilzmyzel Agrar- und Industrieabfälle zu Akustikplatten binden, die in 3D-gedruckten Formen mit Helmholtz-Lochmustern wachsen. Die Platten absorbieren vor allem tiefe bis mittlere Frequenzen besser und sind biologisch abbaubar.",
+    "trl": "3–4",
+    "quelle": "EPFL / Materials & Design (Bd. 250)",
+    "url": "https://doaj.org/article/bb998c0e1f7646ed99ebed5c9268aadd",
+    "datum": "Februar 2025",
+    "synergie": "Idee: Ausgediente Myzel-Absorber könnten als organisches Material zur Bodenverbesserung oder in biologisch abbaubaren Erosionsschutzmatten weiterverwendet werden.",
+    "synergie_feld": "boden",
+    "region": "europa",
+    "en": {
+      "titel": "Mycelium composite panels from agricultural waste as broadband absorbers",
+      "text": "An EPFL team lets fungal mycelium bind agricultural and industrial waste into acoustic panels grown in 3D-printed moulds with Helmholtz hole patterns. The panels absorb low to mid frequencies better and are biodegradable.",
+      "synergie": "Idea: Spent mycelium absorbers could be reused as organic material for soil improvement or in biodegradable erosion control mats."
+    }
+  },
+  {
+    "feld": "schall",
+    "typ": "KI",
+    "titel": "Transfer Learning sagt tonalen Lärm von VRF-Außengeräten voraus",
+    "text": "Midea-Forschende prognostizieren die zweite Verdichter-Harmonische eines VRF-Außengeräts aus Vibrations- und Temperatursignalen per domäneninvariantem PLS. Das Modell bleibt auch unter unbekannten Betriebszuständen deutlich genauer als klassisches PLS.",
+    "trl": "3–5",
+    "quelle": "Midea Group Corporate Research Center (arXiv)",
+    "url": "https://arxiv.org/pdf/2605.00895",
+    "datum": "Mai 2026",
+    "synergie": "Idee: Dieselben Sensordaten könnten parallel die Kälteleistung überwachen, sodass ein Modell Lärm und Effizienz einer Kälteanlage gemeinsam im Betrieb regelt.",
+    "synergie_feld": "kuehl",
+    "region": "asien-pazifik",
+    "en": {
+      "titel": "Transfer learning predicts tonal noise of VRF outdoor units",
+      "text": "Midea researchers predict the second compressor harmonic of a VRF outdoor unit from vibration and temperature signals using domain-invariant PLS. The model stays clearly more accurate than classic PLS, even under unknown operating conditions.",
+      "synergie": "Idea: The same sensor data could monitor cooling capacity in parallel, so that one model controls the noise and efficiency of a chiller together during operation."
+    }
+  },
+  {
+    "feld": "schall",
+    "typ": "Studie",
+    "titel": "Salford: Wahrnehmung von Wärmepumpenlärm hängt an Tonalität und Umfeld",
+    "text": "Das Akustik-Team der Universität Salford zeigt, dass Holzzäune hohe Lüftergeräusche dämpfen, tiefe Verdichtertöne aber durchlassen und so die Tonalität verstärken. A-bewertete Pegel allein bilden die Belästigung laut den Forschenden nicht vollständig ab.",
+    "trl": "5–6",
+    "quelle": "University of Salford, Acoustics Research Centre (Heat Pumps Today)",
+    "url": "https://acoustics.salford.ac.uk/wp-content/uploads/sites/122/2026/03/Heat-Pumps-Today-FebMar-2026.pdf",
+    "datum": "Februar/März 2026",
+    "synergie": "Idee: Bepflanzte Erdwälle oder begrünte Geotextil-Barrieren könnten als Schallschirm mit höherer Masse auch tiefe Frequenzen besser abschirmen und zugleich Hänge gegen Erosion sichern.",
+    "synergie_feld": "boden",
+    "region": "europa",
+    "en": {
+      "titel": "Salford: perception of heat pump noise depends on tonality and setting",
+      "text": "The acoustics team at the University of Salford shows that wooden fences damp high fan noise but let low compressor tones through, thereby increasing tonality. According to the researchers, A-weighted levels alone do not fully capture annoyance.",
+      "synergie": "Idea: Planted earth berms or vegetated geotextile barriers could act as heavier noise screens that also block low frequencies better while securing slopes against erosion."
+    }
+  },
+  {
+    "feld": "schall",
+    "typ": "Konzept",
+    "titel": "Batteriespeicher (BESS): Lärm durch Kühlung früh einplanen",
+    "text": "Bei großen Batteriespeichern dominieren Lüfter, Pumpen, Wechselrichter und Trafos das Geräusch, oft tonal und nachts am stärksten. Empfohlen werden geregelte Lüfterdrehzahlen, Flüssigkühlung, dichte Gehäuse, Schallwände und frühe Lärmmodellierung.",
+    "trl": "7–9",
+    "quelle": "Solar Power World",
+    "url": "https://www.solarpowerworldonline.com/2025/10/cutting-through-the-noise-designing-utility-scale-batteries-for-community-acceptance/",
+    "datum": "Oktober 2025",
+    "synergie": "Idee: Eine Einhausung, die Schalldämmung und adiabatische Vorkühlung kombiniert, könnte den Lüfterbedarf und damit den Lärm von BESS-Containern zugleich reduzieren.",
+    "synergie_feld": "kuehl",
+    "region": "nordamerika",
+    "en": {
+      "titel": "Battery storage (BESS): plan for cooling noise early",
+      "text": "In large battery storage systems, fans, pumps, inverters and transformers dominate the noise – often tonal and strongest at night. Recommended are controlled fan speeds, liquid cooling, tight enclosures, noise barriers and early noise modelling.",
+      "synergie": "Idea: An enclosure that combines sound insulation with adiabatic pre-cooling could reduce both the fan demand and the noise of BESS containers."
+    }
+  },
+  {
+    "feld": "schall",
+    "typ": "Studie",
+    "titel": "Rechenzentren: Wachsende Anwohnerkritik an Kühl- und Generatorlärm",
+    "text": "Das US-Institut EESI beschreibt Konflikte mit Anwohnern durch Kühler, Notstromdiesel und Lüfter von Rechenzentren; tieffrequente Anteile sind mit üblichen Pegelmessern schwer zu erfassen. Genannt werden Schallschutz, leise Kühlung und bessere Standortwahl.",
+    "trl": "8–9",
+    "quelle": "Environmental and Energy Study Institute (EESI)",
+    "url": "https://www.eesi.org/articles/view/communities-are-raising-noise-pollution-concernsabout-data-centers",
+    "datum": "März 2026",
+    "synergie": "Idee: Die Abwärme leiser, eingehauster Rechenzentrums-Kühler könnte Direct-Air-Capture-Anlagen mit Niedertemperaturwärme für die Sorbens-Regeneration versorgen.",
+    "synergie_feld": "co2",
+    "region": "nordamerika",
+    "en": {
+      "titel": "Data centres: growing community criticism of cooling and generator noise",
+      "text": "The US institute EESI describes conflicts with residents caused by chillers, backup diesel generators and fans at data centres; low-frequency components are hard to capture with standard sound level meters. Noise control, quiet cooling and better site selection are cited.",
+      "synergie": "Idea: The waste heat from quiet, enclosed data centre coolers could supply direct air capture plants with low-temperature heat for sorbent regeneration."
+    }
+  },
+  {
+    "feld": "schall",
+    "typ": "Material",
+    "titel": "ABSORA-Blech HSA3: mikroperforiertes Metall-Metamaterial geht in Serie",
+    "text": "ABSORA hat 1,25 Mio. € eingeworben, um sein patentiertes, mikroperforiertes Blech HSA3 in die Serienfertigung zu bringen. Es absorbiert Schall breitbandig, senkt den Strömungswiderstand und kommt ohne Fasern aus.",
+    "trl": "7–8",
+    "quelle": "Haute Innovation (Fachmagazin)",
+    "url": "https://www.haute-innovation.com/en/magazine/smart-materials-en/__trashed-5/",
+    "datum": "August 2026",
+    "synergie": "Idee: Weil das Blech Schall dämpft und zugleich wenig Strömungswiderstand erzeugt, eignen sich daraus gefertigte Kulissen auch als Verdunstungsfläche zur Vorkühlung der Ansaugluft.",
+    "synergie_feld": "kuehl",
+    "querschnitt": [
+      "Kreislauf"
+    ],
+    "orte_fix": [
+      "dach",
+      "energie",
+      "rechenzentrum"
+    ],
+    "partner": "ABSORA GmbH",
+    "hinweis": "Silent Engineering arbeitet bei Schallhauben mit ABSORA zusammen.",
+    "hinzugefuegt": "2026-11-29",
+    "region": "europa",
+    "en": {
+      "titel": "ABSORA sheet HSA3: micro-perforated metal metamaterial goes into series production",
+      "text": "ABSORA has raised €1.25 million to bring its patented micro-perforated sheet HSA3 into series production. It absorbs sound across a broad band, lowers flow resistance and contains no fibres.",
+      "synergie": "Idea: Because the sheet damps sound while creating little flow resistance, splitters made from it are also suitable as an evaporation surface for pre-cooling intake air."
+    }
+  },
+  {
+    "feld": "schall",
+    "typ": "KI",
+    "titel": "SoundWoodAustria_AI: KI-Werkzeug für Schallschutz im Holzgeschossbau",
+    "text": "Ein österreichisches Projekt entwickelt ein hybrides KI-Modell, das physikalische Kennwerte mit Hunderten Labor- und Baustellenmessungen aus 25 Jahren verknüpft. Ziel ist ein frei zugängliches Tool, das Prognoseabweichungen beim Schallschutz verringert.",
+    "trl": "3–5",
+    "quelle": "FFG Projektdatenbank",
+    "url": "https://projekte.ffg.at/projekt/5145208/pdf",
+    "datum": "März 2026",
+    "synergie": "Idee: Derselbe hybride Ansatz könnte Körperschall-Einträge von Dach-Wärmepumpen und Rückkühlern in Holzdecken vorhersagen und so die Kälteplanung absichern.",
+    "synergie_feld": "kuehl",
+    "querschnitt": [
+      "Sensorik & KI"
+    ],
+    "partner": "Fachverband der Holzindustrie Österreichs",
+    "orte_fix": [
+      "dach"
+    ],
+    "hinzugefuegt": "2026-11-29",
+    "region": "europa",
+    "en": {
+      "titel": "SoundWoodAustria_AI: AI tool for sound insulation in multi-storey timber buildings",
+      "text": "An Austrian project is developing a hybrid AI model that links physical parameters with hundreds of laboratory and on-site measurements from 25 years. The aim is a freely available tool that reduces prediction errors in sound insulation.",
+      "synergie": "Idea: The same hybrid approach could predict structure-borne noise from rooftop heat pumps and dry coolers into timber floors, making cooling design more reliable."
+    }
+  }
+]

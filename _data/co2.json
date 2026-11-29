@@ -1,0 +1,222 @@
+[
+  {
+    "feld": "co2",
+    "typ": "Regulierung",
+    "titel": "EU-CRCF: erste Zertifizierungsmethoden für DACCS, BioCCS und Pflanzenkohle",
+    "text": "Die EU-Kommission hat die ersten freiwilligen Methoden zur Zertifizierung dauerhafter CO₂-Entnahmen nach der CRCF-Verordnung verabschiedet. Sie regeln, was als Tonne Entnahme gilt, wie Dauerhaftigkeit gesichert und Haftung geklärt wird.",
+    "trl": "–",
+    "quelle": "Europäische Kommission, GD Klimapolitik",
+    "url": "https://climate.ec.europa.eu/news-other-reads/news/eu-sets-worlds-first-voluntary-standard-permanent-carbon-removals-2026-02-03_en",
+    "datum": "Februar 2026",
+    "synergie": "Idee: Pflanzenkohle-Projekte, die zugleich Böden stabilisieren und Erosion mindern, könnten über das CRCF zertifizierte Entnahmen als zusätzliche Erlösquelle nutzen.",
+    "synergie_feld": "boden",
+    "region": "europa",
+    "en": {
+      "titel": "EU CRCF: first certification methodologies for DACCS, BioCCS and biochar",
+      "text": "The European Commission has adopted the first voluntary methodologies for certifying permanent carbon removals under the CRCF Regulation. They define what counts as a tonne of removal, how permanence is ensured and how liability is handled.",
+      "synergie": "Idea: Biochar projects that also stabilise soils and reduce erosion could use certified removals under the CRCF as an additional revenue stream."
+    }
+  },
+  {
+    "feld": "co2",
+    "typ": "Studie",
+    "titel": "Rechenzentrums-Abwärme als Energiequelle für Direct Air Capture",
+    "text": "Eine Perspektivstudie argumentiert, dass mit effizienterer Chipkühlung die Abwärme von Rechenzentren wärmer und damit für DAC und thermische Wasseraufbereitung nutzbar wird. Die Autoren schlagen eine neue Kennzahl vor, die Wärmenutzung belohnt.",
+    "trl": "3–5",
+    "quelle": "Energy & Environmental Science (Royal Society of Chemistry)",
+    "url": "https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee02676h",
+    "datum": "August 2025",
+    "synergie": "Idee: Flüssigkeitsgekühlte Server und Wärmepumpen in TGA-Anlagen könnten ihr Temperaturniveau gezielt so auslegen, dass die Abwärme ein DAC-Modul direkt regeneriert.",
+    "synergie_feld": "kuehl",
+    "region": "international",
+    "en": {
+      "titel": "Data centre waste heat as an energy source for direct air capture",
+      "text": "A perspective study argues that more efficient chip cooling makes data centre waste heat warmer and therefore usable for DAC and thermal water treatment. The authors propose a new metric that rewards heat reuse.",
+      "synergie": "Idea: Liquid-cooled servers and heat pumps in building services could set their temperature level so that the waste heat directly regenerates a DAC module."
+    }
+  },
+  {
+    "feld": "co2",
+    "typ": "Material",
+    "titel": "Thermoresponsives Sorbens für DAC mit Regeneration unter 65 °C",
+    "text": "Forschende der HKUST (Guangzhou) entwickelten ein Sorbens aus Cellulose-Nanofasern, PNIPAM und Polyethylenimin, das oberhalb einer Schalttemperatur Wasser flüssig abgibt und CO₂ freisetzt. So lässt es sich mit Niedertemperatur-Abwärme regenerieren.",
+    "trl": "3–4",
+    "quelle": "Energy & Environmental Science / HKUST (Guangzhou)",
+    "url": "https://pubs.rsc.org/en/content/articlehtml/2026/ee/d6ee01563h",
+    "datum": "Juni 2026",
+    "synergie": "Idee: Der Rücklauf von Kälte- und Wärmepumpenanlagen liegt oft im Bereich um 50–65 °C und könnte solche Sorbentien ohne zusätzliche Heizenergie regenerieren.",
+    "synergie_feld": "kuehl",
+    "region": "asien-pazifik",
+    "en": {
+      "titel": "Thermoresponsive sorbent for DAC regenerates below 65 °C",
+      "text": "Researchers at HKUST (Guangzhou) developed a sorbent made of cellulose nanofibres, PNIPAM and polyethyleneimine that releases water in liquid form and frees CO₂ above a switching temperature. This allows regeneration with low-temperature waste heat.",
+      "synergie": "Idea: The return flow of chillers and heat pumps is often around 50–65 °C and could regenerate such sorbents without additional heating energy."
+    }
+  },
+  {
+    "feld": "co2",
+    "typ": "Studie",
+    "titel": "Fünf Jahre Gletschergesteinsmehl auf dem Acker: CO₂-Bindung gemessen",
+    "text": "Ein dänischer Feldversuch zeigt, dass ausgebrachtes Gletschergesteinsmehl zu einem großen Teil verwitterte und zusätzlich der organische Bodenkohlenstoff zunahm. Die Autoren betonen, dass der Verbleib der Alkalinität im Grundwasser noch unsicher ist.",
+    "trl": "5–6",
+    "quelle": "Biogeosciences / Universität Kopenhagen, Yale",
+    "url": "https://bg.copernicus.org/articles/23/7727/2026/",
+    "datum": "November 2026",
+    "synergie": "Idee: Gesteinsmehl könnte in Geotextilien mit IoT-Sensorik eingebettet werden, die gleichzeitig Böden sichern und Verwitterungsparameter wie pH und Feuchte für die CO₂-Bilanz messen.",
+    "synergie_feld": "boden",
+    "region": "europa",
+    "en": {
+      "titel": "Five years of glacial rock flour on farmland: carbon uptake measured",
+      "text": "A Danish field trial shows that a large share of the applied glacial rock flour weathered and that soil organic carbon also increased. The authors stress that the fate of the alkalinity in groundwater is still uncertain.",
+      "synergie": "Idea: Rock flour could be embedded in geotextiles with IoT sensors that secure soils while measuring weathering parameters such as pH and moisture for the carbon balance."
+    }
+  },
+  {
+    "feld": "co2",
+    "typ": "KI",
+    "titel": "Open DAC 2025: KI-Datensatz für die Suche nach MOF-Sorbentien",
+    "text": "Der offene Datensatz ODAC25 enthält Quantenchemie-Rechnungen zur Adsorption von CO₂, Wasser, Stickstoff und Sauerstoff in rund 15.000 MOFs. Darauf trainierte KI-Potenziale sollen geeignete Sorbentien für feuchte Luft schneller finden.",
+    "trl": "2–3",
+    "quelle": "Meta AI Research / arXiv (Open DAC Projekt)",
+    "url": "https://ai.meta.com/research/publications/the-open-dac-2025-dataset-for-sorbent-discovery-in-direct-air-capture/",
+    "datum": "August 2025",
+    "synergie": "Idee: DAC-Anlagen bewegen große Luftmengen mit Ventilatoren, daher sollten Schallschutzhauben mit geringem Druckverlust von Beginn an in die Kontaktor-Auslegung einfließen.",
+    "synergie_feld": "schall",
+    "region": "nordamerika",
+    "en": {
+      "titel": "Open DAC 2025: AI dataset for finding MOF sorbents",
+      "text": "The open ODAC25 dataset contains quantum chemistry calculations on the adsorption of CO₂, water, nitrogen and oxygen in around 15,000 MOFs. AI potentials trained on it are meant to find suitable sorbents for humid air faster.",
+      "synergie": "Idea: DAC plants move large volumes of air with fans, so low-pressure-loss acoustic enclosures should be part of contactor design from the start."
+    }
+  },
+  {
+    "feld": "co2",
+    "typ": "Konzept",
+    "titel": "BECCS Stockholm: Biomasse-Heizkraftwerk wird zur CO₂-Senke",
+    "text": "Die EIB finanziert mit einem Darlehen den Bau einer CO₂-Abscheidung am Biomasse-Heizkraftwerk Värtaverket von Stockholm Exergi. Die Anlage soll künftig bis zu 800.000 t CO₂ pro Jahr abscheiden und ab 2028 voll in Betrieb sein.",
+    "trl": "7–8",
+    "quelle": "Europäische Investitionsbank (EIB)",
+    "url": "https://www.eib.org/en/press/all/2025-172-eib-finances-ground-breaking-carbon-capture-plant-in-stockholm",
+    "datum": "April 2025",
+    "synergie": "Idee: Die Abwärme der CO₂-Abscheidung und -Verflüssigung lässt sich über Großwärmepumpen ins Fernwärmenetz einspeisen, deren Außeneinheiten wiederum Schall- und Kühlkonzepte benötigen.",
+    "synergie_feld": "kuehl",
+    "region": "europa",
+    "en": {
+      "titel": "BECCS Stockholm: biomass CHP plant becomes a carbon sink",
+      "text": "The EIB is financing, through a loan, the construction of carbon capture at Stockholm Exergi's Värtaverket biomass CHP plant. The facility is to capture up to 800,000 t of CO₂ per year and be fully operational from 2028.",
+      "synergie": "Idea: Waste heat from carbon capture and liquefaction can be fed into the district heating network via large heat pumps, whose outdoor units in turn need noise and cooling concepts."
+    }
+  },
+  {
+    "feld": "co2",
+    "typ": "Produkt",
+    "titel": "neustark: Biogenes CO₂ dauerhaft in Abbruchbeton mineralisiert",
+    "text": "neustark leitet verflüssigtes CO₂ aus Biogasanlagen in Betonbruch und andere mineralische Reststoffe, wo es beschleunigt mineralisiert. Das Granulat geht in Straßenbau oder Recyclingbeton; erste Entnahmen wurden nach Gold Standard verifiziert.",
+    "trl": "8–9",
+    "quelle": "neustark AG",
+    "url": "https://www.neustark.com/en/news/gold-standard-cdr-credit-issuance",
+    "datum": "November 2025",
+    "synergie": "Idee: Karbonatisiertes Recyclinggranulat könnte als Füllung oder Zuschlag für Lärmschutzwände und schwere Schallschutzelemente dienen und so Schallschutz mit CO₂-Speicherung verbinden.",
+    "synergie_feld": "schall",
+    "region": "europa",
+    "en": {
+      "titel": "neustark: biogenic CO₂ permanently mineralised in demolition concrete",
+      "text": "neustark feeds liquefied CO₂ from biogas plants into crushed concrete and other mineral residues, where it mineralises rapidly. The granulate goes into road construction or recycled concrete; first removals have been verified to Gold Standard.",
+      "synergie": "Idea: Carbonated recycled granulate could serve as infill or aggregate for noise barriers and heavy sound insulation elements, combining noise control with carbon storage."
+    }
+  },
+  {
+    "feld": "co2",
+    "typ": "Studie",
+    "titel": "Pflanzenkohle: gängiges Abbaumodell unterschätzt wohl die Dauerhaftigkeit",
+    "text": "Eine Auswertung zeigt, dass das in Politik und CO₂-Märkten verbreitete Zwei-Pool-Modell die Zersetzung von Pflanzenkohle eher zu schnell ansetzt. Faktoren wie Pyrolysetemperatur und chemische Struktur fehlen darin, Langzeitdaten sind knapp.",
+    "trl": "7–9",
+    "quelle": "Biochar (Springer) / Sanei et al.",
+    "url": "https://www.eurekalert.org/news-releases/1125781",
+    "datum": "April 2026",
+    "synergie": "Idee: Pflanzenkohle in Erosionsschutz-Geotextilien eingearbeitet könnte Wasserhaltung im Boden verbessern und zugleich eine messbare, langfristige CO₂-Senke bilden.",
+    "synergie_feld": "boden",
+    "region": "europa",
+    "en": {
+      "titel": "Biochar: common decay model probably underestimates permanence",
+      "text": "An analysis shows that the two-pool model widely used in policy and carbon markets tends to assume biochar decomposes too quickly. Factors such as pyrolysis temperature and chemical structure are missing, and long-term data are scarce.",
+      "synergie": "Idea: Biochar worked into erosion control geotextiles could improve water retention in the soil while forming a measurable, long-term carbon sink."
+    }
+  },
+  {
+    "feld": "co2",
+    "typ": "Regulierung",
+    "titel": "Gebäudemodernisierungsgesetz ersetzt das GEG und setzt die EPBD um",
+    "text": "Der Bundestag hat am 10.07.2026 das GModG beschlossen: Die 65-%-Pflicht für neue Heizungen entfällt, fossile Anlagen brauchen stattdessen stufenweise steigende Anteile klimaneutraler Brennstoffe. Zugleich kommen EPBD-Vorgaben wie Nullemissions-Neubauten.",
+    "trl": "–",
+    "quelle": "Grant Thornton",
+    "url": "https://www.grantthornton.de/themen/2026/gebaeudemodernisierungsgesetz-beschlossen-die-wichtigsten-aenderungen-im-neuen-heizungsgesetz-gmodg/",
+    "datum": "Juli 2026",
+    "synergie": "Idee: Die geforderte stärkere Gebäudeautomation und das Energiemonitoring in großen Nichtwohngebäuden könnten gleich Schallpegel von Dach- und Technikzentralen mit erfassen.",
+    "synergie_feld": "schall",
+    "querschnitt": [
+      "Sensorik & KI"
+    ],
+    "orte_fix": [
+      "dach",
+      "quartier"
+    ],
+    "hinzugefuegt": "2026-11-29",
+    "region": "europa",
+    "en": {
+      "titel": "Building Modernisation Act replaces Germany's GEG and implements the EPBD",
+      "text": "On 10 July 2026 the Bundestag passed the GModG: the 65% requirement for new heating systems is dropped; instead, fossil systems need gradually rising shares of climate-neutral fuels. EPBD requirements such as zero-emission new buildings are introduced at the same time.",
+      "synergie": "Idea: The stronger building automation and energy monitoring required in large non-residential buildings could also record noise levels from rooftops and plant rooms."
+    }
+  },
+  {
+    "feld": "co2",
+    "typ": "Material",
+    "titel": "C-Factory: Pilotwerk für CO₂-speichernde Carbonbeton-Bauteile",
+    "text": "Bei Leipzig entsteht bis 2029 ein vollautomatisiertes Werk für Hochbauteile aus Carbonbeton, gefördert mit rund 14 Mio. Euro. Mit CO₂-mineralisierten Zuschlägen sollen die schlanken, korrosionsfreien Elemente selbst zum Kohlenstoffspeicher werden.",
+    "trl": "5–7",
+    "quelle": "HTWK Leipzig / idw",
+    "url": "https://idw-online.de/de/news868557",
+    "datum": "März 2026",
+    "synergie": "Idee: Dünne, vorgefertigte Carbonbeton-Schalen könnten in modularen Schallhauben für Dach-Wärmepumpen eine flächenbezogen schwere, aber schlanke Dämmschicht bilden.",
+    "synergie_feld": "schall",
+    "querschnitt": [
+      "Kreislauf"
+    ],
+    "partner": "HTWK Leipzig, Kahnt & Tietze GmbH, TU Dresden",
+    "orte_fix": [
+      "dach"
+    ],
+    "hinzugefuegt": "2026-11-29",
+    "region": "europa",
+    "en": {
+      "titel": "C-Factory: pilot plant for CO₂-storing carbon-reinforced concrete elements",
+      "text": "Near Leipzig, a fully automated plant for building elements made of carbon-reinforced concrete is being built by 2029, funded with around €14 million. With CO₂-mineralised aggregates, the slim, corrosion-free elements are to become carbon stores themselves.",
+      "synergie": "Idea: Thin, prefabricated carbon-concrete shells could form a heavy yet slim insulating layer in modular acoustic enclosures for rooftop heat pumps."
+    }
+  },
+  {
+    "feld": "co2",
+    "typ": "Konzept",
+    "titel": "UniversalTimberSlab: weit spannende Holz-Beton-Flachdecke im Test",
+    "text": "Die Uni Stuttgart hat eine punktgestützte Holz-Beton-Verbunddecke mit 36 cm Bauhöhe unter Zusatzlast erprobt; sie braucht rund zwei Drittel weniger Stahlbeton als eine vergleichbare Decke. Ein dreigeschossiger Pilotbau in Oberkochen ist geplant.",
+    "trl": "5–6",
+    "quelle": "Universität Stuttgart / idw",
+    "url": "https://idw-online.de/de/news877817",
+    "datum": "September 2026",
+    "synergie": "Idee: Die Betonschicht der Verbunddecke ließe sich gezielt als Trittschall- und Körperschallbarriere unter Technikflächen auf dem Dach auslegen.",
+    "synergie_feld": "schall",
+    "querschnitt": [],
+    "partner": "Universität Stuttgart",
+    "orte_fix": [
+      "dach"
+    ],
+    "hinzugefuegt": "2026-11-29",
+    "region": "europa",
+    "en": {
+      "titel": "UniversalTimberSlab: long-span timber–concrete flat slab under test",
+      "text": "The University of Stuttgart has tested a point-supported timber–concrete composite slab with a depth of 36 cm under additional load; it needs about two thirds less reinforced concrete than a comparable slab. A three-storey pilot building in Oberkochen is planned.",
+      "synergie": "Idea: The concrete layer of the composite slab could be designed specifically as an impact and structure-borne sound barrier beneath rooftop plant areas."
+    }
+  }
+]

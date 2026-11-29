@@ -1,0 +1,21 @@
+{
+ "stand": "November 2026",
+ "letzte_aktualisierung": "2026-11-29",
+ "aktualisierungen": [
+  {
+   "datum": "2026-11-29",
+   "neu": 40,
+   "hinweis": "Erstbefüllung durch fünf Recherche-Agenten"
+  },
+  {
+   "datum": "2026-11-29",
+   "neu": 1,
+   "hinweis": "ABSORA-Blech HSA3 ergänzt (manuell)"
+  },
+  {
+   "datum": "2026-11-29",
+   "neu": 7,
+   "hinweis": "Anwendungsort Gebäude: Recherche-Agent (Dach, Fassade, Technikzentrale)"
+  }
+ ]
+}

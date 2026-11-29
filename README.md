@@ -1,0 +1,56 @@
+# Innovationsdrehscheibe – statische Website
+
+Reines HTML + CSS, keine externen Dienste, keine Cookies, keine Fremd-Schriften (Inter liegt selbst gehostet in `fonts/`, Lizenz: `fonts/LICENSE-Inter.txt`).
+
+## Dateien
+- `experiment.html` – Das Experiment (was automatisiert läuft, was Menschen prüfen, was wir gelernt haben)
+- `index.html` – Startseite (Themenfelder, Synergie-Matrix, Projektideen, Radar, Mitmachen)
+- `radar.html` – Innovationsradar mit 40 recherchierten Einträgen in fünf Feldern (Stand Nov. 2026), Suche, Filter nach Feld, Art und Querschnittsthema; die Startseite zeigt 10 davon
+- `querschnitt.html` – Landingpage Querschnittsthemen (Sensorik & KI, Kreislauf, Abwärme) mit Hero-Animation und FAQ
+- `ideen.html` + `ideen.js` – Ideen-Konfigurator: erkennt beim Tippen Felder, Querschnittsthemen und Anwendungsorte, zeigt passende Radar-Publikationen, Partnerrollen, Institutionen und verwandte Projektideen (läuft komplett im Browser, keine Datenübertragung)
+- `ueber-uns.html` – Über uns (Liliana Menduni, Romolo Vicari)
+- `orte.html` – Anwendungsorte (Rechenzentrum, Dach, Böschung, Energiestandort, Quartier) mit passenden Radar-Einträgen und Projektideen
+- `projekt-p001.html` … `projekt-p004.html` – Detailseiten der Projektideen (Vorlage für weitere: kopieren, umbenennen in `projekt-p002.html` usw.)
+- `impressum.html`, `datenschutz.html` – Rechtstexte (Platzhalter ausfüllen, rechtlich prüfen lassen)
+- `style.css` – gesamtes Layout
+- `site.js` – Menü auf dem Handy, Radar-Suche und -Filter, Adresse kopieren, Nach-oben-Knopf
+- `favicon.svg` – Symbol im Browser-Tab
+
+## Vor dem Veröffentlichen ersetzen (Suchen & Ersetzen in allen Dateien)
+| Platzhalter | durch |
+|---|---|
+| `[P.IVA]` | Partita IVA im Impressum |
+| `[E-MAIL]` | Kontaktadresse (z. B. info@crosslinklab.com) |
+| `[Straße, Hausnummer]`, `[PLZ Ort]` | Anschrift im Impressum/Datenschutz |
+| `[Hosting-Anbieter …]` | tatsächlicher Hoster |
+| `[x]`, `[Region]`, `[Programm]`, `[Quelle]` | echte Werte, sobald bekannt |
+Die Markierung „Arbeitstitel“ in `index.html` (Kopfzeile) entfernen.
+
+## Online stellen mit GitHub Pages (Repository romolo-vicari, Domain crosslinklab.com)
+1. Neues Repository anlegen, alle Dateien hochladen.
+2. Settings → Pages → Branch `main`, Ordner `/ (root)` → Speichern.
+3. Domain registrieren (z. B. bei Webland), unter Pages → Custom domain eintragen,
+   beim Domain-Anbieter die DNS-Einträge für GitHub Pages setzen, „Enforce HTTPS“ aktivieren.
+
+## Neue Projektidee hinzufügen
+1. `projekt-p001.html` kopieren → `projekt-p00X.html`, Inhalte anpassen.
+2. In `index.html` im Abschnitt „Offene Projektideen“ eine Karte (`<article class="card idea">`) kopieren und den Link auf die neue Datei setzen.
+
+## Daten und Aktualisierung
+- `_data/*.json` – Einträge des Radars je Feld; `_data/meta.json` – Stand und Verlauf der Aktualisierungen
+- `_tools/build.py` – erzeugt Radar, Anwendungsorte, Querschnitt, Ideen-Konfigurator, Über uns und Experiment aus den Daten neu: `python3 _tools/build.py`
+- `_tools/AKTUALISIERUNG.md` – Anleitung für die Aktualisierung alle zwei Wochen durch KI-Agenten (Vorschlag als Pull Request, Freigabe durch Romolo)
+- Ordner mit Unterstrich (`_data`, `_tools`) veröffentlicht GitHub Pages nicht.
+
+## Englische Fassung
+
+Die englischen Seiten liegen unter `en/` und werden bei jedem `python3 _tools/build.py` automatisch aus den
+deutschen Seiten erzeugt (`_tools/translate.py`). Übersetzungen stehen in
+
+- `_data/<feld>.json` → Feld `en` je Radar-Eintrag,
+- `_tools/i18n/en.json` → Seitentexte (Schlüssel = deutscher Text bzw. HTML-Inhalt eines Absatzes),
+- `_tools/i18n/terms_en.json` → Begriffe in Quellen- und Institutionsnamen.
+
+Wird ein deutscher Text geändert, meldet der Build ihn als fehlend (`_tools/i18n/missing.json`); dann das
+englische Gegenstück in `en.json` ergänzen. Rechtstexte: Die englische Fassung ist eine Lesehilfe, maßgeblich
+ist die deutsche. Oben rechts auf jeder Seite schaltet „EN“ / „DE“ zwischen den Sprachen um.
