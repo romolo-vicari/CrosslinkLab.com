@@ -3,7 +3,8 @@
 Reines HTML + CSS, keine externen Dienste, keine Cookies, keine Fremd-Schriften (Inter liegt selbst gehostet in `fonts/`, Lizenz: `fonts/LICENSE-Inter.txt`).
 
 ## Dateien
-- `experiment.html` – Das Experiment (was automatisiert läuft, was Menschen prüfen, was wir gelernt haben)
+- `experiment.html` – Arbeitsweise (was automatisiert läuft, was Menschen prüfen, Methode, was wir gelernt haben)
+- `felder.html` – Themenfelder und Synergie-Matrix (Inhalt in `_tools/felder_body.html`)
 - `index.html` – Startseite (Themenfelder, Synergie-Matrix, Projektideen, Radar, Mitmachen)
 - `radar.html` – Innovationsradar mit 40 recherchierten Einträgen in fünf Feldern (Stand Nov. 2026), Suche, Filter nach Feld, Art und Querschnittsthema; die Startseite zeigt 10 davon
 - `querschnitt.html` – Landingpage Querschnittsthemen (Sensorik & KI, Kreislauf, Abwärme) mit Hero-Animation und FAQ

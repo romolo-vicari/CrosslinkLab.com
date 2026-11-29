@@ -136,14 +136,14 @@
       }
       if (pairs.length) {
         sEl.appendChild(el('span', null, L('Ihre Idee liegt an der Schnittstelle: ', 'Your idea sits at the interface: ')));
-        pairs.forEach(function (p, k) { if (k) sEl.appendChild(document.createTextNode(' · ')); sEl.appendChild(link('index.html#syn-' + p[0], p[1])); });
+        pairs.forEach(function (p, k) { if (k) sEl.appendChild(document.createTextNode(' · ')); sEl.appendChild(link('felder.html#syn-' + p[0], p[1])); });
         var sc = D.syncards && D.syncards[pairs[0][0]];
         if (sc) {
           var box = el('div', 'ik-syncard');
           box.appendChild(el('small', null, L('SYNERGIE-VORSCHLAG · ', 'SYNERGY SUGGESTION · ') + pairs[0][1].toUpperCase()));
           box.appendChild(el('strong', null, sc.t));
           box.appendChild(el('p', null, sc.x));
-          var more = link('index.html#syn-' + pairs[0][0], L('In der Synergie-Matrix ansehen →', 'View in the synergy matrix →')); box.appendChild(more);
+          var more = link('felder.html#syn-' + pairs[0][0], L('In der Synergie-Matrix ansehen →', 'View in the synergy matrix →')); box.appendChild(more);
           sEl.appendChild(box);
         }
       }

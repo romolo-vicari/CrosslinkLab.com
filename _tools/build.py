@@ -171,6 +171,11 @@ orte=sub_hf(head,'Anwendungsorte – Crossfield Lab','orte.html')+f'''<main id="
 '''+foot_sub
 open(S+'orte.html','w').write(orte)
 
+# --- Themenfelder & Synergie-Matrix (aus _tools/felder_body.html) ---
+_fb=open(S+'_tools/felder_body.html',encoding='utf-8').read()
+felder=sub_hf(head,'Themenfelder und Synergie-Matrix – Crossfield Lab','felder.html')+'<main id="inhalt">\n'+_fb+'</main>\n'+foot_sub
+open(S+'felder.html','w').write(felder)
+
 # Fußzeilen der Projektseiten um Orte ergänzen
 for f in os.listdir(S):
     if f.startswith('projekt-') and f.endswith('.html'):
@@ -385,7 +390,7 @@ ueber=uh+'''<main id="inhalt">
 <div class="wrap">
 <div class="kicker">DIE PRAXIS DAHINTER</div>
 <h2 style="margin-bottom:12px">Ingenieurs- und Fertigungserfahrung aus über 500 Projekten</h2>
-<p class="muted" style="margin:0 0 32px;font-size:16px;max-width:760px">Crossfield Lab ist ein Experiment – aber kein Experiment im luftleeren Raum. Hinter der Plattform steht die Arbeit von Silent Engineering an Schallschutz und Kühlung technischer Anlagen.</p>
+<p class="muted" style="margin:0 0 32px;font-size:16px;max-width:760px">Crossfield Lab entsteht nicht im luftleeren Raum. Hinter der Plattform steht die Arbeit von Silent Engineering an Schallschutz und Kühlung technischer Anlagen.</p>
 <div class="grid praxis-grid">
 <a class="card praxis" href="https://www.forcotech.com/" rel="noopener"><span class="mono">FORCOTECH</span><strong>Schallhauben für die Gebäudetechnik</strong><p>Modulare Schallhauben für Wärmepumpen, Kälte- und VRF-Anlagen, ausgelegt mit CFD und KI, mit Online-Konfigurator für Planer.</p><em>forcotech.com →</em></a>
 <a class="card praxis" href="https://www.esilent-schallhauben.com/" rel="noopener"><span class="mono">ESILENT</span><strong>Schallschutz für Energieanlagen</strong><p>Einhausungen für Batteriespeicher, Wechselrichter, Ladestationen, Transformatoren und weitere Energietechnik.</p><em>esilent-schallhauben.com →</em></a>
@@ -457,14 +462,14 @@ PARTNER={'Metamaterialien':'Universität Bologna','Myzel':'EPFL Lausanne','Trans
  'Bio-Zementierung':'Kyushu University','Pflanzenkohle stabilisiert':'Xi\'an Jiaotong-Liverpool University','IoT-Sensornetz':'University of Exeter',
  'Jute-Erosionsmatte':'KFUPM','Digitaler Zwilling':'WTM Engineers / TU Hamburg','Trocken- und Adiabat':'Uptime Institute','i.WET':'Fraunhofer ISI',
  'UBA-Ausschreibungshinweise':'IÖW – Institut für ökologische Wirtschaftsforschung','Deep Learning':'Universität Tübingen','Gesteinsverwitterung':'UNDO Carbon u. a.'}
-SYNIDS=re.findall(r'id="syn-([a-z0-9]+-[a-z0-9]+)"',open(S+'index.html').read())
+SYNIDS=re.findall(r'id="syn-([a-z0-9]+-[a-z0-9]+)"',open(S+'_tools/felder_body.html').read())
 idea_data={
  'entries':[{'id':e['id'],'f':e['feld'],'typ':e['typ'],'t':e['titel'],'x':e['text'],'s':re.sub(r'^Idee:\s*','',e['synergie']),'sf':e['synergie_feld'],
              'tags':e['tags'],'orte':e['orte'],'q':e['quelle'],'d':e['datum'],'u':e['url'],'p':next((v for k,v in PARTNER.items() if starts(e,k)),e.get('partner')),'proj':e.get('proj')} for e in allentries],
  'projects':[{'id':k,'t':v[0],'h':v[1],'orte':v[2]} for k,v in PROJECTS.items()],
  'syn':SYNIDS,
  'names':names}
-_ix=open(S+'index.html').read()
+_ix=open(S+'_tools/felder_body.html').read()
 idea_data['syncards']={m.group(1):{'t':html.unescape(m.group(2)),'x':html.unescape(m.group(3))} for m in re.finditer(r'<div class="syn" id="syn-([a-z0-9-]+)">.*?<h3>(.*?)</h3><p>(.*?)</p>',_ix,flags=re.S)}
 idea_json=json.dumps(idea_data,ensure_ascii=False).replace('</','<\\/')
 ih=sub_hf(head,'Ideen-Konfigurator – Crossfield Lab','ideen.html')
@@ -535,14 +540,15 @@ open(S+'ideen.html','w').write(ideen)
 print('ideen ok', len(idea_data['entries']), 'entries,', sum(1 for e in idea_data['entries'] if e['p']), 'with partner')
 
 # ================= Das Experiment =================
-eh=sub_hf(head,'Das Experiment – Crossfield Lab','experiment.html')
+eh=sub_hf(head,'Arbeitsweise – Crossfield Lab','experiment.html')
 nf=len([f for f in order if f in data])
+_meth=open(S+'_tools/methode_body.html',encoding='utf-8').read()
 exp=eh+f'''<main id="inhalt">
 <section class="bg-dark" style="padding:64px 0">
 <div class="wrap">
-<div class="kicker" style="color:var(--mint)">DAS EXPERIMENT</div>
-<h1 style="color:#F3F4EF;margin-bottom:18px;max-width:900px">Lässt sich Innovationsrecherche automatisieren?</h1>
-<p style="font-size:18px;max-width:760px;margin:0">Crossfield Lab testet, wie weit KI-Agenten die Arbeit eines Infobrokers übernehmen können: Quellen finden, prüfen, zusammenfassen, Verbindungen zwischen Fachgebieten erkennen und passende Partner vorschlagen. Ein Experiment von Silent Engineering – ohne Geschäftsmodell, mit offenem Ergebnis.</p>
+<div class="kicker" style="color:var(--mint)">ARBEITSWEISE</div>
+<h1 style="color:#F3F4EF;margin-bottom:18px;max-width:900px">Wie weit lässt sich Innovationsrecherche automatisieren?</h1>
+<p style="font-size:18px;max-width:760px;margin:0">Für Crossfield Lab übernehmen KI-Agenten große Teile der Arbeit eines Infobrokers: Quellen finden, prüfen, zusammenfassen, Verbindungen zwischen Fachgebieten erkennen und Förderaufrufe suchen. Wir prüfen alles vor der Veröffentlichung – und halten offen fest, was die Agenten gut können und wo nicht.</p>
 </div>
 </section>
 <section>
@@ -571,7 +577,7 @@ exp=eh+f'''<main id="inhalt">
 </section>
 <section>
 <div class="wrap">
-<h2 style="margin-bottom:24px">Wo das Experiment heute steht</h2>
+<h2 style="margin-bottom:24px">Wo die Automatisierung heute steht</h2>
 <div class="exp-grid">
 <div class="exp-col"><div class="exp-head" style="--c:var(--green)">Automatisiert</div>
 <ul class="checks"><li>Recherche neuer Entwicklungen durch KI-Agenten – {N} Einträge in {nf} Feldern</li><li>Zusammenfassung jeder Quelle in eigenen Worten</li><li>Schätzung des Reifegrads (TRL)</li><li>Vorschläge für Synergien zwischen den Feldern</li><li>Ideen-Check im Browser: Felder, Querschnittsthemen, Publikationen, Partner</li></ul></div>
@@ -594,17 +600,18 @@ exp=eh+f'''<main id="inhalt">
 </ul>
 </div>
 <div>
-<h2 style="margin-bottom:16px">Warum dieses Experiment</h2>
+<h2 style="margin-bottom:16px">Warum wir so arbeiten</h2>
 <p style="font-size:16px;color:var(--text);line-height:1.65;margin:0 0 14px">In den 1990er-Jahren haben wir als Infobroker Wissen von Hand recherchiert, geprüft und für Entscheidungen aufbereitet. Aus einem dieser Aufträge ist damals mit Naturpellets eine der ersten Handelsplattformen für Biomasse entstanden, die wir aufgebaut und später verkauft haben. Heute können KI-Agenten große Teile davon in Minuten erledigen. Die spannende Frage ist, welcher Teil – und wo der Mensch unverzichtbar bleibt.</p>
 <p style="font-size:16px;color:var(--text);line-height:1.65;margin:0 0 20px">Schall, Kühlung, CO₂, Boden und Wasser sind dafür ein gutes Testfeld: Die Themen liegen nah beieinander, werden aber selten zusammen gedacht.</p>
 <div class="btns"><a class="btn" href="ideen.html">Ideen-Konfigurator ausprobieren</a><a class="btn btn-ghost" href="radar.html">Zum Radar</a></div>
 </div>
 </div>
 </section>
+{_meth}
 <section>
 <div class="wrap" style="max-width:860px">
 <h2 style="margin-bottom:12px">Transparenz</h2>
-<p style="font-size:16px;color:var(--text);line-height:1.65;margin:0">Die Einträge im Radar, die Synergie-Vorschläge und die Entwürfe der Projektideen entstehen mit Unterstützung von KI-Agenten und werden von uns geprüft und freigegeben. Jede Aussage im Radar ist mit ihrer Quelle verlinkt. Fehler, die uns auffallen oder gemeldet werden, korrigieren wir. Crossfield Lab ist ein nicht kommerzielles Experiment von Silent Engineering di Romolo Vicari, initiiert von Liliana Menduni und Romolo Vicari.</p>
+<p style="font-size:16px;color:var(--text);line-height:1.65;margin:0">Die Einträge im Radar, die Synergie-Vorschläge und die Entwürfe der Projektideen entstehen mit Unterstützung von KI-Agenten und werden von uns geprüft und freigegeben. Jede Aussage im Radar ist mit ihrer Quelle verlinkt. Fehler, die uns auffallen oder gemeldet werden, korrigieren wir. Crossfield Lab ist eine Projektplattform von Silent Engineering di Romolo Vicari, initiiert von Liliana Menduni und Romolo Vicari.</p>
 </div>
 </section>
 </main>
