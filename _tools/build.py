@@ -612,6 +612,36 @@ exp=eh+f'''<main id="inhalt">
 open(S+'experiment.html','w').write(exp)
 print('experiment ok')
 
+# ================= Förderaufrufe (Startseite + Projektseiten) =================
+import datetime as _dt
+FOE=json.load(open(C+'foerderung.json',encoding='utf-8')) if os.path.exists(C+'foerderung.json') else []
+_today=_dt.date.today().isoformat()
+FOE=[f for f in FOE if not f.get('frist_datum') or f['frist_datum']>=_today]
+FOE.sort(key=lambda f:(f.get('frist_datum') is None, f.get('frist_datum') or '9999'))
+PNAMES={k:v[0] if isinstance(v,(list,tuple)) else k for k,v in PROJECTS.items()} if 'PROJECTS' in globals() else {}
+def foe_card(f, proj_links=True):
+    pl=''.join(f'<a href="projekt-{p.lower().replace("-","")}.html">{esc(p)}</a>' for p in f.get('passt_zu',[])) if proj_links else ''
+    return (f'<article class="foerder"><div class="f-top"><span>{esc(f["ebene"])}</span><span>{esc(f["programm"])}</span></div>'
+            f'<h3>{esc(f["titel"])}</h3><div class="f-frist">{esc(f["frist"])}</div><p>{esc(f["text"])}</p>'
+            f'<div class="f-wer">{esc(f["wer"])}</div>'
+            f'<a class="f-src" href="{esc(f["url"])}" rel="noopener" target="_blank">{esc(f["quelle"])} · geprüft am {esc(_dt.date.fromisoformat(f["geprueft"]).strftime("%d.%m.%Y"))} →</a>'
+            + (f'<div class="f-proj">{pl}</div>' if pl else '') + '</article>')
+_home=open(S+'index.html',encoding='utf-8').read()
+_fh='<div class="foerder-grid">'+''.join(foe_card(f) for f in FOE)+'</div>' if FOE else '<p class="muted">Derzeit ist kein passender Aufruf geöffnet. Wir melden neue Aufrufe hier, sobald die Agenten sie gefunden und wir sie geprüft haben.</p>'
+_home=re.sub(r'<!--FOERDER-->.*?<!--/FOERDER-->','<!--FOERDER-->'+_fh+'<!--/FOERDER-->',_home,flags=re.S)
+open(S+'index.html','w',encoding='utf-8').write(_home)
+for _n in range(1,10):
+    _pp=S+f'projekt-p00{_n}.html'
+    if not os.path.exists(_pp): continue
+    _ps=open(_pp,encoding='utf-8').read()
+    _mk=f'FOERDER-P00{_n}'
+    if _mk not in _ps: continue
+    _fl=[f for f in FOE if f'P-00{_n}' in f.get('passt_zu',[])]
+    _h=('<div class="foerder-grid">'+''.join(foe_card(f,False) for f in _fl)+'</div>') if _fl else '<p class="muted" style="font-size:15px">Ein passender Aufruf ist gerade nicht geöffnet. Wir suchen laufend weiter und ergänzen ihn hier.</p>'
+    _ps=re.sub(rf'<!--{_mk}-->.*?<!--/{_mk}-->',f'<!--{_mk}-->'+_h+f'<!--/{_mk}-->',_ps,flags=re.S)
+    open(_pp,'w',encoding='utf-8').write(_ps)
+print('foerderung ok', len(FOE), 'Aufrufe')
+
 # ================= Englische Fassung (/en) =================
 import runpy as _runpy
 _runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'translate.py'), run_name='__main__')

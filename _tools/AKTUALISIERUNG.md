@@ -95,3 +95,37 @@ Live geht nichts ohne Freigabe von Romolo Vicari.
   Übersetzung des deutschen Eintrags – keine zusätzlichen Aussagen.
 - Keine Kundennamen oder Projektstandorte aus Projekten von Silent Engineering.
 - Keine Änderungen an Texten außerhalb von `_data/`, `_tools/i18n/` und den von `build.py` erzeugten Seiten (inkl. `en/`).
+
+
+## Förderaufrufe (bei jedem Lauf)
+
+Ein vierter Agent prüft `_data/foerderung.json`:
+
+1. **Abgelaufene Aufrufe** (Feld `frist_datum` liegt in der Vergangenheit) entfernen. Der Build blendet sie zwar
+   automatisch aus, die Datei soll trotzdem sauber bleiben.
+2. **Bestehende Aufrufe** gegen die Originalseite des Fördergebers prüfen: Fristen, Bedingungen, Link. `geprueft` auf
+   das Datum des Laufs setzen.
+3. **Neue Aufrufe** suchen, die zu den Projektideen passen (P-001 bis P-005 und neue): EU (Horizon Europe, LIFE, EIC,
+   Innovation Fund, Interreg), national (Deutschland, Österreich, Schweiz, Italien) und regional. Höchstens 3 neue pro
+   Lauf, nur mit konkreter Frist oder ausdrücklich laufender Einreichung.
+4. Schema je Aufruf:
+
+```json
+{
+  "titel": "kurzer Titel",
+  "programm": "Programm und Fördergeber",
+  "ebene": "EU | Deutschland | Österreich | Schweiz | Italien | Region …",
+  "frist": "Frist in Worten",
+  "frist_datum": "JJJJ-MM-TT (nächste Frist) oder null",
+  "wer": "Antragsberechtigte",
+  "text": "1–2 Sätze, was gefördert wird und warum es zu den Projekten passt",
+  "passt_zu": ["P-001"],
+  "url": "Originalseite des Fördergebers (bevorzugt) oder seriöse Übersicht",
+  "quelle": "Name der Quelle",
+  "geprueft": "JJJJ-MM-TT",
+  "en": {"titel": "…", "programm": "…", "ebene": "…", "frist": "…", "wer": "…", "text": "…"}
+}
+```
+
+5. Regeln: keine erfundenen Fristen oder Beträge, Antragsberechtigung genau aus der Quelle übernehmen, im
+   Pull Request je Aufruf eine Zeile mit Frist und Quelle. Ein Aufruf ist kein Versprechen auf Förderung.

@@ -34,8 +34,8 @@ for f in glob.glob(str(ROOT / '_data' / '*.json')):
         continue
     for e in json.loads(Path(f).read_text(encoding='utf-8')):
         en = e.get('en') or {}
-        for k in ('titel', 'text'):
-            if en.get(k):
+        for k in ('titel', 'text', 'programm', 'frist', 'wer', 'ebene'):
+            if en.get(k) and e.get(k):
                 D.setdefault(html.escape(e[k], quote=False), html.escape(en[k], quote=False))
         if en.get('synergie'):
             de = re.sub(r'^Idee:\s*', '', e['synergie'])

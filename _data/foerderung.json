@@ -1,0 +1,86 @@
+[
+  {
+    "titel": "Wärmepumpen und Kältetechnik – 8. Energieforschungsprogramm",
+    "programm": "BMWE, Projektträger Jülich",
+    "ebene": "Deutschland",
+    "frist": "laufend; Stichtage 31. Januar, 30. April, 31. August, 31. Oktober",
+    "frist_datum": "2027-01-31",
+    "wer": "Unternehmen und Forschungseinrichtungen mit Sitz in Deutschland, auch im Verbund",
+    "text": "Unbefristeter Förderschwerpunkt für Forschung, Entwicklung und Demonstration rund um Wärmepumpen und Kältetechnik – passend für Pilotanlagen mit Schallschutz und Vorkühlung. Antrag über einen deutschen Partner.",
+    "passt_zu": ["P-001", "P-003", "P-005"],
+    "url": "https://www.ptj.de/foerdermoeglichkeiten/angewandte-energieforschung/8-efp/waermepumpen-und-kaeltetechnik",
+    "quelle": "Projektträger Jülich",
+    "geprueft": "2026-11-29",
+    "en": {
+      "titel": "Heat pumps and refrigeration – 8th Energy Research Programme",
+      "programm": "German Federal Ministry for Economic Affairs and Energy (BMWE), Project Management Jülich",
+      "ebene": "Germany",
+      "frist": "ongoing; cut-off dates 31 January, 30 April, 31 August, 31 October",
+      "wer": "Companies and research institutions based in Germany, also in consortia",
+      "text": "Open-ended funding priority for research, development and demonstration in heat pumps and refrigeration – suitable for pilot installations with noise control and pre-cooling. Application via a German partner."
+    }
+  },
+  {
+    "titel": "Horizon Europe: Abwärme aus IT-Räumen und kleinen Edge-Rechenzentren",
+    "programm": "Horizon Europe, Cluster 5 (HORIZON-CL5-2027-05-D4-06)",
+    "ebene": "EU",
+    "frist": "Öffnung 5. Mai 2027, Einreichung bis 15. September 2027",
+    "frist_datum": "2027-09-15",
+    "wer": "Internationale Konsortien aus Forschung und Industrie",
+    "text": "Thema zur thermischen Optimierung und Abwärmenutzung von IT-Räumen in Gebäuden und kleinen Rechenzentren – eine Grundlage für Kühlung, Schall und Abwärme im Rechenzentrum.",
+    "passt_zu": ["P-002", "P-001"],
+    "url": "https://www.steinbeis-europa.de/de/foerderungen/efficient-sustainable-and-inclusive-energy-use-horizon-europe_528",
+    "quelle": "Steinbeis Europa Zentrum / EU-Arbeitsprogramm 2026–2027",
+    "geprueft": "2026-11-29",
+    "en": {
+      "titel": "Horizon Europe: waste heat from IT rooms and small edge data centres",
+      "programm": "Horizon Europe, Cluster 5 (HORIZON-CL5-2027-05-D4-06)",
+      "ebene": "EU",
+      "frist": "opens 5 May 2027, deadline 15 September 2027",
+      "wer": "International consortia of research and industry",
+      "text": "Topic on thermal optimisation and waste heat recovery from IT rooms in buildings and small data centres – a basis for cooling, noise and waste heat at data centres."
+    }
+  },
+  {
+    "titel": "EIC Accelerator 2027",
+    "programm": "European Innovation Council",
+    "ebene": "EU",
+    "frist": "Kurzantrag jederzeit; Vollanträge zu den Stichtagen 20. Januar, 17. März, 1. September und 4. November 2027",
+    "frist_datum": "2027-11-04",
+    "wer": "Einzelne Start-ups und KMU aus der EU",
+    "text": "Zuschuss bis 2,5 Mio. € für Innovationen ab TRL 6, optional mit Beteiligung – für den Schritt vom erfolgreichen Piloten zum Serienprodukt.",
+    "passt_zu": ["P-001", "P-005"],
+    "url": "https://iuk-business-connect.org.uk/?p=140278",
+    "quelle": "Innovate UK Business Connect (Übersicht EIC Accelerator 2027)",
+    "geprueft": "2026-11-29",
+    "en": {
+      "titel": "EIC Accelerator 2027",
+      "programm": "European Innovation Council",
+      "ebene": "EU",
+      "frist": "short proposal any time; full proposals at the cut-offs on 20 January, 17 March, 1 September and 4 November 2027",
+      "wer": "Individual start-ups and SMEs from the EU",
+      "text": "Grant of up to €2.5 million for innovations from TRL 6, optionally with equity – for the step from a successful pilot to a series product."
+    }
+  },
+  {
+    "titel": "LIFE-Programm 2027 – Vorschau",
+    "programm": "EU-Programm für Umwelt- und Klimapolitik (LIFE)",
+    "ebene": "EU",
+    "frist": "Aufrufe 2027 erwartet im Frühjahr 2027; die Aufrufe 2026 öffneten am 21. April",
+    "frist_datum": null,
+    "wer": "Unternehmen, Kommunen, Verbände und Forschung, meist im Konsortium",
+    "text": "Fördert Demonstration und Markteinführung in Klimaschutz, Klimaanpassung und Energiewende – ein möglicher Weg für Projekte mit Kommunen wie den Lärmschutzwall oder die Technikzentrale auf dem Gründach.",
+    "passt_zu": ["P-004", "P-005"],
+    "url": "https://cinea.ec.europa.eu/life-calls-proposals-2026_en",
+    "quelle": "CINEA, Europäische Kommission",
+    "geprueft": "2026-11-29",
+    "en": {
+      "titel": "LIFE Programme 2027 – preview",
+      "programm": "EU Programme for the Environment and Climate Action (LIFE)",
+      "ebene": "EU",
+      "frist": "2027 calls expected in spring 2027; the 2026 calls opened on 21 April",
+      "wer": "Companies, municipalities, associations and research, usually in consortia",
+      "text": "Funds demonstration and market uptake in climate protection, climate adaptation and the energy transition – a possible route for projects with municipalities such as the noise berm or the plant room on the green roof."
+    }
+  }
+]
