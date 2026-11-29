@@ -19,8 +19,7 @@ Reines HTML + CSS, keine externen Dienste, keine Cookies, keine Fremd-Schriften 
 ## Vor dem Veröffentlichen ersetzen (Suchen & Ersetzen in allen Dateien)
 | Platzhalter | durch |
 |---|---|
-| `[P.IVA]` | Partita IVA im Impressum |
-| `[E-MAIL]` | Kontaktadresse (z. B. info@crosslinklab.com) |
+| `IT03833150133` | Partita IVA im Impressum |
 | `[Straße, Hausnummer]`, `[PLZ Ort]` | Anschrift im Impressum/Datenschutz |
 | `[Hosting-Anbieter …]` | tatsächlicher Hoster |
 | `[x]`, `[Region]`, `[Programm]`, `[Quelle]` | echte Werte, sobald bekannt |
