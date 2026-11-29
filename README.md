@@ -25,7 +25,7 @@ Reines HTML + CSS, keine externen Dienste, keine Cookies, keine Fremd-Schriften 
 | `[x]`, `[Region]`, `[Programm]`, `[Quelle]` | echte Werte, sobald bekannt |
 Die Markierung „Arbeitstitel“ in `index.html` (Kopfzeile) entfernen.
 
-## Online stellen mit GitHub Pages (Repository romolo-vicari, Domain crosslinklab.com)
+## Online stellen mit GitHub Pages (Repository romolo-vicari, Domain crossfield-labs.com)
 1. Neues Repository anlegen, alle Dateien hochladen.
 2. Settings → Pages → Branch `main`, Ordner `/ (root)` → Speichern.
 3. Domain registrieren (z. B. bei Webland), unter Pages → Custom domain eintragen,

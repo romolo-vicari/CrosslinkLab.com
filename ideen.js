@@ -188,7 +188,7 @@
     // Einreichen
     var summary = L('Idee:\n', 'Idea:\n') + (text ? text.slice(0, 1500) : L('(keine Beschreibung)', '(no description)')) + L('\n\nErkannte Felder: ', '\n\nRecognised fields: ') + (fields.map(function (f) { return N[f]; }).join(', ') || '–') +
       L('\nQuerschnittsthemen: ', '\nCross-cutting themes: ') + (tags.map(function (t) { return TAG_NAMES[t] || t; }).join(', ') || '–') + L('\nAnwendungsorte: ', '\nApplication sites: ') + (orte.map(function (o) { return ORT_NAMES[o]; }).join(', ') || '–');
-    document.getElementById('ik-send').href = 'mailto:info@crosslinklab.com?subject=' + encodeURIComponent(L('Idee zur Recherche', 'Idea for research')) + '&body=' + encodeURIComponent(summary);
+    document.getElementById('ik-send').href = 'mailto:info@crossfield-labs.com?subject=' + encodeURIComponent(L('Idee zur Recherche', 'Idea for research')) + '&body=' + encodeURIComponent(summary);
     document.getElementById('ik-copy').onclick = function () {
       var b = this; if (navigator.clipboard) navigator.clipboard.writeText(summary).then(function () { var o = b.textContent; b.textContent = L('Kopiert ✓', 'Copied ✓'); setTimeout(function () { b.textContent = o; }, 1800); }, function () {});
     };

@@ -1,4 +1,4 @@
-# Crosslink Lab – Aktualisierung alle zwei Wochen
+# Crossfield Lab – Aktualisierung alle zwei Wochen
 
 Diese Anleitung gilt für jeden automatischen Lauf. Ziel: neue Entwicklungen zu den
 **Querschnittsthemen** (Sensorik & KI, Kreislauf, Abwärme) in allen fünf Feldern

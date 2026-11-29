@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Crosslink Lab – erzeugt die englische Fassung unter /en aus den deutschen Seiten.
+"""Crossfield Lab – erzeugt die englische Fassung unter /en aus den deutschen Seiten.
 
 Ablauf: nach build.py ausführen.
     python3 _tools/translate.py            # schreibt en/*.html, meldet fehlende Übersetzungen

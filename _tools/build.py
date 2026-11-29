@@ -95,7 +95,7 @@ foot_sub=re.sub(r'href="#(?!inhalt|top)([^"]+)"',r'href="index.html#\1"',foot)
 FILTER=''.join(f'<button type="button" data-f="{f}" aria-pressed="false">{names[f]}</button>\n' for f in order if f in data)
 
 # --- Radar-Seite ---
-radar=sub_hf(head,'Innovationsradar – Crosslink Lab','radar.html')+f'''<main id="inhalt">
+radar=sub_hf(head,'Innovationsradar – Crossfield Lab','radar.html')+f'''<main id="inhalt">
 <section>
 <div class="wrap">
 <div class="kicker">INNOVATIONSRADAR · STAND {esc(META.get('stand','November 2026')).upper()}</div>
@@ -153,11 +153,11 @@ for oid,title,intro,fl in O:
 <div class="ort-cols">
 <div><h3>Aus dem Radar ({len(ents)})</h3><ul class="ort-list">{li}</ul></div>
 <div><h3>Projektideen an diesem Ort</h3><ul class="ort-list">{pj}</ul>
-<p style="margin-top:20px"><a class="btn btn-ghost" href="mailto:info@crosslinklab.com?subject=Pilotstandort%20{esc(title).replace(' ','%20')}">Diesen Ort als Pilotstandort anbieten</a></p></div>
+<p style="margin-top:20px"><a class="btn btn-ghost" href="mailto:info@crossfield-labs.com?subject=Pilotstandort%20{esc(title).replace(' ','%20')}">Diesen Ort als Pilotstandort anbieten</a></p></div>
 </div>
 </section>
 '''
-orte=sub_hf(head,'Anwendungsorte – Crosslink Lab','orte.html')+f'''<main id="inhalt">
+orte=sub_hf(head,'Anwendungsorte – Crossfield Lab','orte.html')+f'''<main id="inhalt">
 <div class="wrap">
 <section style="padding-bottom:24px">
 <div class="kicker">WO SICH DIE FELDER TREFFEN</div>
@@ -318,7 +318,7 @@ FAQ=[('Was sind Querschnittsthemen?','Themen, die nicht zu einem einzelnen Feld 
  ('Wer steht hinter der Drehscheibe?','Liliana Menduni und Romolo Vicari. Beide kommen aus dem Datenmanagement, waren in den 1990er-Jahren zusammen als Infobroker tätig und bringen rund 70 Jahre Erfahrung als selbstständige Projektentwickler mit – mehr dazu auf der Seite „Über uns“.')]
 faq_html=''.join(f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in FAQ)
 faq_ld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]},ensure_ascii=False)
-qhead=sub_hf(head,'Querschnittsthemen – Crosslink Lab','querschnitt.html').replace('</head>',f'<script type="application/ld+json">{faq_ld}</script>\n</head>',1)
+qhead=sub_hf(head,'Querschnittsthemen – Crossfield Lab','querschnitt.html').replace('</head>',f'<script type="application/ld+json">{faq_ld}</script>\n</head>',1)
 qs=qhead+f'''<main id="inhalt">
 <section class="bg-dark qs-hero">
 <div class="wrap qs-hero-grid">
@@ -345,7 +345,7 @@ qs=qhead+f'''<main id="inhalt">
 open(S+'querschnitt.html','w').write(qs)
 
 # ================= Über uns =================
-uh=sub_hf(head,'Über uns – Crosslink Lab','ueber-uns.html')
+uh=sub_hf(head,'Über uns – Crossfield Lab','ueber-uns.html')
 ueber=uh+'''<main id="inhalt">
 <section>
 <div class="wrap">
@@ -385,7 +385,7 @@ ueber=uh+'''<main id="inhalt">
 <div class="wrap">
 <div class="kicker">DIE PRAXIS DAHINTER</div>
 <h2 style="margin-bottom:12px">Ingenieurs- und Fertigungserfahrung aus über 500 Projekten</h2>
-<p class="muted" style="margin:0 0 32px;font-size:16px;max-width:760px">Crosslink Lab ist ein Experiment – aber kein Experiment im luftleeren Raum. Hinter der Plattform steht die Arbeit von Silent Engineering an Schallschutz und Kühlung technischer Anlagen.</p>
+<p class="muted" style="margin:0 0 32px;font-size:16px;max-width:760px">Crossfield Lab ist ein Experiment – aber kein Experiment im luftleeren Raum. Hinter der Plattform steht die Arbeit von Silent Engineering an Schallschutz und Kühlung technischer Anlagen.</p>
 <div class="grid praxis-grid">
 <a class="card praxis" href="https://www.forcotech.com/" rel="noopener"><span class="mono">FORCOTECH</span><strong>Schallhauben für die Gebäudetechnik</strong><p>Modulare Schallhauben für Wärmepumpen, Kälte- und VRF-Anlagen, ausgelegt mit CFD und KI, mit Online-Konfigurator für Planer.</p><em>forcotech.com →</em></a>
 <a class="card praxis" href="https://www.esilent-schallhauben.com/" rel="noopener"><span class="mono">ESILENT</span><strong>Schallschutz für Energieanlagen</strong><p>Einhausungen für Batteriespeicher, Wechselrichter, Ladestationen, Transformatoren und weitere Energietechnik.</p><em>esilent-schallhauben.com →</em></a>
@@ -397,13 +397,13 @@ ueber=uh+'''<main id="inhalt">
 <section class="bg-white" style="border-bottom:0">
 <div class="wrap">
 <h2 style="margin-bottom:8px">Schon einmal: aus einer Recherche wurde eine Plattform</h2>
-<p class="muted" style="margin:0 0 32px;font-size:16px;max-width:720px">Crosslink Lab ist nicht unser erster Versuch, aus Wissen eine Plattform zu machen.</p>
+<p class="muted" style="margin:0 0 32px;font-size:16px;max-width:720px">Crossfield Lab ist nicht unser erster Versuch, aus Wissen eine Plattform zu machen.</p>
 <ol class="timeline">
 <li><b>1990er</b><div><strong>Infobroker im Datenmanagement</strong><p>Gemeinsam recherchieren wir Wissen für Auftraggeber, prüfen es und bereiten es für Entscheidungen auf.</p></div></li>
 <li><b>Danach</b><div><strong>Naturpellets</strong><p>Aus einem Infobroker-Auftrag entsteht mit Naturpellets eine der ersten Handelsplattformen für Biomasse. Wir bauen sie auf und verkaufen sie später.</p></div></li>
 <li><b>Seither</b><div><strong>Projektentwicklung &amp; Bildung</strong><p>Selbstständige Projektentwicklung und über 30 Jahre Erwachsenenbildung.</p></div></li>
 <li><b>2015</b><div><strong>Schallschutz für Anlagen</strong><p>Erste Projekte mit modularen Schallhauben für Wärmepumpen, Kälte- und Energieanlagen – heute in ganz Europa, in kleinerer Zahl auch in den USA und Australien; seit 2024 unter Silent Engineering.</p></div></li>
-<li class="now"><b>2026</b><div><strong>Crosslink Lab</strong><p>Dasselbe Prinzip mit heutigen Mitteln: KI-Agenten recherchieren, wir prüfen – und testen, wie weit sich das automatisieren lässt.</p></div></li>
+<li class="now"><b>2026</b><div><strong>Crossfield Lab</strong><p>Dasselbe Prinzip mit heutigen Mitteln: KI-Agenten recherchieren, wir prüfen – und testen, wie weit sich das automatisieren lässt.</p></div></li>
 </ol>
 </div>
 </section>
@@ -432,7 +432,7 @@ ueber=uh+'''<main id="inhalt">
 <div class="wrap">
 <h2 style="margin-bottom:12px">Sprechen Sie uns an</h2>
 <p class="muted" style="margin:0 0 8px;font-size:16px;max-width:640px">Sie haben eine Idee an der Schnittstelle zweier Felder, einen möglichen Pilotstandort oder Forschungsergebnisse, die in die Praxis sollen?</p>
-<div class="contact"><span>Kontakt:</span><b>info@crosslinklab.com</b><button type="button" data-copy="info@crosslinklab.com">Adresse kopieren</button></div>
+<div class="contact"><span>Kontakt:</span><b>info@crossfield-labs.com</b><button type="button" data-copy="info@crossfield-labs.com">Adresse kopieren</button></div>
 </div>
 </section>
 </main>
@@ -467,7 +467,7 @@ idea_data={
 _ix=open(S+'index.html').read()
 idea_data['syncards']={m.group(1):{'t':html.unescape(m.group(2)),'x':html.unescape(m.group(3))} for m in re.finditer(r'<div class="syn" id="syn-([a-z0-9-]+)">.*?<h3>(.*?)</h3><p>(.*?)</p>',_ix,flags=re.S)}
 idea_json=json.dumps(idea_data,ensure_ascii=False).replace('</','<\\/')
-ih=sub_hf(head,'Ideen-Konfigurator – Crosslink Lab','ideen.html')
+ih=sub_hf(head,'Ideen-Konfigurator – Crossfield Lab','ideen.html')
 ideen=ih+f'''<main id="inhalt">
 <section class="bg-dark" style="padding:56px 0 40px">
 <div class="wrap">
@@ -520,8 +520,8 @@ ideen=ih+f'''<main id="inhalt">
 <div class="ik-block"><h2>Verwandte Projektideen &amp; Orte</h2><ul id="ik-proj" class="ort-list"></ul></div>
 <div class="ik-cta">
 <div><strong>Vertiefte Recherche anfordern</strong><p>Wir lassen KI-Agenten aktuelle Publikationen, forschende Institutionen und passende Förderprogramme zu Ihrer Idee suchen, prüfen die Ergebnisse und melden uns mit einem Steckbrief.</p></div>
-<div class="btns"><a id="ik-send" class="btn btn-mint" href="mailto:info@crosslinklab.com">Idee per E-Mail einreichen</a><button type="button" id="ik-copy" class="btn btn-ghost" style="color:#F3F4EF;border-color:#F3F4EF">Text kopieren</button></div>
-<p class="ik-note" style="color:#A8B2AC">E-Mail-Programm öffnet sich nicht? Kopieren Sie den Text und senden Sie ihn an info@crosslinklab.com.</p>
+<div class="btns"><a id="ik-send" class="btn btn-mint" href="mailto:info@crossfield-labs.com">Idee per E-Mail einreichen</a><button type="button" id="ik-copy" class="btn btn-ghost" style="color:#F3F4EF;border-color:#F3F4EF">Text kopieren</button></div>
+<p class="ik-note" style="color:#A8B2AC">E-Mail-Programm öffnet sich nicht? Kopieren Sie den Text und senden Sie ihn an info@crossfield-labs.com.</p>
 </div>
 </div>
 </div>
@@ -535,14 +535,14 @@ open(S+'ideen.html','w').write(ideen)
 print('ideen ok', len(idea_data['entries']), 'entries,', sum(1 for e in idea_data['entries'] if e['p']), 'with partner')
 
 # ================= Das Experiment =================
-eh=sub_hf(head,'Das Experiment – Crosslink Lab','experiment.html')
+eh=sub_hf(head,'Das Experiment – Crossfield Lab','experiment.html')
 nf=len([f for f in order if f in data])
 exp=eh+f'''<main id="inhalt">
 <section class="bg-dark" style="padding:64px 0">
 <div class="wrap">
 <div class="kicker" style="color:var(--mint)">DAS EXPERIMENT</div>
 <h1 style="color:#F3F4EF;margin-bottom:18px;max-width:900px">Lässt sich Innovationsrecherche automatisieren?</h1>
-<p style="font-size:18px;max-width:760px;margin:0">Crosslink Lab testet, wie weit KI-Agenten die Arbeit eines Infobrokers übernehmen können: Quellen finden, prüfen, zusammenfassen, Verbindungen zwischen Fachgebieten erkennen und passende Partner vorschlagen. Ein Experiment von Silent Engineering – ohne Geschäftsmodell, mit offenem Ergebnis.</p>
+<p style="font-size:18px;max-width:760px;margin:0">Crossfield Lab testet, wie weit KI-Agenten die Arbeit eines Infobrokers übernehmen können: Quellen finden, prüfen, zusammenfassen, Verbindungen zwischen Fachgebieten erkennen und passende Partner vorschlagen. Ein Experiment von Silent Engineering – ohne Geschäftsmodell, mit offenem Ergebnis.</p>
 </div>
 </section>
 <section>
@@ -604,7 +604,7 @@ exp=eh+f'''<main id="inhalt">
 <section>
 <div class="wrap" style="max-width:860px">
 <h2 style="margin-bottom:12px">Transparenz</h2>
-<p style="font-size:16px;color:var(--text);line-height:1.65;margin:0">Die Einträge im Radar, die Synergie-Vorschläge und die Entwürfe der Projektideen entstehen mit Unterstützung von KI-Agenten und werden von uns geprüft und freigegeben. Jede Aussage im Radar ist mit ihrer Quelle verlinkt. Fehler, die uns auffallen oder gemeldet werden, korrigieren wir. Crosslink Lab ist ein nicht kommerzielles Experiment von Silent Engineering di Romolo Vicari, initiiert von Liliana Menduni und Romolo Vicari.</p>
+<p style="font-size:16px;color:var(--text);line-height:1.65;margin:0">Die Einträge im Radar, die Synergie-Vorschläge und die Entwürfe der Projektideen entstehen mit Unterstützung von KI-Agenten und werden von uns geprüft und freigegeben. Jede Aussage im Radar ist mit ihrer Quelle verlinkt. Fehler, die uns auffallen oder gemeldet werden, korrigieren wir. Crossfield Lab ist ein nicht kommerzielles Experiment von Silent Engineering di Romolo Vicari, initiiert von Liliana Menduni und Romolo Vicari.</p>
 </div>
 </section>
 </main>
