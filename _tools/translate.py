@@ -241,6 +241,13 @@ def build_en(page):
         for a in ('href', 'src'):
             if t.has_attr(a) and asset(t[a]):
                 t[a] = '../' + t[a]
+    # Externe Links mit englischer Entsprechung
+    _lp = ROOT / '_tools/i18n/links_en.json'
+    if _lp.exists():
+        _lm = json.loads(_lp.read_text(encoding='utf-8'))
+        for t in soup.find_all('a', href=True):
+            if t['href'] in _lm:
+                t['href'] = _lm[t['href']]
     # Auswahllisten: interne Werte deutsch lassen
     for o in soup.find_all('option'):
         if not o.has_attr('value'):
