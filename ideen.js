@@ -8,49 +8,44 @@
   var EN = document.documentElement.lang === 'en';
   function L(de, en) { return EN ? en : de; }
   var TAG_NAMES = EN ? { 'Sensorik & KI': 'Sensing & AI', 'Kreislauf': 'Circularity', 'Abwärme': 'Waste heat' } : { 'Sensorik & KI': 'Sensorik & KI', 'Kreislauf': 'Kreislauf', 'Abwärme': 'Abwärme' };
-  var COLORS = { schall: 'var(--schall)', kuehl: 'var(--kuehl)', co2: 'var(--co2)', boden: 'var(--boden)', wasser: 'var(--wasser)' };
+  var COLORS = { schall: 'var(--schall)', abwaerme: 'var(--abwaerme)', kuehl: 'var(--kuehl)', co2: 'var(--co2)' };
 
   // Schlüsselbegriffe je Feld (Wortstämme; auch in zusammengesetzten Wörtern erkannt)
   var FIELD_KEYS = {
     schall: ['lärm', 'laerm', 'schall', 'akust', 'geräusch', 'dezibel', 'leise', 'ventilat', 'lüfter', 'tonal', 'dämpf', 'absorb', 'haube', 'einhaus', 'immission', 'noise', 'sound', 'acoust', 'quiet', 'fan', 'decibel', 'enclos', 'muffl'],
     kuehl: ['kühl', 'kuehl', 'kälte', 'kaelte', 'wärmepump', 'waermepump', 'klima', 'rückkühl', 'adiabat', 'kältemittel', 'r290', 'chiller', 'hitze', 'temperatur', 'heiz', 'fernwärme', 'cool', 'heatpump', 'districtheat', 'refrig', 'hvac', 'evapor', 'heating'],
     co2: ['co2', 'kohlenstoff', 'carbon', 'treibhaus', 'abscheid', 'dac', 'sorben', 'pflanzenkohle', 'biokohle', 'biochar', 'zertifik', 'senke', 'klimaneutral', 'gesteinsmehl', 'verwitter', 'mineralis', 'capture', 'sequest', 'removal', 'greenhouse', 'weathering'],
-    boden: ['boden', 'erosion', 'hanglage', 'hangsicher', 'hangrutsch', 'böschung', 'boeschung', 'geotextil', 'rutsch', 'deich', 'substrat', 'erdaushub', 'setzung', 'erdreich', 'wall', 'begrün', 'soil', 'slope', 'embankment', 'geotext', 'landslide', 'levee', 'dike', 'excavat', 'erosi'],
-    wasser: ['wasser', 'regenwasser', 'niederschlag', 'regenrückhalt', 'grauwasser', 'versicker', 'schwamm', 'retention', 'feucht', 'starkregen', 'zisterne', 'verdunst', 'trinkwasser', 'abwasser', 'water', 'rainwater', 'rainfall', 'storm', 'sponge', 'greywater', 'graywater', 'cistern', 'drain', 'humid']
+    abwaerme: ['abwärme', 'abwaerme', 'fernwärme', 'nahwärme', 'wärmenetz', 'wärmerück', 'wärmenutz', 'serverwärme', 'prozesswärme', 'sorption', 'wasteheat', 'districtheat', 'heatrecover', 'heatnetwork']
   };
   var TAG_KEYS = {
     'Sensorik & KI': ['sensor', 'iot', 'künstlich', 'daten', 'monitor', 'überwach', 'digital', 'zwilling', 'messung', 'messdaten', 'messtechnik', 'messen', 'algorith', 'prognos', 'lorawan', 'satellit', 'steuerung', 'regelung', 'artificial', 'data', 'monitor', 'twin', 'measur', 'predict'],
-    'Kreislauf': ['recycl', 'rückbau', 'rueckbau', 'kreislauf', 'reststoff', 'wiederverw', 'modular', 'abfall', 'sekundär', 'erdaushub', 'upcycl', 'circular', 'reuse', 'dismantl', 'secondary'],
-    'Abwärme': ['abwärme', 'abwaerme', 'fernwärme', 'wärmerück', 'wärmenutz', 'rechenzentr', 'serverwärme', 'wasteheat', 'datacent', 'districtheat', 'heatrecover']
+    'Kreislauf': ['recycl', 'rückbau', 'rueckbau', 'kreislauf', 'reststoff', 'wiederverw', 'modular', 'abfall', 'sekundär', 'erdaushub', 'upcycl', 'circular', 'reuse', 'dismantl', 'secondary']
   };
   var SHORT = { ki: 'Sensorik & KI', ai: 'Sensorik & KI' };
   var ORT_KEYS = {
     rechenzentrum: ['rechenzentr', 'datacent', 'server'],
     dach: ['dach', 'gründach', 'fassade', 'gebäude', 'gebaeude', 'hochbau', 'holzbau', 'technikzentrale', 'büro', 'wohnbau', 'roof', 'building', 'facade', 'office', 'residential'],
-    boeschung: ['böschung', 'boeschung', 'deich', 'straße', 'strasse', 'bahn', 'autobahn', 'hanglage', 'wall', 'slope', 'embankment', 'motorway', 'roadside', 'railway', 'highway', 'levee', 'dike'],
     energie: ['batteriespeicher', 'bess', 'kraftwerk', 'umspann', 'solarpark', 'windpark', 'trafo', 'battery', 'substation', 'transformer'],
     quartier: ['quartier', 'stadt', 'kommun', 'siedlung', 'wohngebiet', 'schule', 'klinik', 'district', 'cities', 'urban', 'municipal', 'neighbourhood', 'neighborhood', 'school', 'hospital']
   };
-  var ORT_NAMES = EN ? { rechenzentrum: 'Data centre', dach: 'Building: roof, façade, plant room', boeschung: 'Slope, dike & transport route', energie: 'Energy site', quartier: 'District & urban climate' } : { rechenzentrum: 'Rechenzentrum', dach: 'Gebäude: Dach, Fassade, Technikzentrale', boeschung: 'Böschung, Deich & Verkehrsweg', energie: 'Energiestandort', quartier: 'Quartier & Stadtklima' };
+  var ORT_NAMES = EN ? { rechenzentrum: 'Data centre', dach: 'Building: roof, façade, plant room', energie: 'Energy site', quartier: 'District & urban climate' } : { rechenzentrum: 'Rechenzentrum', dach: 'Gebäude: Dach, Fassade, Technikzentrale', energie: 'Energiestandort', quartier: 'Quartier & Stadtklima' };
   var ROLES = EN ? {
     schall: ['Acoustic test institute or noise consultant', 'Manufacturer of noise control and enclosures'],
     kuehl: ['Manufacturer of heat pumps or chillers', 'Refrigeration and HVAC contractor'],
-    co2: ['Research on carbon capture or biochar', 'Certifier for carbon removals'],
-    boden: ['Geotechnical or soil research', 'Landscaping and earthworks'],
-    wasser: ['Urban drainage or water management', 'Stormwater management planner']
+    abwaerme: ['Planner for heat networks and waste heat use', 'Manufacturer of large heat pumps or sorption chillers'],
+    co2: ['Research on carbon capture', 'Certifier for carbon removals']
   } : {
     schall: ['Akustik-Prüfinstitut oder Schallgutachter', 'Hersteller von Schallschutz und Einhausungen'],
     kuehl: ['Hersteller von Wärmepumpen oder Kälteanlagen', 'Anlagenbauer Kälte- und Klimatechnik'],
-    co2: ['Forschung zu CO₂-Abscheidung oder Pflanzenkohle', 'Zertifizierer für CO₂-Entnahmen'],
-    boden: ['Geotechnik- oder Bodenforschung', 'Landschafts- und Erdbau'],
-    wasser: ['Stadtentwässerung oder Wasserwirtschaft', 'Planer für Regenwassermanagement']
+    abwaerme: ['Planer für Wärmenetze und Abwärmenutzung', 'Hersteller von Großwärmepumpen oder Sorptionskälte'],
+    co2: ['Forschung zu CO₂-Abscheidung', 'Zertifizierer für CO₂-Entnahmen']
   };
   var ORT_ROLES = EN ? {
     rechenzentrum: 'Data centre operator as pilot site', dach: 'Owner or developer of a suitable building',
-    boeschung: 'Municipality or infrastructure owner with a pilot section', energie: 'Operator of an energy site', quartier: 'Municipality or housing company'
+    energie: 'Operator of an energy site', quartier: 'Municipality or housing company'
   } : {
     rechenzentrum: 'Betreiber eines Rechenzentrums als Pilotstandort', dach: 'Bauherr oder Eigentümer eines geeigneten Gebäudes',
-    boeschung: 'Kommune oder Baulastträger mit Pilotstrecke', energie: 'Betreiber eines Energiestandorts', quartier: 'Kommune oder Wohnungsunternehmen'
+    energie: 'Betreiber eines Energiestandorts', quartier: 'Kommune oder Wohnungsunternehmen'
   };
   var TAG_ROLES = EN ? { 'Sensorik & KI': 'Specialist in sensing, IoT or data analysis', 'Kreislauf': 'Partner for recycling and dismantling', 'Abwärme': 'Planner for heat networks and waste heat use' } : { 'Sensorik & KI': 'Spezialist für Sensorik, IoT oder Datenanalyse', 'Kreislauf': 'Partner für Recycling und Rückbau', 'Abwärme': 'Planer für Wärmenetze und Abwärmenutzung' };
 

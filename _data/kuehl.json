@@ -1,197 +1,204 @@
 [
-  {
-    "feld": "kuehl",
-    "typ": "KI",
-    "titel": "KI-optimierte Mikrokanäle kühlen Chips direkt im Silizium",
-    "text": "Microsoft hat Kühlflüssigkeit über haarfeine, nach Blattadern geformte Kanäle auf der Chiprückseite geführt; KI lenkt das Medium gezielt zu Hotspots. Im Labor war die Wärmeabfuhr bis zu dreimal höher als mit Cold Plates.",
-    "trl": "4–5",
-    "quelle": "Microsoft (mit Corintis)",
-    "url": "https://news.microsoft.com/source/features/innovation/microfluidics-liquid-cooling-ai-chips/",
-    "datum": "September 2025",
-    "synergie": "Idee: Wenn Chips direkt flüssig gekühlt werden, können Lüfter und Rückkühler kleiner ausfallen – das senkt die Schallemission von Rechenzentren und verändert die Auslegung von Schallhauben.",
-    "synergie_feld": "schall",
-    "region": "nordamerika",
-    "en": {
-      "titel": "AI-optimised microchannels cool chips directly in the silicon",
-      "text": "Microsoft has routed coolant through hair-thin channels shaped like leaf veins on the back of the chip; AI directs the fluid to hotspots. In the lab, heat removal was up to three times higher than with cold plates.",
-      "synergie": "Idea: When chips are liquid-cooled directly, fans and dry coolers can be smaller – reducing data centre noise emissions and changing how acoustic enclosures are designed."
-    }
-  },
-  {
-    "feld": "kuehl",
-    "typ": "KI",
-    "titel": "Physikbasiertes Reinforcement Learning senkt Kühlenergie im Rechenzentrum",
-    "text": "Ein Team der Penn State trainierte einen KI-Agenten an einem digitalen Zwilling, der die Kühlung nach Wetter und Strompreis steuert. In der Simulation sank der Kühlenergiebedarf um über 24 %; ein Praxiseinsatz in Pennsylvania ist geplant.",
-    "trl": "4–6",
-    "quelle": "Penn State College of Engineering (IEEE ITherm 2026)",
-    "url": "https://news.engr.psu.edu/2026/zuo-wangda-data-center-cooling-software.aspx",
-    "datum": "April 2026",
-    "synergie": "Idee: Schallgrenzwerte, etwa nächtliche Immissionsrichtwerte, könnten als zusätzliche Nebenbedingung in den KI-Regler einfließen, damit Ventilatordrehzahlen lärm- und energieoptimal geführt werden.",
-    "synergie_feld": "schall",
-    "region": "nordamerika",
-    "en": {
-      "titel": "Physics-based reinforcement learning cuts cooling energy in data centres",
-      "text": "A Penn State team trained an AI agent on a digital twin that controls cooling according to weather and electricity price. In simulation, cooling energy demand fell by more than 24%; a field deployment in Pennsylvania is planned.",
-      "synergie": "Idea: Noise limits, such as night-time immission values, could be added to the AI controller as a further constraint so that fan speeds are run optimally for both noise and energy."
-    }
-  },
-  {
-    "feld": "kuehl",
-    "typ": "Studie",
-    "titel": "Adsorptions-Wärmepumpe macht 40-°C-Abwärme zu Kälte",
-    "text": "Das koreanische KIMM hat einen 10-kW-Prototyp entwickelt, der chemische Adsorption mit einem elektrochemischen Verdichter ohne bewegte Teile und Ammoniak kombiniert. Schon rund 40 °C warme Abwärme reicht als Antrieb, statt der sonst üblichen über 70 °C.",
-    "trl": "4–5",
-    "quelle": "Korea Institute of Machinery and Materials (KIMM), via refindustry.com",
-    "url": "https://refindustry.com/news/kimm-develops-heat-pump-using-40c-waste-heat-for-cooling/",
-    "datum": "August 2026",
-    "synergie": "Idee: Der nahezu geräusch- und vibrationsfreie Verdichter eignet sich für lärmsensible Standorte wie Kliniken und Schulen, wo heute aufwendige Schallhauben um konventionelle Kälteanlagen nötig sind.",
-    "synergie_feld": "schall",
-    "region": "asien-pazifik",
-    "en": {
-      "titel": "Adsorption heat pump turns 40 °C waste heat into cooling",
-      "text": "Korea's KIMM has developed a 10 kW prototype that combines chemical adsorption with an electrochemical compressor without moving parts and with ammonia. Waste heat at around 40 °C is enough to drive it, instead of the usual 70 °C or more.",
-      "synergie": "Idea: The almost noise- and vibration-free compressor suits noise-sensitive sites such as hospitals and schools, where elaborate acoustic enclosures around conventional chillers are needed today."
-    }
-  },
-  {
-    "feld": "kuehl",
-    "typ": "Material",
-    "titel": "Zementbasierte Farbe kühlt per Abstrahlung und Verdunstung",
-    "text": "Eine in Science veröffentlichte Beschichtung reflektiert den Großteil des Sonnenlichts, strahlt Wärme im Infrarot ab und gibt zusätzlich gespeichertes Wasser langsam ab. In Singapur blieben Testhäuser innen über 4,5 °C kühler als mit anderen Anstrichen.",
-    "trl": "5–6",
-    "quelle": "Science (Fei, Zhang, Han et al.), berichtet von Anthropocene Magazine",
-    "url": "https://www.anthropocenemagazine.org/2025/06/new-paint-sweats-to-cool-off-buildings/",
-    "datum": "Juni 2025",
-    "synergie": "Idee: Die Wasserversorgung solcher verdunstungsaktiven Fassaden ließe sich mit Regenwasserrückhalt aus sensorüberwachten Geotextilien im umgebenden Boden koppeln.",
-    "synergie_feld": "boden",
-    "region": "asien-pazifik",
-    "en": {
-      "titel": "Cement-based paint cools by radiation and evaporation",
-      "text": "A coating published in Science reflects most sunlight, radiates heat in the infrared and also slowly releases stored water. In Singapore, test houses stayed more than 4.5 °C cooler inside than with other paints.",
-      "synergie": "Idea: The water supply of such evaporation-active façades could be coupled with rainwater retention from sensor-monitored geotextiles in the surrounding soil."
-    }
-  },
-  {
-    "feld": "kuehl",
-    "typ": "Konzept",
-    "titel": "Supercomputer-Abwärme speist Dresdner Fernwärmenetz",
-    "text": "An der TU Dresden heben drei Großwärmepumpen mit zusammen 3,9 MW das bis zu 55 °C warme Kühlwasser der Hochleistungsrechner auf rund 90 °C für das Fernwärmenetz. Damit lassen sich etwa 3.700 Haushalte versorgen, im Sommer entfällt zudem Kühlturmbetrieb.",
-    "trl": "8–9",
-    "quelle": "TU Dresden / SachsenEnergie",
-    "url": "https://tu-dresden.de/tu-dresden/newsportal/news/heizen-mit-der-abwaerme-von-servern-waermepumpen-an-der-tud-erzeugen-ganzjaehrig-co2-freie-fernwaerme",
-    "datum": "März 2026",
-    "synergie": "Idee: Ganzjährig verfügbare Rechenzentrumsabwärme könnte nach Temperaturanhebung auch die Regeneration von Sorbentien in CO₂-Abscheideanlagen (Direct Air Capture) mit Wärme versorgen.",
-    "synergie_feld": "co2",
-    "region": "europa",
-    "en": {
-      "titel": "Supercomputer waste heat feeds Dresden's district heating network",
-      "text": "At TU Dresden, three large heat pumps with a combined 3.9 MW raise the up-to-55 °C cooling water of the high-performance computers to around 90 °C for the district heating network. This can supply about 3,700 households and removes the need for cooling towers in summer.",
-      "synergie": "Idea: Year-round data centre waste heat, once its temperature is raised, could also supply heat for sorbent regeneration in direct air capture plants."
-    }
-  },
-  {
-    "feld": "kuehl",
-    "typ": "Konzept",
-    "titel": "Köln baut 150-MW-Flusswasser-Wärmepumpe am Rhein",
-    "text": "RheinEnergie hat in Köln-Niehl mit dem Hauptbau einer Großwärmepumpe aus drei 50-MW-Modulen begonnen, die dem Rhein Wärme entzieht und ein natürliches Kältemittel nutzt. Ab 2028 soll sie Fernwärme für bis zu 50.000 Haushalte liefern.",
-    "trl": "8–9",
-    "quelle": "ingenieur.de (VDI Verlag)",
-    "url": "https://www.ingenieur.de/technik/fachbereiche/energie/koln-baut-riesen-warmepumpe-so-heizt-der-rhein-bald-50-000-haushalte/",
-    "datum": "Juni 2026",
-    "synergie": "Idee: Ein- und Auslaufbauwerke solcher Flusswärmepumpen greifen in Uferzonen ein – Geotextilien mit IoT-Sensorik könnten dort Böschungen sichern und Auskolkung früh melden.",
-    "synergie_feld": "boden",
-    "region": "europa",
-    "en": {
-      "titel": "Cologne builds a 150 MW river-water heat pump on the Rhine",
-      "text": "RheinEnergie has started main construction in Cologne-Niehl of a large heat pump made of three 50 MW modules that extracts heat from the Rhine and uses a natural refrigerant. From 2028 it is to supply district heat for up to 50,000 households.",
-      "synergie": "Idea: The intake and outlet structures of such river heat pumps intervene in bank zones – geotextiles with IoT sensors could secure embankments there and report scouring early."
-    }
-  },
-  {
-    "feld": "kuehl",
-    "typ": "Regulierung",
-    "titel": "F-Gas-Verordnung (EU) 2024/573: Stufenplan zum Ausstieg aus F-Gasen",
-    "text": "Die revidierte Verordnung verbietet schrittweise Wärmepumpen und Klimageräte mit F-Gasen über GWP 150, beginnend 2027 bei Monoblöcken bis 50 kW; Split-Geräte folgen bis 2035. Der HFKW-Verbrauch in der EU soll bis 2050 vollständig auslaufen.",
-    "trl": "–",
-    "quelle": "Heat Pumping Technologies (IEA TCP)",
-    "url": "https://heatpumpingtechnologies.org/?p=59473",
-    "datum": "Februar 2024",
-    "synergie": "Idee: Mit dem Umstieg auf R290 müssen Schallhauben für Außengeräte künftig auch Anforderungen an Belüftung und Schutzbereiche für brennbare Kältemittel erfüllen.",
-    "synergie_feld": "schall",
-    "region": "europa",
-    "en": {
-      "titel": "F-gas Regulation (EU) 2024/573: phased exit from F-gases",
-      "text": "The revised regulation gradually bans heat pumps and air conditioners with F-gases above GWP 150, starting in 2027 with monoblocs up to 50 kW; split units follow by 2035. HFC consumption in the EU is to be phased out completely by 2050.",
-      "synergie": "Idea: With the switch to R290, acoustic enclosures for outdoor units will also have to meet requirements for ventilation and safety zones for flammable refrigerants."
-    }
-  },
-  {
-    "feld": "kuehl",
-    "typ": "Regulierung",
-    "titel": "EnEfG-Novelle lockert Abwärmepflicht für Rechenzentren",
-    "text": "Ein Regierungsentwurf will die deutschen Vorgaben auf EU-Niveau zurückführen: Abwärme soll nur noch genutzt werden müssen, wenn ein passendes Wärmenetz in der Nähe ist, und Fristen verlängern sich. Im Oktober 2026 fand dazu die Bundestagsanhörung statt.",
-    "trl": "–",
-    "quelle": "Deutscher Bundestag",
-    "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw41-pa-wirtschaft-energieeffizienzrichtlinie-1218082",
-    "datum": "Oktober 2026",
-    "synergie": "Idee: Wo kein Wärmenetz erreichbar ist, könnte Rechenzentrumsabwärme vor Ort für CO₂-Abscheidung oder andere Niedertemperaturprozesse genutzt werden, statt über Rückkühler verloren zu gehen.",
-    "synergie_feld": "co2",
-    "region": "europa",
-    "en": {
-      "titel": "Amendment to Germany's Energy Efficiency Act eases waste heat duty for data centres",
-      "text": "A government draft aims to bring German requirements back to EU level: waste heat would only have to be used if a suitable heat network is nearby, and deadlines are extended. The Bundestag hearing took place in October 2026.",
-      "synergie": "Idea: Where no heat network is within reach, data centre waste heat could be used on site for carbon capture or other low-temperature processes instead of being lost through dry coolers."
-    }
-  },
-  {
-    "feld": "kuehl",
-    "typ": "Studie",
-    "titel": "MARGRET Bioshade: Kennwerte für Kühlung durch Fassaden- und Dachgrün",
-    "text": "Ein Forschungsverbund misst bis 2028 an Prüfboxen und einem Gründach-Teststand, wie stark Begrünung Fenster verschattet und Gebäude kühlt, inklusive Wasserbilanz bei Starkregen. Daraus sollen Kennwerte für Energieausweise, Normen und Simulation entstehen.",
-    "trl": "5–7",
-    "quelle": "FFG Projektdatenbank",
-    "url": "https://projekte.ffg.at/projekt/5142878",
-    "datum": "Februar 2026",
-    "synergie": "Idee: Die Messinfrastruktur könnte um Schallmessungen ergänzt werden, um den Dämpfungseffekt von Grünfassaden vor Technikflächen erstmals mit Kennwerten zu belegen.",
-    "synergie_feld": "schall",
-    "querschnitt": [
-      "Sensorik & KI"
-    ],
-    "partner": "AEE INTEC, IBO, BOKU Wien, GrünStattGrau, Hochschule Luzern",
-    "orte_fix": [
-      "dach"
-    ],
-    "hinzugefuegt": "2026-11-29",
-    "region": "europa",
-    "en": {
-      "titel": "MARGRET Bioshade: performance data for cooling by green façades and roofs",
-      "text": "Until 2028, a research consortium is measuring on test boxes and a green roof test rig how much greenery shades windows and cools buildings, including the water balance during heavy rain. The results are to provide parameters for energy certificates, standards and simulation.",
-      "synergie": "Idea: The measuring infrastructure could be extended with acoustic measurements to quantify, for the first time, the damping effect of green façades in front of plant areas."
-    }
-  },
-  {
-    "feld": "kuehl",
-    "typ": "Konzept",
-    "titel": "LC R290: Propan-Wärmepumpen für Bestands-Mehrfamilienhäuser",
-    "text": "Fraunhofer ISE hat mit 20 Firmen drei Propan-Demonstratoren entwickelt, darunter eine Außeneinheit mit 20 % weniger Füllmenge und 15 % mehr Effizienz. Über 100 Ausströmtests bestätigten das Sicherheitskonzept des belüfteten Gehäuses.",
-    "trl": "4–6",
-    "quelle": "Fraunhofer ISE",
-    "url": "https://www.ise.fraunhofer.de/de/presse-und-medien/presseinformationen/2026/propan-waermepumpen-fuer-mehrfamilienhaeuser-fraunhofer-ise-entwickelt-loesungskonzepte.html",
-    "datum": "Juli 2026",
-    "synergie": "Idee: Ein belüftetes Gehäuse für R290-Geräte könnte von vornherein als Schallhaube mit Absorberkulissen konzipiert werden, sodass Sicherheit und Lärmschutz eine Baugruppe bilden.",
-    "synergie_feld": "schall",
-    "querschnitt": [],
-    "partner": "Fraunhofer ISE",
-    "orte_fix": [
-      "dach",
-      "quartier"
-    ],
-    "hinzugefuegt": "2026-11-29",
-    "region": "europa",
-    "en": {
-      "titel": "LC R290: propane heat pumps for existing multi-family buildings",
-      "text": "Fraunhofer ISE and 20 companies have developed three propane demonstrators, including an outdoor unit with 20% less refrigerant charge and 15% higher efficiency. More than 100 leakage tests confirmed the safety concept of the ventilated housing.",
-      "synergie": "Idea: A ventilated housing for R290 units could be designed from the outset as an acoustic enclosure with absorber splitters, so that safety and noise control form one assembly."
-    }
+ {
+  "feld": "kuehl",
+  "typ": "KI",
+  "titel": "KI-optimierte Mikrokanäle kühlen Chips direkt im Silizium",
+  "text": "Microsoft hat Kühlflüssigkeit über haarfeine, nach Blattadern geformte Kanäle auf der Chiprückseite geführt; KI lenkt das Medium gezielt zu Hotspots. Im Labor war die Wärmeabfuhr bis zu dreimal höher als mit Cold Plates.",
+  "trl": "4–5",
+  "quelle": "Microsoft (mit Corintis)",
+  "url": "https://news.microsoft.com/source/features/innovation/microfluidics-liquid-cooling-ai-chips/",
+  "datum": "September 2025",
+  "synergie": "Idee: Wenn Chips direkt flüssig gekühlt werden, können Lüfter und Rückkühler kleiner ausfallen – das senkt die Schallemission von Rechenzentren und verändert die Auslegung von Schallhauben.",
+  "synergie_feld": "schall",
+  "region": "nordamerika",
+  "en": {
+   "titel": "AI-optimised microchannels cool chips directly in the silicon",
+   "text": "Microsoft has routed coolant through hair-thin channels shaped like leaf veins on the back of the chip; AI directs the fluid to hotspots. In the lab, heat removal was up to three times higher than with cold plates.",
+   "synergie": "Idea: When chips are liquid-cooled directly, fans and dry coolers can be smaller – reducing data centre noise emissions and changing how acoustic enclosures are designed."
   }
+ },
+ {
+  "feld": "kuehl",
+  "typ": "KI",
+  "titel": "Physikbasiertes Reinforcement Learning senkt Kühlenergie im Rechenzentrum",
+  "text": "Ein Team der Penn State trainierte einen KI-Agenten an einem digitalen Zwilling, der die Kühlung nach Wetter und Strompreis steuert. In der Simulation sank der Kühlenergiebedarf um über 24 %; ein Praxiseinsatz in Pennsylvania ist geplant.",
+  "trl": "4–6",
+  "quelle": "Penn State College of Engineering (IEEE ITherm 2026)",
+  "url": "https://news.engr.psu.edu/2026/zuo-wangda-data-center-cooling-software.aspx",
+  "datum": "April 2026",
+  "synergie": "Idee: Schallgrenzwerte, etwa nächtliche Immissionsrichtwerte, könnten als zusätzliche Nebenbedingung in den KI-Regler einfließen, damit Ventilatordrehzahlen lärm- und energieoptimal geführt werden.",
+  "synergie_feld": "schall",
+  "region": "nordamerika",
+  "en": {
+   "titel": "Physics-based reinforcement learning cuts cooling energy in data centres",
+   "text": "A Penn State team trained an AI agent on a digital twin that controls cooling according to weather and electricity price. In simulation, cooling energy demand fell by more than 24%; a field deployment in Pennsylvania is planned.",
+   "synergie": "Idea: Noise limits, such as night-time immission values, could be added to the AI controller as a further constraint so that fan speeds are run optimally for both noise and energy."
+  }
+ },
+ {
+  "feld": "kuehl",
+  "typ": "Material",
+  "titel": "Zementbasierte Farbe kühlt per Abstrahlung und Verdunstung",
+  "text": "Eine in Science veröffentlichte Beschichtung reflektiert den Großteil des Sonnenlichts, strahlt Wärme im Infrarot ab und gibt zusätzlich gespeichertes Wasser langsam ab. In Singapur blieben Testhäuser innen über 4,5 °C kühler als mit anderen Anstrichen.",
+  "trl": "5–6",
+  "quelle": "Science (Fei, Zhang, Han et al.), berichtet von Anthropocene Magazine",
+  "url": "https://www.anthropocenemagazine.org/2025/06/new-paint-sweats-to-cool-off-buildings/",
+  "datum": "Juni 2025",
+  "synergie": "Idee: Kühlbeschichtungen auf den Paneelen von Schallhauben könnten verhindern, dass sich die Einhausung in der Sonne aufheizt, und so die Ansaugtemperatur der Geräte niedrig halten.",
+  "synergie_feld": "schall",
+  "region": "asien-pazifik",
+  "en": {
+   "titel": "Cement-based paint cools by radiation and evaporation",
+   "text": "A coating published in Science reflects most sunlight, radiates heat in the infrared and also slowly releases stored water. In Singapore, test houses stayed more than 4.5 °C cooler inside than with other paints.",
+   "synergie": "Idea: Cooling coatings on the panels of acoustic enclosures could stop the enclosure heating up in the sun and so keep the intake temperature of the units low."
+  }
+ },
+ {
+  "feld": "kuehl",
+  "typ": "Konzept",
+  "titel": "Köln baut 150-MW-Flusswasser-Wärmepumpe am Rhein",
+  "text": "RheinEnergie hat in Köln-Niehl mit dem Hauptbau einer Großwärmepumpe aus drei 50-MW-Modulen begonnen, die dem Rhein Wärme entzieht und ein natürliches Kältemittel nutzt. Ab 2028 soll sie Fernwärme für bis zu 50.000 Haushalte liefern.",
+  "trl": "8–9",
+  "quelle": "ingenieur.de (VDI Verlag)",
+  "url": "https://www.ingenieur.de/technik/fachbereiche/energie/koln-baut-riesen-warmepumpe-so-heizt-der-rhein-bald-50-000-haushalte/",
+  "datum": "Juni 2026",
+  "synergie": "Idee: Großwärmepumpen dieser Größe stehen oft nah an Wohngebieten – modulare Schallhauben für Verdichter und Rückkühler werden dort Teil der Genehmigung.",
+  "synergie_feld": "schall",
+  "region": "europa",
+  "en": {
+   "titel": "Cologne builds a 150 MW river-water heat pump on the Rhine",
+   "text": "RheinEnergie has started main construction in Cologne-Niehl of a large heat pump made of three 50 MW modules that extracts heat from the Rhine and uses a natural refrigerant. From 2028 it is to supply district heat for up to 50,000 households.",
+   "synergie": "Idea: Large heat pumps of this size often stand close to residential areas – modular acoustic enclosures for compressors and coolers become part of the permit there."
+  }
+ },
+ {
+  "feld": "kuehl",
+  "typ": "Regulierung",
+  "titel": "F-Gas-Verordnung (EU) 2024/573: Stufenplan zum Ausstieg aus F-Gasen",
+  "text": "Die revidierte Verordnung verbietet schrittweise Wärmepumpen und Klimageräte mit F-Gasen über GWP 150, beginnend 2027 bei Monoblöcken bis 50 kW; Split-Geräte folgen bis 2035. Der HFKW-Verbrauch in der EU soll bis 2050 vollständig auslaufen.",
+  "trl": "–",
+  "quelle": "Heat Pumping Technologies (IEA TCP)",
+  "url": "https://heatpumpingtechnologies.org/?p=59473",
+  "datum": "Februar 2024",
+  "synergie": "Idee: Mit dem Umstieg auf R290 müssen Schallhauben für Außengeräte künftig auch Anforderungen an Belüftung und Schutzbereiche für brennbare Kältemittel erfüllen.",
+  "synergie_feld": "schall",
+  "region": "europa",
+  "en": {
+   "titel": "F-gas Regulation (EU) 2024/573: phased exit from F-gases",
+   "text": "The revised regulation gradually bans heat pumps and air conditioners with F-gases above GWP 150, starting in 2027 with monoblocs up to 50 kW; split units follow by 2035. HFC consumption in the EU is to be phased out completely by 2050.",
+   "synergie": "Idea: With the switch to R290, acoustic enclosures for outdoor units will also have to meet requirements for ventilation and safety zones for flammable refrigerants."
+  }
+ },
+ {
+  "feld": "kuehl",
+  "typ": "Studie",
+  "titel": "MARGRET Bioshade: Kennwerte für Kühlung durch Fassaden- und Dachgrün",
+  "text": "Ein Forschungsverbund misst bis 2028 an Prüfboxen und einem Gründach-Teststand, wie stark Begrünung Fenster verschattet und Gebäude kühlt, inklusive Wasserbilanz bei Starkregen. Daraus sollen Kennwerte für Energieausweise, Normen und Simulation entstehen.",
+  "trl": "5–7",
+  "quelle": "FFG Projektdatenbank",
+  "url": "https://projekte.ffg.at/projekt/5142878",
+  "datum": "Februar 2026",
+  "synergie": "Idee: Die Messinfrastruktur könnte um Schallmessungen ergänzt werden, um den Dämpfungseffekt von Grünfassaden vor Technikflächen erstmals mit Kennwerten zu belegen.",
+  "synergie_feld": "schall",
+  "querschnitt": [
+   "Sensorik & KI"
+  ],
+  "partner": "AEE INTEC, IBO, BOKU Wien, GrünStattGrau, Hochschule Luzern",
+  "orte_fix": [
+   "dach"
+  ],
+  "hinzugefuegt": "2026-11-29",
+  "region": "europa",
+  "en": {
+   "titel": "MARGRET Bioshade: performance data for cooling by green façades and roofs",
+   "text": "Until 2028, a research consortium is measuring on test boxes and a green roof test rig how much greenery shades windows and cools buildings, including the water balance during heavy rain. The results are to provide parameters for energy certificates, standards and simulation.",
+   "synergie": "Idea: The measuring infrastructure could be extended with acoustic measurements to quantify, for the first time, the damping effect of green façades in front of plant areas."
+  }
+ },
+ {
+  "feld": "kuehl",
+  "typ": "Konzept",
+  "titel": "LC R290: Propan-Wärmepumpen für Bestands-Mehrfamilienhäuser",
+  "text": "Fraunhofer ISE hat mit 20 Firmen drei Propan-Demonstratoren entwickelt, darunter eine Außeneinheit mit 20 % weniger Füllmenge und 15 % mehr Effizienz. Über 100 Ausströmtests bestätigten das Sicherheitskonzept des belüfteten Gehäuses.",
+  "trl": "4–6",
+  "quelle": "Fraunhofer ISE",
+  "url": "https://www.ise.fraunhofer.de/de/presse-und-medien/presseinformationen/2026/propan-waermepumpen-fuer-mehrfamilienhaeuser-fraunhofer-ise-entwickelt-loesungskonzepte.html",
+  "datum": "Juli 2026",
+  "synergie": "Idee: Ein belüftetes Gehäuse für R290-Geräte könnte von vornherein als Schallhaube mit Absorberkulissen konzipiert werden, sodass Sicherheit und Lärmschutz eine Baugruppe bilden.",
+  "synergie_feld": "schall",
+  "querschnitt": [],
+  "partner": "Fraunhofer ISE",
+  "orte_fix": [
+   "dach",
+   "quartier"
+  ],
+  "hinzugefuegt": "2026-11-29",
+  "region": "europa",
+  "en": {
+   "titel": "LC R290: propane heat pumps for existing multi-family buildings",
+   "text": "Fraunhofer ISE and 20 companies have developed three propane demonstrators, including an outdoor unit with 20% less refrigerant charge and 15% higher efficiency. More than 100 leakage tests confirmed the safety concept of the ventilated housing.",
+   "synergie": "Idea: A ventilated housing for R290 units could be designed from the outset as an acoustic enclosure with absorber splitters, so that safety and noise control form one assembly."
+  }
+ },
+ {
+  "feld": "kuehl",
+  "typ": "Regulierung",
+  "titel": "EU-Bewertungssystem macht Energie- und Wasserbedarf von Rechenzentren sichtbar",
+  "text": "Die EU-Kommission hat im September 2026 ein einheitliches Rating für Rechenzentren ab 500 kW vorgeschlagen, das neben Energie auch den tatsächlichen Wasserverbrauch transparent machen soll. Erste Labels für einzelne Standorte sind für 2027 vorgesehen.",
+  "trl": "–",
+  "quelle": "Europäische Kommission",
+  "url": "https://commission.europa.eu/news-and-media/news/making-data-centres-energy-efficient-thanks-new-eu-rating-system-2026-09-21_en",
+  "datum": "September 2026",
+  "synergie": "Idee: Schallhauben mit integrierter wasserarmer Adiabatik können Betreibern helfen, im künftigen Rating bei Wasser und Energie gleichzeitig besser abzuschneiden.",
+  "synergie_feld": "schall",
+  "region": "europa",
+  "en": {
+   "titel": "EU rating scheme makes energy and water use of data centres visible",
+   "text": "In September 2026 the European Commission proposed a uniform rating for data centres from 500 kW that is to make actual water consumption transparent alongside energy. First labels for individual sites are planned for 2027.",
+   "synergie": "Idea: Acoustic enclosures with integrated low-water adiabatics can help operators score better on both water and energy in the future rating."
+  }
+ },
+ {
+  "feld": "kuehl",
+  "typ": "Studie",
+  "titel": "Trocken- und Adiabatkühlung kann Verdunstungskühlung energetisch einholen",
+  "text": "Ein Uptime-Briefing vergleicht Kühlkonzepte für Rechenzentren: Gut ausgelegte Trocken- und Adiabatsysteme erreichen in vielen Klimazonen ähnliche PUE-Werte wie Verdunstungskühlung – bei fast null Wasser. WUE solle gleichrangig mit PUE zählen.",
+  "trl": "–",
+  "quelle": "Uptime Institute (Uptime Intelligence, Briefing Report 200)",
+  "url": "https://intelligence.uptimeinstitute.com/resource/dry-cooling-energy-performance-can-rival-evaporative-cooling",
+  "datum": "April 2026",
+  "synergie": "Idee: Mehr trockene Rückkühler bedeuten mehr Ventilatorfläche auf dem Dach – modulare Schallhauben mit geringem Druckverlust machen den Wechsel weg vom Wasser erst genehmigungsfähig.",
+  "synergie_feld": "schall",
+  "region": "nordamerika",
+  "en": {
+   "titel": "Dry and adiabatic cooling can match evaporative cooling on energy",
+   "text": "An Uptime briefing compares cooling concepts for data centres: well-designed dry and adiabatic systems achieve PUE values similar to evaporative cooling in many climate zones – with almost no water. WUE should count equally with PUE.",
+   "synergie": "Idea: More dry coolers mean more fan area on the roof – modular low-pressure-loss acoustic enclosures are what make the move away from water approvable."
+  }
+ },
+ {
+  "feld": "kuehl",
+  "typ": "Studie",
+  "titel": "Dachberegnung mit Zisternenwasser: Zeitpunkt schlägt Tankgröße",
+  "text": "Eine Simulation für Tokio, kombiniert mit KI-Methoden, zeigt: Wann die Dachberegnung anhand der Oberflächentemperatur startet, beeinflusst Kühlung und Klimastrom stärker als Tank- oder Wassermenge. Der Speicher puffert zugleich Starkregen.",
+  "trl": "4–5",
+  "quelle": "Euronews (Studie in Earth's Future)",
+  "url": "https://www.euronews.com/2026/08/09/harvesting-rainwater-from-rooftops-could-cut-the-number-of-heatwave-days-and-reduce-air-co",
+  "datum": "August 2026",
+  "synergie": "Idee: Gezielt getaktete Verdunstung aus der Zisterne könnte auch die Zuluft von Wärmepumpen in Schallhauben auf dem Dach adiabatisch vorkühlen.",
+  "synergie_feld": "schall",
+  "querschnitt": [
+   "Sensorik & KI"
+  ],
+  "orte_fix": [
+   "dach"
+  ],
+  "hinzugefuegt": "2026-11-29",
+  "region": "asien-pazifik",
+  "en": {
+   "titel": "Roof sprinkling with cistern water: timing beats tank size",
+   "text": "A simulation for Tokyo, combined with AI methods, shows that when roof sprinkling starts based on surface temperature affects cooling and air-conditioning power more than tank size or water volume. The storage also buffers heavy rain.",
+   "synergie": "Idea: Precisely timed evaporation from the cistern could also adiabatically pre-cool the intake air of heat pumps in rooftop acoustic enclosures."
+  }
+ }
 ]

@@ -1,0 +1,74 @@
+[
+ {
+  "feld": "abwaerme",
+  "typ": "Studie",
+  "titel": "Adsorptions-Wärmepumpe macht 40-°C-Abwärme zu Kälte",
+  "text": "Das koreanische KIMM hat einen 10-kW-Prototyp entwickelt, der chemische Adsorption mit einem elektrochemischen Verdichter ohne bewegte Teile und Ammoniak kombiniert. Schon rund 40 °C warme Abwärme reicht als Antrieb, statt der sonst üblichen über 70 °C.",
+  "trl": "4–5",
+  "quelle": "Korea Institute of Machinery and Materials (KIMM), via refindustry.com",
+  "url": "https://refindustry.com/news/kimm-develops-heat-pump-using-40c-waste-heat-for-cooling/",
+  "datum": "August 2026",
+  "synergie": "Idee: Der nahezu geräusch- und vibrationsfreie Verdichter eignet sich für lärmsensible Standorte wie Kliniken und Schulen, wo heute aufwendige Schallhauben um konventionelle Kälteanlagen nötig sind.",
+  "synergie_feld": "schall",
+  "region": "asien-pazifik",
+  "en": {
+   "titel": "Adsorption heat pump turns 40 °C waste heat into cooling",
+   "text": "Korea's KIMM has developed a 10 kW prototype that combines chemical adsorption with an electrochemical compressor without moving parts and with ammonia. Waste heat at around 40 °C is enough to drive it, instead of the usual 70 °C or more.",
+   "synergie": "Idea: The almost noise- and vibration-free compressor suits noise-sensitive sites such as hospitals and schools, where elaborate acoustic enclosures around conventional chillers are needed today."
+  }
+ },
+ {
+  "feld": "abwaerme",
+  "typ": "Konzept",
+  "titel": "Supercomputer-Abwärme speist Dresdner Fernwärmenetz",
+  "text": "An der TU Dresden heben drei Großwärmepumpen mit zusammen 3,9 MW das bis zu 55 °C warme Kühlwasser der Hochleistungsrechner auf rund 90 °C für das Fernwärmenetz. Damit lassen sich etwa 3.700 Haushalte versorgen, im Sommer entfällt zudem Kühlturmbetrieb.",
+  "trl": "8–9",
+  "quelle": "TU Dresden / SachsenEnergie",
+  "url": "https://tu-dresden.de/tu-dresden/newsportal/news/heizen-mit-der-abwaerme-von-servern-waermepumpen-an-der-tud-erzeugen-ganzjaehrig-co2-freie-fernwaerme",
+  "datum": "März 2026",
+  "synergie": "Idee: Ganzjährig verfügbare Rechenzentrumsabwärme könnte nach Temperaturanhebung auch die Regeneration von Sorbentien in CO₂-Abscheideanlagen (Direct Air Capture) mit Wärme versorgen.",
+  "synergie_feld": "co2",
+  "region": "europa",
+  "en": {
+   "titel": "Supercomputer waste heat feeds Dresden's district heating network",
+   "text": "At TU Dresden, three large heat pumps with a combined 3.9 MW raise the up-to-55 °C cooling water of the high-performance computers to around 90 °C for the district heating network. This can supply about 3,700 households and removes the need for cooling towers in summer.",
+   "synergie": "Idea: Year-round data centre waste heat, once its temperature is raised, could also supply heat for sorbent regeneration in direct air capture plants."
+  }
+ },
+ {
+  "feld": "abwaerme",
+  "typ": "Regulierung",
+  "titel": "EnEfG-Novelle lockert Abwärmepflicht für Rechenzentren",
+  "text": "Ein Regierungsentwurf will die deutschen Vorgaben auf EU-Niveau zurückführen: Abwärme soll nur noch genutzt werden müssen, wenn ein passendes Wärmenetz in der Nähe ist, und Fristen verlängern sich. Im Oktober 2026 fand dazu die Bundestagsanhörung statt.",
+  "trl": "–",
+  "quelle": "Deutscher Bundestag",
+  "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw41-pa-wirtschaft-energieeffizienzrichtlinie-1218082",
+  "datum": "Oktober 2026",
+  "synergie": "Idee: Wo kein Wärmenetz erreichbar ist, könnte Rechenzentrumsabwärme vor Ort für CO₂-Abscheidung oder andere Niedertemperaturprozesse genutzt werden, statt über Rückkühler verloren zu gehen.",
+  "synergie_feld": "co2",
+  "region": "europa",
+  "en": {
+   "titel": "Amendment to Germany's Energy Efficiency Act eases waste heat duty for data centres",
+   "text": "A government draft aims to bring German requirements back to EU level: waste heat would only have to be used if a suitable heat network is nearby, and deadlines are extended. The Bundestag hearing took place in October 2026.",
+   "synergie": "Idea: Where no heat network is within reach, data centre waste heat could be used on site for carbon capture or other low-temperature processes instead of being lost through dry coolers."
+  }
+ },
+ {
+  "feld": "abwaerme",
+  "typ": "Studie",
+  "titel": "Rechenzentrums-Abwärme als Energiequelle für Direct Air Capture",
+  "text": "Eine Perspektivstudie argumentiert, dass mit effizienterer Chipkühlung die Abwärme von Rechenzentren wärmer und damit für DAC und thermische Wasseraufbereitung nutzbar wird. Die Autoren schlagen eine neue Kennzahl vor, die Wärmenutzung belohnt.",
+  "trl": "3–5",
+  "quelle": "Energy & Environmental Science (Royal Society of Chemistry)",
+  "url": "https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee02676h",
+  "datum": "August 2025",
+  "synergie": "Idee: Flüssigkeitsgekühlte Server und Wärmepumpen in TGA-Anlagen könnten ihr Temperaturniveau gezielt so auslegen, dass die Abwärme ein DAC-Modul direkt regeneriert.",
+  "synergie_feld": "kuehl",
+  "region": "international",
+  "en": {
+   "titel": "Data centre waste heat as an energy source for direct air capture",
+   "text": "A perspective study argues that more efficient chip cooling makes data centre waste heat warmer and therefore usable for DAC and thermal water treatment. The authors propose a new metric that rewards heat reuse.",
+   "synergie": "Idea: Liquid-cooled servers and heat pumps in building services could set their temperature level so that the waste heat directly regenerates a DAC module."
+  }
+ }
+]

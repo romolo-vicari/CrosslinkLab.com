@@ -3,8 +3,8 @@ from pathlib import Path
 REPO=Path(__file__).resolve().parents[1]
 C=str(REPO/'_data')+'/'; S=str(REPO)+'/'
 META=json.load(open(C+'meta.json')) if os.path.exists(C+'meta.json') else {}
-order=['schall','kuehl','co2','boden','wasser']
-names={'schall':'Schall','kuehl':'Kühlung','co2':'CO₂','boden':'Boden','wasser':'Wasser'}
+order=['schall','abwaerme','kuehl','co2']
+names={'schall':'Schall','abwaerme':'Abwärme','kuehl':'Kühlung','co2':'CO₂'}
 data={f: json.load(open(C+f+'.json')) for f in order if os.path.exists(C+f+'.json')}
 esc=lambda s: html.escape(s, quote=True)
 def starts(e,*p): return any(e['titel'].startswith(x) for x in p)
@@ -23,35 +23,26 @@ for e in data.get('co2',[]):
 # --- Schlagworte ---
 TAG={'Myzel':['Kreislauf'],'Transfer Learning':['Sensorik & KI'],'KI-optimierte':['Sensorik & KI'],'Physikbasiertes':['Sensorik & KI'],
  'Open DAC':['Sensorik & KI'],'neustark':['Kreislauf'],'Faseroptisches':['Sensorik & KI'],'Satelliten-InSAR':['Sensorik & KI'],
- 'IoT-Sensornetz':['Sensorik & KI'],'Jute-Erosionsmatte':['Kreislauf'],'Digitaler Zwilling':['Sensorik & KI'],
- 'Supercomputer-Abwärme':['Abwärme'],'Adsorptions-Wärmepumpe':['Abwärme'],'Rechenzentrums-Abwärme':['Abwärme'],'EnEfG':['Abwärme'],'Thermoresponsives':['Abwärme']}
+ 'IoT-Sensornetz':['Sensorik & KI'],'Jute-Erosionsmatte':['Kreislauf'],'Digitaler Zwilling':['Sensorik & KI']}
 # --- Orte ---
-ORT={'rechenzentrum':['Rechenzentren:','KI-optimierte','Physikbasiertes','Supercomputer','EnEfG','Rechenzentrums-Abwärme','Thermoresponsives'],
- 'dach':['BEG-Förderung','EU-Konsultation','Salford','Transfer Learning','Zementbasierte','F-Gas','Metamaterialien','neustark','Myzel','UBA-Ausschreibungshinweise','i.WET','ABSORA-Blech'],
- 'boeschung':['Faseroptisches','Satelliten-InSAR','Bio-Zementierung','Pflanzenkohle stabilisiert','IoT-Sensornetz','Jute-Erosionsmatte','Digitaler Zwilling'],
+ORT={'rechenzentrum':['Rechenzentren:','KI-optimierte','Physikbasiertes','Supercomputer','EnEfG','Rechenzentrums-Abwärme','Thermoresponsives','EU-Bewertungssystem','Trocken- und Adiabat','Feuchte-Swing'],
+ 'dach':['BEG-Förderung','EU-Konsultation','Salford','Transfer Learning','Zementbasierte','F-Gas','Metamaterialien','neustark','Myzel','ABSORA-Blech','Dachberegnung'],
  'energie':['Batteriespeicher','Köln baut','BECCS','Adsorptions-Wärmepumpe','EU-CRCF'],
- 'quartier':['Zementbasierte','Köln baut','Supercomputer','EU-Bodenüberwachung','neustark','Myzel']}
-KW={'rechenzentrum':['rechenzentr'],'dach':['dach','gründach','fassade','gebäude','hochbau','holzbau','technikzentrale'],'boeschung':['böschung','erosion','deich','hang'],'energie':['kraftwerk','kühlturm','industrie'],'quartier':['stadt','schwamm','quartier','kommun','versicker']}
+ 'quartier':['Zementbasierte','Köln baut','Supercomputer','neustark','Myzel']}
+KW={'rechenzentrum':['rechenzentr'],'dach':['dach','gründach','fassade','gebäude','hochbau','holzbau','technikzentrale'],'energie':['kraftwerk','kühlturm','industrie'],'quartier':['stadt','schwamm','quartier','kommun','versicker']}
 for f,lst in data.items():
     for e in lst:
         e['tags']=[]; e['orte']=[]
         for k,v in TAG.items():
             if starts(e,k): e['tags']+=v
         txt=(e['titel']+' '+e['text']).lower()
-        if f=='wasser':
-            if any(w in txt for w in ['sensor','ki-','künstliche intelligenz','digital','satellit','modell']): e['tags'].append('Sensorik & KI')
-            if any(w in txt for w in ['grauwasser','wiederverwend','recycl','kreislauf','aufbereit']): e['tags'].append('Kreislauf')
-            if any(w in txt for w in ['abwärme']): e['tags'].append('Abwärme')
         for o,pre in ORT.items():
             if any(starts(e,p) for p in pre): e['orte'].append(o)
-        if f=='wasser':
-            for o,ws in KW.items():
-                if any(w in txt for w in ws) and o not in e['orte']: e['orte'].append(o)
-        e['tags']+=[t for t in e.get('querschnitt',[]) if t in ('Sensorik & KI','Kreislauf','Abwärme')]
+        e['tags']+=[t for t in e.get('querschnitt',[]) if t in ('Sensorik & KI','Kreislauf')]
         e['orte']+=[o for o in e.get('orte_fix',[]) if o not in e['orte']]
         e['tags']=sorted(set(e['tags']))
 PROJ={'ABSORA-Blech':'P-001','MARGRET':'P-005','Dachberegnung':'P-005','LC R290':'P-003','Thermoresponsives':'P-002','Rechenzentrums-Abwärme':'P-002','Supercomputer-Abwärme':'P-002','BEG-Förderung':'P-003','EU-Konsultation':'P-003','Salford':'P-003',
- 'Pflanzenkohle stabilisiert':'P-004','EU-CRCF':'P-004','IoT-Sensornetz':'P-004','Zementbasierte':'P-001','Transfer Learning':'P-001'}
+ 'Zementbasierte':'P-001','Transfer Learning':'P-001'}
 if os.path.exists(C+'proj_extra.json'): PROJ.update(json.load(open(C+'proj_extra.json')))
 for lst in data.values():
     for e in lst:
@@ -78,7 +69,7 @@ N=len(allentries)
 
 # --- Startseite ---
 idx=open(S+'index.html').read()
-picks={'schall':[0,2],'kuehl':[2,4],'co2':[1,3],'boden':[1,3],'wasser':[0,1]}
+picks={'schall':[0,6],'abwaerme':[0,1],'kuehl':[1,7],'co2':[0,4]}
 home='\n'.join(card(data[f][i]) for f in order if f in data for i in picks[f] if i<len(data[f]))
 idx=re.sub(r'<!--HOME-RADAR-->.*?<!--/HOME-RADAR-->','<!--HOME-RADAR-->\n'+home+'\n<!--/HOME-RADAR-->',idx,flags=re.S)
 open(S+'index.html','w').write(idx)
@@ -102,9 +93,9 @@ radar=sub_hf(head,'Innovationsradar – Crossfield Lab','radar.html')+f'''<main 
 <h1 style="font-size:clamp(34px,4.5vw,52px);margin-bottom:16px">Was sich in den Feldern bewegt</h1>
 <p class="lead" style="margin:0 0 32px">{N} Entwicklungen aus Forschung, Material, Regulierung und KI – jede mit Quelle, geschätztem Reifegrad und einer Idee, wie sie sich mit einem anderen Feld verbinden lässt.</p>
 <div class="toolbar">
-<label for="radar-suche">Suche<input id="radar-suche" type="search" placeholder="z. B. Pflanzenkohle, Rechenzentrum, R290"></label>
+<label for="radar-suche">Suche<input id="radar-suche" type="search" placeholder="z. B. Abwärme, Rechenzentrum, R290"></label>
 <label for="radar-typ">Art<select id="radar-typ"><option value="">Alle Arten</option><option>Studie</option><option>Material</option><option>Konzept</option><option>KI</option><option>Regulierung</option><option>Produkt</option></select></label>
-<label for="radar-tag">Querschnitt<select id="radar-tag"><option value="">Alle Themen</option><option>Sensorik &amp; KI</option><option>Kreislauf</option><option>Abwärme</option></select></label>
+<label for="radar-tag">Querschnitt<select id="radar-tag"><option value="">Alle Themen</option><option>Sensorik &amp; KI</option><option>Kreislauf</option></select></label>
 <label for="radar-region">Region<select id="radar-region"><option value="">Weltweit</option>{''.join(f'<option value="{k}">{esc(v)}</option>' for k,v in REGION.items() if any(x.get('region')==k for x in allentries))}</select></label>
 <span class="count" aria-live="polite"><span id="radar-count">{N}</span> Einträge</span>
 </div>
@@ -126,20 +117,17 @@ open(S+'radar.html','w').write(radar)
 PROJECTS={'P-001':('Schallhaube mit Verdunstungskühlung','projekt-p001.html',['dach','energie','quartier']),
  'P-002':('Abwärme regeneriert CO₂-Sorbentien','projekt-p002.html',['rechenzentrum']),
  'P-003':('Schallhauben mit geprüften Kennwerten','projekt-p003.html',['dach','quartier']),
- 'P-004':('Begrünter Lärmschutzwall mit Pflanzenkohle','projekt-p004.html',['boeschung']),
  'P-005':('Technikzentrale auf dem Gründach','projekt-p005.html',['dach','quartier'])}
 if os.path.exists(C+'projects_extra.json'):
     for k,v in json.load(open(C+'projects_extra.json')).items(): PROJECTS[k]=tuple(v)
-O=[('rechenzentrum','Rechenzentrum','Der dichteste Synergie-Ort: Kühlung erzeugt Lärm und Abwärme, verbraucht Wasser und könnte CO₂-Abscheidung antreiben.',
-   {'schall':'Kühler, Rückkühler und Notstromaggregate sind Anlass für Anwohnerkonflikte – auch tieffrequent.','kuehl':'Flüssigkühlung und KI-Regelung senken Energiebedarf und verändern die Abwärme.','co2':'Warme Abwärme kann Sorbentien zur CO₂-Abscheidung regenerieren.','wasser':'Verdunstungskühlung braucht Wasser – Regen- und Grauwasser sind Alternativen.','boden':'Große Freiflächen um den Standort brauchen Versickerung und Erosionsschutz.'}),
-  ('dach','Gebäude: Dach, Fassade, Technikzentrale','Am Gebäude kommen alle fünf Felder zusammen: auf dem Dach mit Wärmepumpen und Begrünung, an der Fassade, in der Technikzentrale und in den Baustoffen selbst.',
-   {'schall':'Außengeräte und Technikzentralen müssen strengere Schallgrenzen einhalten; Fassaden und Begrünung können zusätzlich dämpfen.','kuehl':'Kühlbeschichtungen, Begrünung und Bauteilaktivierung senken Lasten; Verdunstung kühlt die Ansaugluft der Technik.','co2':'Baustoffe können CO₂ speichern – vom Recyclingbeton bis zum Substrat mit Pflanzenkohle.','boden':'Gründach-Substrate sind künstliche Böden – mit Pflanzenkohle stabiler und wasserspeichernd.','wasser':'Retentionsdächer und Grauwasser halten Wasser im Gebäude, das zur Kühlung genutzt werden kann.'}),
-  ('boeschung','Böschung, Deich & Verkehrsweg','Lineare Infrastruktur braucht stabile, begrünte Hänge – und oft zugleich Lärmschutz für die Anwohner.',
-   {'boden':'Sensorik, Bio-Zementierung und Naturfasermatten sichern Hänge gegen Starkregen.','schall':'Begrünte Wälle schirmen Lärm ab und sind tieffrequent wirksamer als leichte Wände.','co2':'Pflanzenkohle im Substrat bindet Kohlenstoff und ist neu zertifizierbar.','wasser':'Wasserhaltung im Boden entscheidet über Erosion und Rutschungen.','kuehl':'Bewuchs kühlt die Umgebung von Verkehrswegen und Anlagen.'}),
+O=[('rechenzentrum','Rechenzentrum','Der dichteste Synergie-Ort: Kühlung erzeugt Lärm und Abwärme – und die Abwärme könnte Fernwärme liefern oder CO₂-Abscheidung antreiben.',
+   {'schall':'Kühler, Rückkühler und Notstromaggregate sind Anlass für Anwohnerkonflikte – auch tieffrequent.','abwaerme':'Server geben ganzjährig Wärme ab, die Wärmenetze speisen oder Sorbentien regenerieren kann.','kuehl':'Flüssigkühlung, wasserarme Adiabatik und KI-Regelung senken Energie- und Wasserbedarf.','co2':'Warme Abwärme kann Sorbentien zur CO₂-Abscheidung regenerieren.'}),
+  ('dach','Gebäude: Dach, Fassade, Technikzentrale','Am Gebäude kommen alle vier Felder zusammen: auf dem Dach mit Wärmepumpen und Rückkühlern, an der Fassade, in der Technikzentrale und in den Baustoffen selbst.',
+   {'schall':'Außengeräte und Technikzentralen müssen strengere Schallgrenzen einhalten.','abwaerme':'Kälteanlagen und Wärmepumpen geben Wärme ab, die im Gebäude oder im Quartier weiter genutzt werden kann.','kuehl':'Kühlbeschichtungen und Bauteilaktivierung senken Lasten; Verdunstung kühlt die Ansaugluft der Technik.','co2':'Baustoffe können CO₂ speichern – vom Recyclingbeton bis zum Holz-Beton-Verbund.'}),
   ('energie','Energiestandort','Batteriespeicher, Großwärmepumpen, Umspannwerke und Kraftwerke haben Schall- und Kühlbedarf und stehen zunehmend nahe an Siedlungen.',
-   {'schall':'Lüfter, Pumpen, Wechselrichter und Trafos prägen das Geräusch, oft nachts am stärksten.','kuehl':'Großwärmepumpen nutzen Fluss-, Abwasser- oder Abwärme mit natürlichen Kältemitteln.','co2':'Kraftwerke mit Biomasse werden mit CO₂-Abscheidung zur Senke.','boden':'Freiflächen und Böschungen am Standort müssen gesichert werden.','wasser':'Kühlwasser und Wasserentnahme werden zum Genehmigungsthema.'}),
-  ('quartier','Quartier & Stadtklima','Im Quartier summieren sich Hitze, Lärm, Versiegelung und Energiebedarf – und hier entscheiden Kommunen und Bauherren.',
-   {'kuehl':'Fernwärme aus Abwärme und Kühlbeschichtungen gegen Hitzeinseln.','schall':'Viele Wärmepumpen auf engem Raum – Lärm wird zum Planungsthema.','wasser':'Schwammstadt: Regen speichern, versickern und für Kühlung nutzen.','boden':'Bodenüberwachung nach EU-Richtlinie und entsiegelte Flächen.','co2':'Recyclingbeton mit gebundenem CO₂ im Straßen- und Hochbau.'})]
+   {'schall':'Lüfter, Pumpen, Wechselrichter und Trafos prägen das Geräusch, oft nachts am stärksten.','abwaerme':'Kraftwerke, Speicher und Industrie geben Wärme ab, die Großwärmepumpen ins Netz heben können.','kuehl':'Großwärmepumpen nutzen Fluss- oder Abwasser mit natürlichen Kältemitteln.','co2':'Kraftwerke mit Biomasse werden mit CO₂-Abscheidung zur Senke.'}),
+  ('quartier','Quartier & Stadtklima','Im Quartier summieren sich Hitze, Lärm und Energiebedarf – und hier entscheiden Kommunen und Bauherren.',
+   {'schall':'Viele Wärmepumpen auf engem Raum – Lärm wird zum Planungsthema.','abwaerme':'Fernwärme aus Rechenzentren, Industrie und Abwasser macht Abwärme zur Quartiersressource.','kuehl':'Kühlbeschichtungen und effiziente Kälte gegen Hitzeinseln.','co2':'Recyclingbeton mit gebundenem CO₂ im Straßen- und Hochbau.'})]
 jump=''.join(f'<a href="#{o[0]}">{esc(o[1])}</a>' for o in O)
 body=''
 for oid,title,intro,fl in O:
@@ -162,7 +150,7 @@ orte=sub_hf(head,'Anwendungsorte – Crossfield Lab','orte.html')+f'''<main id="
 <section style="padding-bottom:24px">
 <div class="kicker">WO SICH DIE FELDER TREFFEN</div>
 <h1 style="font-size:clamp(34px,4.5vw,52px);margin-bottom:16px">Anwendungsorte</h1>
-<p class="lead" style="margin:0 0 28px">Fünf Orte, an denen Schall, Kühlung, CO₂, Boden und Wasser zusammenkommen – mit den passenden Entwicklungen aus dem Radar und den Projektideen, die dort einen Pilot brauchen.</p>
+<p class="lead" style="margin:0 0 28px">Vier Orte, an denen Schall, Abwärme, Kühlung und CO₂ zusammenkommen – mit den passenden Entwicklungen aus dem Radar und den Projektideen, die dort einen Pilot brauchen.</p>
 <nav class="jump" aria-label="Orte">{jump}</nav>
 </section>
 {body}
@@ -187,8 +175,8 @@ print(N,'Einträge;', {o[0]:sum(1 for e in allentries if o[0] in e['orte']) for 
 
 # ================= Animiertes, klickbares Radar =================
 import math
-LIGHT={'schall':'#B7AAFF','kuehl':'#7FCDF5','co2':'#FFA875','boden':'#C6E27A','wasser':'#6FF0DC'}
-LBL={'schall':'SCHALL','kuehl':'KÜHLUNG','co2':'CO₂','boden':'BODEN','wasser':'WASSER'}
+LIGHT={'schall':'#B7AAFF','abwaerme':'#FF8FA3','kuehl':'#7FCDF5','co2':'#FFA875'}
+LBL={'schall':'SCHALL','abwaerme':'ABWÄRME','kuehl':'KÜHLUNG','co2':'CO₂'}
 for f in order:
     for i,e in enumerate(data.get(f,[])): e['id']=f'e-{f}-{i+1}'
 def trl_val(t):
@@ -261,20 +249,17 @@ print('radar viz ok', rd.count('class="rdot"'), idx.count('class="rdot"'), rd.co
 
 # ================= Querschnitt-Landingpage =================
 THREADS=[('sensorik','Sensorik & KI','#7FD1B2','Messen, vorhersagen, steuern',
-  'Sensoren, Satellitendaten, digitale Zwillinge und KI-Modelle tauchen in allen fünf Feldern auf – vom Glasfaser-Inklinometer im Hang bis zur KI-Prognose für den Lärm eines Außengeräts. Wer dieselbe Mess- und Datenbasis nutzt, kann Schall, Temperatur, Bodenbewegung, Wasser und CO₂-Bindung gemeinsam überwachen.',
-  ['projekt-p004.html','P-004 Begrünter Lärmschutzwall mit Sensor-Geotextil'],['projekt-p003.html','P-003 Schallhauben mit geprüften Kennwerten']),
+  'Sensoren, digitale Zwillinge und KI-Modelle tauchen in allen vier Feldern auf – von der KI-Prognose für den Lärm eines Außengeräts bis zum lernenden Regler für die Kühlung eines Rechenzentrums. Wer dieselbe Mess- und Datenbasis nutzt, kann Schall, Temperatur, Abwärme und CO₂-Bindung gemeinsam überwachen und steuern.',
+  ['projekt-p003.html','P-003 Schallhauben mit geprüften Kennwerten'],['projekt-p001.html','P-001 Schallhaube mit Verdunstungskühlung']),
  ('kreislauf','Kreislauf','#E8EBE4','Rückbauen, wiederverwenden, Reststoffe nutzen',
   'Materialien aus Reststoffen, rückbaubare Konstruktionen und karbonatisierter Recyclingbeton verbinden Klimaschutz mit Ressourcenschonung. Für technische Anlagen heißt das: modular bauen, sortenrein zurückbauen und Bauteile wieder in den Kreislauf führen.',
-  ['projekt-p003.html','P-003 Schallhauben mit geprüften Kennwerten'],['projekt-p004.html','P-004 Begrünter Lärmschutzwall mit Pflanzenkohle']),
- ('abwaerme','Abwärme','#F2B880','Wärme nutzen statt wegkühlen',
-  'Rechenzentren, Kälteanlagen und Wärmepumpen geben ganzjährig Wärme ab. Sie kann Fernwärmenetze speisen, Kälte erzeugen oder Sorbentien für die CO₂-Abscheidung regenerieren – und senkt zugleich Lärm und Energiebedarf der Rückkühlung.',
-  ['projekt-p002.html','P-002 Abwärme regeneriert CO₂-Sorbentien'],None)]
-TAGNAME={'sensorik':'Sensorik & KI','kreislauf':'Kreislauf','abwaerme':'Abwärme'}
-# Hero-Animation: fünf Feldknoten, drei Fäden
+  ['projekt-p003.html','P-003 Schallhauben mit geprüften Kennwerten'],None)]
+TAGNAME={'sensorik':'Sensorik & KI','kreislauf':'Kreislauf'}
+# Hero-Animation: vier Feldknoten, zwei Fäden
 NODES={}
 for i,f in enumerate(order):
-    a=math.radians(-90+i*72); NODES[f]=(200+140*math.cos(a),200+140*math.sin(a))
-PATHS={'sensorik':['schall','kuehl','co2','boden','wasser','schall'],'kreislauf':['schall','boden','co2'],'abwaerme':['kuehl','co2','wasser']}
+    a=math.radians(-135+i*90); NODES[f]=(200+140*math.cos(a),200+140*math.sin(a))
+PATHS={'sensorik':['schall','abwaerme','kuehl','co2','schall'],'kreislauf':['schall','kuehl','co2']}
 def pathd(seq,off):
     pts=[NODES[f] for f in seq]
     d=f'M{pts[0][0]+off:.1f} {pts[0][1]+off:.1f}'
@@ -282,7 +267,7 @@ def pathd(seq,off):
         cxp=(x0+x1)/2*0.82+200*0.18; cyp=(y0+y1)/2*0.82+200*0.18
         d+=f' Q{cxp+off:.1f} {cyp+off:.1f} {x1+off:.1f} {y1+off:.1f}'
     return d
-hs=['<svg class="qs-svg" viewBox="20 20 360 360" role="img" aria-label="Fünf Felder als Knoten, verbunden durch drei Querschnittsthemen: Sensorik und KI, Kreislauf und Abwärme">']
+hs=['<svg class="qs-svg" viewBox="20 20 360 360" role="img" aria-label="Vier Felder als Knoten, verbunden durch zwei Querschnittsthemen: Sensorik und KI sowie Kreislauf">']
 offs={'sensorik':0,'kreislauf':-4,'abwaerme':4}
 for tid,_,col,*_ in THREADS:
     d=pathd(PATHS[tid],offs[tid])
@@ -314,7 +299,7 @@ for tid,title,col,sub,text,p1,p2 in THREADS:
 </div>
 </section>
 '''
-FAQ=[('Was sind Querschnittsthemen?','Themen, die nicht zu einem einzelnen Feld gehören, sondern in allen auftauchen: Sensorik und KI, Kreislauf und Abwärme. Sie sind oft der Schlüssel, um zwei Felder in einem Projekt zu verbinden.'),
+FAQ=[('Was sind Querschnittsthemen?','Themen, die nicht zu einem einzelnen Feld gehören, sondern in allen auftauchen: Sensorik und KI sowie Kreislauf. Sie sind oft der Schlüssel, um zwei Felder in einem Projekt zu verbinden.'),
  ('Warum sind sie keine eigenen Felder?','Sie beschreiben Werkzeuge und Prinzipien, keine Anwendungsgebiete. Als Schlagwort an den Einträgen zeigen sie, wo dieselbe Technik in mehreren Feldern wirkt – ohne die klare Gliederung nach Feldern aufzulösen.'),
  ('Wie kommen Einträge ins Radar?','KI-gestützte Recherche findet neue Entwicklungen in Fachjournalen, Konferenzbeiträgen, Patenten, Förderprojekten und Regulierung. Jeder Eintrag wird mit seiner Quelle geprüft und in eigenen Worten zusammengefasst.'),
  ('Wie zuverlässig sind die Reifegrade (TRL)?','Die TRL-Angaben sind redaktionelle Schätzungen auf Basis der Quelle. Bei Regulierungen und Übersichtsstudien wird kein Reifegrad angegeben. Konferenzbeiträge und Preprints sind als noch nicht begutachtet gekennzeichnet.'),
@@ -329,8 +314,8 @@ qs=qhead+f'''<main id="inhalt">
 <div class="wrap qs-hero-grid">
 <div>
 <div class="kicker" style="color:var(--mint)">QUERSCHNITTSTHEMEN</div>
-<h1 style="color:#F3F4EF;margin-bottom:20px">Drei Fäden, die alle Felder verbinden.</h1>
-<p style="font-size:18px;max-width:560px;margin:0 0 28px">Sensorik und KI, Kreislauf und Abwärme gehören keinem Feld allein. Genau deshalb sind sie der schnellste Weg zu Projekten, die Schall, Kühlung, CO₂, Boden und Wasser zusammenbringen.</p>
+<h1 style="color:#F3F4EF;margin-bottom:20px">Zwei Fäden, die alle Felder verbinden.</h1>
+<p style="font-size:18px;max-width:560px;margin:0 0 28px">Sensorik und KI sowie Kreislauf gehören keinem Feld allein. Genau deshalb sind sie der schnellste Weg zu Projekten, die Schall, Abwärme, Kühlung und CO₂ zusammenbringen.</p>
 <div class="qs-keys" role="group" aria-label="Querschnittsthema hervorheben">{legend}</div>
 <p style="font-size:14px;color:#A8B2AC;margin:16px 0 0">Thema wählen, um seinen Faden hervorzuheben. Direkt zum Abschnitt: {' · '.join(f'<a href="#{t[0]}" style="color:#7FD1B2">{esc(t[1])}</a>' for t in THREADS)} · <a href="#faq" style="color:#7FD1B2">FAQ</a></p>
 </div>
@@ -416,7 +401,7 @@ ueber=uh+'''<main id="inhalt">
 <div class="wrap split">
 <div>
 <h2 style="margin-bottom:16px">Warum wir das machen</h2>
-<p style="font-size:16px;color:var(--text);line-height:1.65;margin:0 0 14px">In der Praxis sehen wir immer wieder dasselbe: Eine Lösung für Lärm schafft ein Problem bei der Kühlung, eine Lösung für Wasser verschenkt eine Chance beim Boden. Die besten Ideen liegen an den Schnittstellen – aber dort fühlt sich selten jemand zuständig.</p>
+<p style="font-size:16px;color:var(--text);line-height:1.65;margin:0 0 14px">In der Praxis sehen wir immer wieder dasselbe: Eine Lösung für Lärm schafft ein Problem bei der Kühlung, und Abwärme wird weggekühlt, statt sie zu nutzen. Die besten Ideen liegen an den Schnittstellen – aber dort fühlt sich selten jemand zuständig.</p>
 <p style="font-size:16px;color:var(--text);line-height:1.65;margin:0 0 14px">Als Infobroker haben wir in den 1990er-Jahren gelernt, Wissen aus verstreuten Quellen zu finden, zu prüfen und für Entscheidungen nutzbar zu machen. Genau das tut die Drehscheibe heute – mit KI als Werkzeug und rund 70 Jahren Erfahrung in der Entwicklung von Projekten.</p>
 <p style="font-size:16px;color:var(--text);line-height:1.65;margin:0">Die Drehscheibe macht diese Schnittstellen sichtbar und gibt ihnen einen Ort, an dem Forschung, Hersteller, Planer und Betreiber gemeinsam Projekte starten.</p>
 </div>
@@ -487,23 +472,23 @@ ideen=ih+f'''<main id="inhalt">
 <div class="ik-guide">
 <fieldset class="ik-step"><legend><b>1</b> Wo soll die Idee wirken?</legend>
 <div class="ik-chips" data-group="ort">
-<button type="button" data-v="rechenzentrum" aria-pressed="false">Rechenzentrum</button><button type="button" data-v="dach" aria-pressed="false">Gebäude (Dach, Fassade)</button><button type="button" data-v="boeschung" aria-pressed="false">Böschung, Deich, Verkehrsweg</button><button type="button" data-v="energie" aria-pressed="false">Energiestandort</button><button type="button" data-v="quartier" aria-pressed="false">Quartier &amp; Stadt</button>
+<button type="button" data-v="rechenzentrum" aria-pressed="false">Rechenzentrum</button><button type="button" data-v="dach" aria-pressed="false">Gebäude (Dach, Fassade)</button><button type="button" data-v="energie" aria-pressed="false">Energiestandort</button><button type="button" data-v="quartier" aria-pressed="false">Quartier &amp; Stadt</button>
 </div></fieldset>
 <fieldset class="ik-step"><legend><b>2</b> Was soll besser werden?</legend>
 <div class="ik-chips" data-group="feld">
-<button type="button" data-v="schall" aria-pressed="false">Leiser</button><button type="button" data-v="kuehl" aria-pressed="false">Kühler / effizienter</button><button type="button" data-v="co2" aria-pressed="false">CO₂ binden</button><button type="button" data-v="boden" aria-pressed="false">Boden sichern</button><button type="button" data-v="wasser" aria-pressed="false">Wasser sparen / halten</button>
+<button type="button" data-v="schall" aria-pressed="false">Leiser</button><button type="button" data-v="abwaerme" aria-pressed="false">Abwärme nutzen</button><button type="button" data-v="kuehl" aria-pressed="false">Kühler / effizienter</button><button type="button" data-v="co2" aria-pressed="false">CO₂ binden</button>
 </div></fieldset>
 <fieldset class="ik-step"><legend><b>3</b> Was bringen Sie mit?</legend>
 <div class="ik-chips" data-group="tag">
-<button type="button" data-v="Sensorik &amp; KI" aria-pressed="false">Sensoren / Daten</button><button type="button" data-v="Abwärme" aria-pressed="false">Abwärme</button><button type="button" data-v="Kreislauf" aria-pressed="false">Material / Recycling</button>
+<button type="button" data-v="Sensorik &amp; KI" aria-pressed="false">Sensoren / Daten</button><button type="button" data-v="Kreislauf" aria-pressed="false">Material / Recycling</button>
 </div></fieldset>
 </div>
 <label for="idee" class="ik-label"><b class="ik-num">4</b> Beschreiben Sie Ihre Idee <span class="muted" style="font-weight:400;font-size:14px">(optional – verbessert die Treffer)</span></label>
-<textarea id="idee" rows="5" placeholder="z. B. Ein begrünter Lärmschutzwall, der Regenwasser speichert und mit Sensoren seine Stabilität überwacht …"></textarea>
+<textarea id="idee" rows="5" placeholder="z. B. Die Abwärme einer Kälteanlage soll ein Wärmenetz speisen, die Rückkühler sollen leiser werden …"></textarea>
 <div class="ik-examples"><span>Beispiele:</span>
-<button type="button" data-ex="Ein begrünter Lärmschutzwall aus Erdaushub, der Regenwasser speichert und mit Sensoren im Geotextil seine Stabilität überwacht.">Lärmschutzwall</button>
+<button type="button" data-ex="Die Abwärme einer gewerblichen Kälteanlage soll über eine Wärmepumpe ins Nahwärmenetz eingespeist werden, ohne dass die Anlage lauter wird.">Abwärme</button>
 <button type="button" data-ex="Die Abwärme eines Rechenzentrums soll Sorbentien zur CO2-Abscheidung regenerieren, die Rückkühler sollen leiser werden.">Rechenzentrum</button>
-<button type="button" data-ex="Eine leise Wärmepumpe auf einem Gründach, deren Ansaugluft mit gespeichertem Regenwasser adiabatisch vorgekühlt wird.">Gründach</button>
+<button type="button" data-ex="Eine leise Wärmepumpe auf dem Dach, deren Ansaugluft mit gespeichertem Regenwasser adiabatisch vorgekühlt wird.">Dach</button>
 </div>
 <div class="ik-privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Die Auswertung läuft vollständig in Ihrem Browser. Ihre Idee wird erst übertragen, wenn Sie sie selbst an uns senden.</span></div>
 <ol class="ik-steps">
@@ -596,13 +581,12 @@ exp=eh+f'''<main id="inhalt">
 <li>Agenten finden belastbare Quellen und benennen ihre Unsicherheiten oft selbst – etwa wenn eine Studie nur als Kurzfassung oder Preprint vorliegt.</li>
 <li>Den Reifegrad müssen sie schätzen: Kaum eine Quelle nennt ihn. Deshalb kennzeichnen wir TRL-Angaben als Schätzung.</li>
 <li>Synergie-Ideen sind anregend, aber nicht immer richtig. Beispiel: Die Idee, Schallhauben könnten lautere Wärmepumpen förderfähig machen, haben wir verworfen – die Förderung bewertet die Schallleistung des Geräts selbst.</li>
-<li>Auch Lücken sind ein Ergebnis: Zu Geotextilien mit eingebauter Sensorik fanden die Agenten kaum aktuelle Quellen – ein Hinweis auf echtes Neuland.</li>
 </ul>
 </div>
 <div>
 <h2 style="margin-bottom:16px">Warum wir so arbeiten</h2>
 <p style="font-size:16px;color:var(--text);line-height:1.65;margin:0 0 14px">In den 1990er-Jahren haben wir als Infobroker Wissen von Hand recherchiert, geprüft und für Entscheidungen aufbereitet. Aus einem dieser Aufträge ist damals mit Naturpellets eine der ersten Handelsplattformen für Biomasse entstanden, die wir aufgebaut und später verkauft haben. Heute können KI-Agenten große Teile davon in Minuten erledigen. Die spannende Frage ist, welcher Teil – und wo der Mensch unverzichtbar bleibt.</p>
-<p style="font-size:16px;color:var(--text);line-height:1.65;margin:0 0 20px">Schall, Kühlung, CO₂, Boden und Wasser sind dafür ein gutes Testfeld: Die Themen liegen nah beieinander, werden aber selten zusammen gedacht.</p>
+<p style="font-size:16px;color:var(--text);line-height:1.65;margin:0 0 20px">Schall, Abwärme, Kühlung und CO₂ sind dafür ein gutes Testfeld: Die Themen liegen nah beieinander, werden aber selten zusammen gedacht.</p>
 <div class="btns"><a class="btn" href="ideen.html">Ideen-Konfigurator ausprobieren</a><a class="btn btn-ghost" href="radar.html">Zum Radar</a></div>
 </div>
 </div>

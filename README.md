@@ -6,12 +6,12 @@ Reines HTML + CSS, keine externen Dienste, keine Cookies, keine Fremd-Schriften 
 - `experiment.html` – Arbeitsweise (was automatisiert läuft, was Menschen prüfen, Methode, was wir gelernt haben)
 - `felder.html` – Themenfelder und Synergie-Matrix (Inhalt in `_tools/felder_body.html`)
 - `index.html` – Startseite (Themenfelder, Synergie-Matrix, Projektideen, Radar, Mitmachen)
-- `radar.html` – Innovationsradar mit 40 recherchierten Einträgen in fünf Feldern (Stand Nov. 2026), Suche, Filter nach Feld, Art und Querschnittsthema; die Startseite zeigt 10 davon
+- `radar.html` – Innovationsradar mit recherchierten Einträgen in vier Feldern: Schall, Abwärme, Kühlung, CO₂ (seit Dez. 2026; Boden und Wasser entfallen), Suche, Filter nach Feld, Art und Querschnittsthema; die Startseite zeigt 10 davon
 - `querschnitt.html` – Landingpage Querschnittsthemen (Sensorik & KI, Kreislauf, Abwärme) mit Hero-Animation und FAQ
 - `ideen.html` + `ideen.js` – Ideen-Konfigurator: erkennt beim Tippen Felder, Querschnittsthemen und Anwendungsorte, zeigt passende Radar-Publikationen, Partnerrollen, Institutionen und verwandte Projektideen (läuft komplett im Browser, keine Datenübertragung)
 - `ueber-uns.html` – Über uns (Liliana Menduni, Romolo Vicari)
-- `orte.html` – Anwendungsorte (Rechenzentrum, Dach, Böschung, Energiestandort, Quartier) mit passenden Radar-Einträgen und Projektideen
-- `projekt-p001.html` … `projekt-p004.html` – Detailseiten der Projektideen (Vorlage für weitere: kopieren, umbenennen in `projekt-p002.html` usw.)
+- `orte.html` – Anwendungsorte (Rechenzentrum, Dach, Energiestandort, Quartier) mit passenden Radar-Einträgen und Projektideen
+- `projekt-p001.html`, `p002`, `p003`, `p005` – Detailseiten der Projektideen (Vorlage für weitere: kopieren, umbenennen in `projekt-p002.html` usw.)
 - `impressum.html`, `datenschutz.html` – Rechtstexte (Platzhalter ausfüllen, rechtlich prüfen lassen)
 - `style.css` – gesamtes Layout
 - `site.js` – Menü auf dem Handy, Radar-Suche und -Filter, Adresse kopieren, Nach-oben-Knopf

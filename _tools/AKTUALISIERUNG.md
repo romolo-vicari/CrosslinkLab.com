@@ -1,8 +1,10 @@
 # Crossfield Lab – Aktualisierung alle zwei Wochen
 
-Diese Anleitung gilt für jeden automatischen Lauf. Ziel: neue Entwicklungen zu den
-**Querschnittsthemen** (Sensorik & KI, Kreislauf, Abwärme) in allen fünf Feldern
-(Schall, Kühlung, CO₂, Boden, Wasser) finden, prüfen und als Vorschlag einreichen.
+Diese Anleitung gilt für jeden automatischen Lauf. Ziel: neue Entwicklungen in den
+**vier Feldern** (Schall, Abwärme, Kühlung, CO₂) finden, prüfen und als Vorschlag einreichen.
+Die Querschnittsthemen Sensorik & KI und Kreislauf sind Schlagworte an den Einträgen.
+Seit Dezember 2026 gibt es die Felder Boden und Wasser nicht mehr: dazu keine Einträge aufnehmen.
+Wasser ist nur noch als Teil der Kühlung relevant (z. B. wasserarme Adiabatik, Wasserbedarf von Rechenzentren).
 Live geht nichts ohne Freigabe von Romolo Vicari.
 
 ## Ablauf
@@ -12,7 +14,7 @@ Live geht nichts ohne Freigabe von Romolo Vicari.
    - `_data/meta.json` lesen: `letzte_aktualisierung` ist der Stichtag.
    - Alle Einträge aus `_data/*.json` lesen und eine Liste aller `url` und `titel` bilden (für den Abgleich auf Doppelungen).
 
-2. **Drei Recherche-Agenten parallel starten** – je einer für *Sensorik & KI*, *Kreislauf* und *Abwärme*.
+2. **Drei Recherche-Agenten parallel starten** – je einer für *Sensorik & KI*, *Kreislauf* und *Abwärme* (Abwärme ist zugleich eigenes Feld).
    Jeder Agent erhält: das Thema, den Stichtag, die Liste der vorhandenen URLs/Titel und die Regeln unten.
    Auftrag je Agent: **2–4 neue Entwicklungen seit dem Stichtag** (Forschung, Material, Konzepte, Regulierung, KI),
    möglichst auf verschiedene Felder verteilt, jede mit einer Synergie-Idee zu einem anderen Feld.
@@ -58,7 +60,7 @@ Live geht nichts ohne Freigabe von Romolo Vicari.
 
 ```json
 {
-  "feld": "schall|kuehl|co2|boden|wasser",
+  "feld": "schall|abwaerme|kuehl|co2",
   "typ": "Studie|Material|Konzept|Patent|KI|Regulierung|Produkt",
   "titel": "max. 80 Zeichen, deutsch",
   "text": "2 Sätze, max. 260 Zeichen, eigene Worte",
@@ -67,9 +69,9 @@ Live geht nichts ohne Freigabe von Romolo Vicari.
   "url": "https://…",
   "datum": "Monat Jahr",
   "synergie": "Idee: … (ein Satz)",
-  "synergie_feld": "schall|kuehl|co2|boden|wasser (anderes Feld)",
-  "querschnitt": ["Sensorik & KI" | "Kreislauf" | "Abwärme"],
-  "orte_fix": ["rechenzentrum" | "dach" | "boeschung" | "energie" | "quartier"],
+  "synergie_feld": "schall|abwaerme|kuehl|co2 (anderes Feld)",
+  "querschnitt": ["Sensorik & KI" | "Kreislauf"],
+  "orte_fix": ["rechenzentrum" | "dach" | "energie" | "quartier"],
   "region": "europa|nordamerika|asien-pazifik|nahost-afrika|lateinamerika|international",
   "partner": "Institution, die die Arbeit gemacht hat – oder weglassen",
   "hinweis": "nur bei eigener Beteiligung, z. B. ABSORA – sonst weglassen",
