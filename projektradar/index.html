@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projekt-Radar Europa – Crossfield Lab</title>
+<title>Projekt-Radar Europa &amp; USA – Crossfield Lab</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Projekt-Radar von Crossfield Lab: Neubauprojekte für Rechenzentren und Großbatteriespeicher in Europa – mit Blick auf Schall und Abwärme.">
+<meta name="description" content="Projekt-Radar von Crossfield Lab: Neubauprojekte für Rechenzentren und Großbatteriespeicher in Europa und den USA – mit Blick auf Schall und Abwärme.">
 <link rel="preload" href="../fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -70,10 +70,10 @@
 </style>
 <div class="wrap">
 <section class="pr-hero">
-<div class="kicker">PROJEKT-RADAR · EUROPA</div>
+<div class="kicker">PROJEKT-RADAR · EUROPA &amp; USA</div>
 <span class="pr-test">TESTVERSION</span>
 <h1 style="font-size:clamp(34px,4.5vw,52px);margin-bottom:16px">Wo Rechenzentren und Batteriespeicher entstehen</h1>
-<p class="lead" style="max-width:780px">Neubauprojekte, bei denen Schall über die Genehmigung mitentscheidet: bei Rechenzentren Notstromaggregate und Rückkühler, bei Großbatteriespeichern Wechselrichter und Container-Lüfter rund um die Uhr. Bei Rechenzentren kommt die Abwärme als zweite Chance dazu. Jede Angabe ist mit ihrer Quelle verlinkt.</p>
+<p class="lead" style="max-width:780px">Neubauprojekte, bei denen Schall über die Genehmigung mitentscheidet: bei Rechenzentren Notstromaggregate und Rückkühler, bei Großbatteriespeichern Wechselrichter und Container-Lüfter rund um die Uhr. Bei Rechenzentren kommt die Abwärme als zweite Chance dazu. Erfasst sind Europa und die USA (dort ab 100 MW). Jede Angabe ist mit ihrer Quelle verlinkt.</p>
 <div class="pr-kpis" id="pr-kpis">
 <div class="pr-kpi"><b data-k="rz">–</b><span>Rechenzentren</span></div>
 <div class="pr-kpi"><b data-k="rzmw">–</b><span>MW angekündigt (IT/Anschluss)</span></div>
@@ -87,14 +87,15 @@
 <div class="pr-grid">
 <div class="pr-card">
 <h2>Karte</h2>
+<div class="pr-filters" style="margin:4px 0 8px"><select id="f-karte" aria-label="Kartenausschnitt"><option value="EU">Europa</option><option value="US">USA</option></select></div>
 <p class="pr-sub">Kreis = Rechenzentrum, Quadrat = Batteriespeicher · Größe nach MW · folgt den Filtern der Liste. Punkt antippen für Details.</p>
-<div class="pr-map" id="pr-map" role="img" aria-label="Europakarte der erfassten Projekte"></div>
+<div class="pr-map" id="pr-map" role="img" aria-label="Karte der erfassten Projekte"></div>
 <div class="pr-legend"><span><i style="background:var(--kuehl);border-radius:50%"></i>Rechenzentrum</span><span><i style="background:var(--co2)"></i>Batteriespeicher (BESS)</span></div>
 <div class="pr-tip" id="pr-tip"></div>
 </div>
 <div class="pr-card">
-<h2>Leistung nach Land</h2>
-<p class="pr-sub">MW je Typ, nur Projekte mit Angabe</p>
+<h2>Leistung nach Land bzw. Bundesstaat</h2>
+<p class="pr-sub">MW je Typ, folgt dem Kartenausschnitt; nur Projekte mit Angabe</p>
 <div class="pr-bars" id="pr-bars" role="img" aria-label="Balkendiagramm der Leistung je Land und Typ"></div>
 <div class="pr-legend"><span><i style="background:var(--kuehl)"></i>Rechenzentren</span><span><i style="background:var(--co2)"></i>Batteriespeicher</span></div>
 </div>
@@ -124,6 +125,7 @@
 <ul>
 <li><b>BImSchG-Notstrom:</b> Große Rechenzentren brauchen für ihre Notstrom-Dieselaggregate in Deutschland meist eine Genehmigung nach dem Bundes-Immissionsschutzgesetz. Die Bescheide werden öffentlich bekannt gemacht und enthalten Schallauflagen.</li>
 <li><b>Batteriespeicher und Schall:</b> Großspeicher laufen rund um die Uhr. Lärmquellen sind Wechselrichter, Trafos und die Klimageräte der Container, auch nachts.</li>
+<li><b>USA:</b> nur Projekte ab 100 MW; Leistungsangaben oft für den Endausbau. Das Diagramm zeigt dort Bundesstaaten statt Länder.</li>
 <li><b>Großprojekt:</b> ab ca. 100 MW (Rechenzentrum) bzw. 300 MW (Batteriespeicher). <b>Stadtlage:</b> Wohnbebauung in der Nähe. <b>Bürgerinitiative:</b> organisierter Widerstand.</li>
 <li><b>Abwärme</b> (nur Rechenzentren): „geplant“ = in der Quelle genannt; „Pflicht ZH“ = der Kanton Zürich verlangt die Abgabe an Dritte. In Deutschland gilt für Neubauten ab Juli 2026 eine Abwärmequote nach dem Energieeffizienzgesetz.</li>
 <li><b>Status:</b> „Geplant“ umfasst auch Projekte mit Investitionsentscheid oder eingereichtem Genehmigungsantrag.</li>
@@ -137,12 +139,13 @@
 
 <script>
 (function () {
-  var LAND = {DE:'Deutschland',AT:'Österreich',CH:'Schweiz',IT:'Italien',UK:'Vereinigtes Königreich',NL:'Niederlande',BE:'Belgien',PL:'Polen',FR:'Frankreich',ES:'Spanien',FI:'Finnland',NO:'Norwegen',GR:'Griechenland',SE:'Schweden',DK:'Dänemark',IE:'Irland',PT:'Portugal',CZ:'Tschechien',RO:'Rumänien',HU:'Ungarn'};
+  var LAND = {DE:'Deutschland',AT:'Österreich',CH:'Schweiz',IT:'Italien',UK:'Vereinigtes Königreich',NL:'Niederlande',BE:'Belgien',PL:'Polen',FR:'Frankreich',ES:'Spanien',FI:'Finnland',NO:'Norwegen',GR:'Griechenland',SE:'Schweden',DK:'Dänemark',IE:'Irland',PT:'Portugal',CZ:'Tschechien',RO:'Rumänien',HU:'Ungarn',US:'USA'};
   var COL = {Rechenzentrum:'var(--kuehl)', BESS:'var(--co2)'};
   var NS = 'http://www.w3.org/2000/svg';
   var nf = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 0});
   var nf1 = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 1, minimumFractionDigits: 1});
-  var DATA = [], GEO = null, F = {typ:'', land:'', signal:'', status:''};
+  var DATA = [], GEO = null, F = {typ:'', land:'', signal:'', status:'', karte:'EU'};
+  function inKarte(p) { return F.karte === 'US' ? p.land === 'US' : p.land !== 'US'; }
   function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
   function txt(tag, text, parent) { var e = document.createElement(tag); e.textContent = text == null ? '' : text; if (parent) parent.appendChild(e); return e; }
   function lname(c) { return LAND[c] || c; }
@@ -165,7 +168,7 @@
   function drawMap() {
     var box = document.getElementById('pr-map'); box.textContent = '';
     var W = Math.max(300, box.clientWidth), H = Math.round(Math.min(640, W * 0.95));
-    var a = merc(-9.5, 36), b = merc(27.5, 64.5);
+    var a = F.karte === 'US' ? merc(-124.5, 24.5) : merc(-9.5, 36), b = F.karte === 'US' ? merc(-67, 49.5) : merc(27.5, 64.5);
     var s = Math.min((W - 12) / (b[0] - a[0]), (H - 12) / (b[1] - a[1]));
     var ox = (W - s * (b[0] - a[0])) / 2, oy = (H - s * (b[1] - a[1])) / 2;
     function P(lon, lat) { var m = merc(lon, lat); return [ox + (m[0] - a[0]) * s, H - oy - (m[1] - a[1]) * s]; }
@@ -181,7 +184,7 @@
     var tip = document.getElementById('pr-tip');
     var card = box.parentNode;
     function size(p) { return (p.mw && p.mw_basis !== 'FWL Notstrom') ? 3.5 + 16.5 * Math.sqrt(Math.min(p.mw, 1000) / 1000) : 4; }
-    rows().slice().sort(function (x, y) { return size(y) - size(x); }).forEach(function (p) {
+    rows().filter(inKarte).sort(function (x, y) { return size(y) - size(x); }).forEach(function (p) {
       var q = P(p.lon, p.lat), r = size(p), m;
       if (p.typ === 'BESS') m = el('rect', {x: q[0] - r * .89, y: q[1] - r * .89, width: r * 1.78, height: r * 1.78}, svg);
       else m = el('circle', {cx: q[0], cy: q[1], r: r}, svg);
@@ -211,17 +214,18 @@
   function drawBars() {
     var box = document.getElementById('pr-bars'); box.textContent = '';
     var agg = {};
-    DATA.forEach(function (p) {
+    DATA.filter(inKarte).forEach(function (p) {
       if (!p.mw) return;
       var ok = isRZcap(p) || (p.typ === 'BESS' && p.mw_basis === 'BESS-Leistung'); if (!ok) return;
-      var a = agg[p.land] || (agg[p.land] = {land: p.land, rz: 0, bess: 0});
+      var key = p.land === 'US' ? p.region : p.land;
+      var a = agg[key] || (agg[key] = {land: p.land, label: p.land === 'US' ? p.region : lname(p.land), rz: 0, bess: 0});
       if (p.typ === 'BESS') a.bess += p.mw; else a.rz += p.mw;
     });
     var list = Object.keys(agg).map(function (k) { return agg[k]; }).sort(function (x, y) { return (y.rz + y.bess) - (x.rz + x.bess); });
     var W = Math.max(260, box.clientWidth), bh = 11, gap = 12, grp = 2 * bh + 2, H = list.length * (grp + gap) + 4;
     var svg = el('svg', {viewBox: '0 0 ' + W + ' ' + H, width: W, height: H}, box);
     var lw = 0, labels = [];
-    list.forEach(function (r, i) { var t = el('text', {x: 0, y: i * (grp + gap) + grp / 2 + 4, 'font-size': 12, fill: 'var(--text)'}, svg); t.textContent = lname(r.land); labels.push(t); });
+    list.forEach(function (r, i) { var t = el('text', {x: 0, y: i * (grp + gap) + grp / 2 + 4, 'font-size': 12, fill: 'var(--text)'}, svg); t.textContent = r.label; labels.push(t); });
     labels.forEach(function (t) { lw = Math.max(lw, t.getComputedTextLength()); });
     lw = Math.min(lw + 10, W * .45);
     var max = Math.max.apply(null, list.map(function (r) { return Math.max(r.rz, r.bess); }).concat([1]));
@@ -259,12 +263,13 @@
   }
 
   function redraw() { drawMap(); drawTable(); }
+  var fk = document.getElementById('f-karte'); if (fk) fk.addEventListener('change', function () { F.karte = fk.value; drawMap(); drawBars(); });
   [['f-typ', 'typ'], ['f-land', 'land'], ['f-signal', 'signal'], ['f-status', 'status']].forEach(function (x) {
     var s = document.getElementById(x[0]); if (s) s.addEventListener('change', function () { F[x[1]] = s.value; redraw(); });
   });
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { drawMap(); drawBars(); }, 150); });
 
-  Promise.all([fetch('projekte.json').then(function (r) { return r.json(); }), fetch('europa.json').then(function (r) { return r.json(); })])
+  Promise.all([fetch('projekte.json').then(function (r) { return r.json(); }), fetch('karte.json').then(function (r) { return r.json(); })])
     .then(function (res) {
       DATA = res[0].projekte; GEO = res[1];
       var sel = document.getElementById('f-land');
