@@ -1,6 +1,6 @@
 {
 "stand": "2026-12-14",
-"hinweis": "Von Claude per Web-Recherche zusammengestellt; Angaben an der Quelle prüfen.",
+"hinweis": "Von Claude per Web-Recherche zusammengestellt; Angaben an der Quelle prüfen. Beteiligte Firmen nur mit Firmennamen, keine Personendaten.",
 "projekte": [
 {
 "id": "P01",
@@ -19,7 +19,9 @@
 "schall_signal": "BImSchG-Notstrom",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
-"quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2026-07/bescheid_gen-2022-001_equ-ndma-fr16x_endfassung.pdf"
+"quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2026-07/bescheid_gen-2022-001_equ-ndma-fr16x_endfassung.pdf",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P02",
@@ -38,7 +40,9 @@
 "schall_signal": "BImSchG-Notstrom",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
-"quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2026-07/bescheid-4_ndma-ff7-cyrusone_end.pdf"
+"quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2026-07/bescheid-4_ndma-ff7-cyrusone_end.pdf",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P03",
@@ -57,7 +61,9 @@
 "schall_signal": "BImSchG-Notstrom",
 "abwaerme": "unbekannt",
 "stand": "2026-06",
-"quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2026-07/besch_ie_rz_redtec_computing_dietzenbach-2026_06_23.pdf"
+"quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2026-07/besch_ie_rz_redtec_computing_dietzenbach-2026_06_23.pdf",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P04",
@@ -76,7 +82,9 @@
 "schall_signal": "BImSchG-Notstrom",
 "abwaerme": "unbekannt",
 "stand": "2026-02",
-"quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2026-06/26_02_16_genehmigungsbescheid_rz_heusenstamm_edgeconnex.pdf"
+"quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2026-06/26_02_16_genehmigungsbescheid_rz_heusenstamm_edgeconnex.pdf",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P05",
@@ -95,7 +103,9 @@
 "schall_signal": "BImSchG-Notstrom",
 "abwaerme": "unbekannt",
 "stand": "2025-09",
-"quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2025-11/besch-ie-rl-tago_2025-09-26.pdf"
+"quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2025-11/besch-ie-rl-tago_2025-09-26.pdf",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P06",
@@ -114,7 +124,9 @@
 "schall_signal": "BImSchG-Notstrom",
 "abwaerme": "unbekannt",
 "stand": "2026-06",
-"quelle": "https://www.grosskrotzenburg.de/rathaus-politik/aktuelles/amtliche-bekanntmachungen/2026/07/notstromdieselmotoranlage/4-bimschg-genehmigungsbescheid-data-4-1-tg-final-ohne-unteschrift-e-mail-version.pdf?cid=c5l"
+"quelle": "https://www.grosskrotzenburg.de/rathaus-politik/aktuelles/amtliche-bekanntmachungen/2026/07/notstromdieselmotoranlage/4-bimschg-genehmigungsbescheid-data-4-1-tg-final-ohne-unteschrift-e-mail-version.pdf?cid=c5l",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P07",
@@ -133,7 +145,9 @@
 "schall_signal": "BImSchG-Notstrom",
 "abwaerme": "unbekannt",
 "stand": "2026-08",
-"quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2026-08/zoeb_dch-gen_2026-09-21_end.pdf"
+"quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2026-08/zoeb_dch-gen_2026-09-21_end.pdf",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P08",
@@ -152,7 +166,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "unbekannt",
 "stand": "2026-06",
-"quelle": "https://www.it-finanzmagazin.de/?p=246162"
+"quelle": "https://www.it-finanzmagazin.de/?p=246162",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P09",
@@ -171,7 +187,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
-"quelle": "https://www.cloudmagazin.com/2026/07/06/firstcolo-fra7-rosbach-rechenzentrum-colocation/"
+"quelle": "https://www.cloudmagazin.com/2026/07/06/firstcolo-fra7-rosbach-rechenzentrum-colocation/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P10",
@@ -190,7 +208,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "unbekannt",
 "stand": "2026",
-"quelle": "https://www.entwicklungsstadt.de/25-milliarden-euro-fuer-maincubes-finanzierung-sichert-ausbau-der-digitalen-infrastruktur/"
+"quelle": "https://www.entwicklungsstadt.de/25-milliarden-euro-fuer-maincubes-finanzierung-sichert-ausbau-der-digitalen-infrastruktur/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P11",
@@ -209,7 +229,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "unbekannt",
 "stand": "2026",
-"quelle": "https://www.entwicklungsstadt.de/bau-des-cloud-hq-rechenzentrums-in-frankfurt-hoechst-startet-2026/"
+"quelle": "https://www.entwicklungsstadt.de/bau-des-cloud-hq-rechenzentrums-in-frankfurt-hoechst-startet-2026/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P12",
@@ -228,7 +250,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "unbekannt",
 "stand": "2026-01",
-"quelle": "https://www.report.at/tech/digital-realty-neubau-in-frankfurt"
+"quelle": "https://www.report.at/tech/digital-realty-neubau-in-frankfurt",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P13",
@@ -247,7 +271,9 @@
 "schall_signal": "BImSchG-Notstrom",
 "abwaerme": "unbekannt",
 "stand": "2025-11",
-"quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2026-01/2025-11-13_genehmigungsbescheid_neu-isenburg_goodman_alana_logistics.pdf"
+"quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2026-01/2025-11-13_genehmigungsbescheid_neu-isenburg_goodman_alana_logistics.pdf",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P14",
@@ -266,7 +292,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "geplant",
 "stand": "2026",
-"quelle": "https://heise.de/-11118489"
+"quelle": "https://heise.de/-11118489",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P15",
@@ -283,9 +311,11 @@
 "mw_basis": "Anschluss",
 "status": "Im Bau",
 "schall_signal": "Großprojekt",
-"abwaerme": "unbekannt",
+"abwaerme": "geplant",
 "stand": "2026-08",
-"quelle": "https://www.cio.de/article/4090891/schwarz-gruppe-baut-grosses-rechenzentrum-in-luebbenau.html"
+"quelle": "https://www.boersen-zeitung.de/unternehmen-branchen/schwarz-gruppe-investiert-11-mrd-euro-in-rechenzentrum",
+"beteiligte_firmen": "Max Bögl (Generalübernehmer)",
+"firmen_quelle": "https://www.max-boegl.de/content/dam/maxboeglsitesassets/hochbau/datacenter/pm_spatenstich_luebbenau.pdf.coredownload.pdf"
 },
 {
 "id": "P16",
@@ -304,7 +334,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "unbekannt",
 "stand": "2026",
-"quelle": "https://www.entwicklungsstadt.de/rechenzentrum-ber02-in-nauen-grundlagen-zum-baustart-geschaffen/"
+"quelle": "https://www.entwicklungsstadt.de/rechenzentrum-ber02-in-nauen-grundlagen-zum-baustart-geschaffen/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P17",
@@ -323,7 +355,9 @@
 "schall_signal": "Stadtlage",
 "abwaerme": "unbekannt",
 "stand": "2026",
-"quelle": "https://www.drweb.de/colt-rechenzentrum-berlin-baubeginn/"
+"quelle": "https://www.drweb.de/colt-rechenzentrum-berlin-baubeginn/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P18",
@@ -342,7 +376,9 @@
 "schall_signal": "Stadtlage",
 "abwaerme": "geplant",
 "stand": "2026-07",
-"quelle": "https://www.cio.de/article/4193697/millionen-deal-hochtief-baut-ntt-rechenzentrum-in-berlin.html"
+"quelle": "https://www.cio.de/article/4193697/millionen-deal-hochtief-baut-ntt-rechenzentrum-in-berlin.html",
+"beteiligte_firmen": "Hochtief, Turner (Bau)",
+"firmen_quelle": "https://www.cio.de/article/4193697/millionen-deal-hochtief-baut-ntt-rechenzentrum-in-berlin.html"
 },
 {
 "id": "P19",
@@ -361,7 +397,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "unbekannt",
 "stand": "2026",
-"quelle": "https://www.boersen-zeitung.de/news/bz-all-rss/unternehmen-branchen/schwarz-gruppe-baut-riesiges-rechenzentrum-fuer-56-mrd-euro"
+"quelle": "https://www.boersen-zeitung.de/news/bz-all-rss/unternehmen-branchen/schwarz-gruppe-baut-riesiges-rechenzentrum-fuer-56-mrd-euro",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P20",
@@ -380,7 +418,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "unbekannt",
 "stand": "2026-03",
-"quelle": "https://www.datacenterdynamics.com/en/tags/frankfurt-oder/"
+"quelle": "https://www.datacenterdynamics.com/en/tags/frankfurt-oder/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P21",
@@ -399,7 +439,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "unbekannt",
 "stand": "2026-03",
-"quelle": "https://heise.de/-11216864"
+"quelle": "https://heise.de/-11216864",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P22",
@@ -418,7 +460,9 @@
 "schall_signal": "Stadtlage",
 "abwaerme": "unbekannt",
 "stand": "2026",
-"quelle": "https://tech-insider.org/de/telekom-ki-fabrik-muenchen-20-megawatt-gigafactory-2026/"
+"quelle": "https://tech-insider.org/de/telekom-ki-fabrik-muenchen-20-megawatt-gigafactory-2026/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P23",
@@ -437,7 +481,9 @@
 "schall_signal": "Bürgerinitiative",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
-"quelle": "https://www.falter.at/zeitung/20260714/der-koloss-von-kronstorf"
+"quelle": "https://www.falter.at/zeitung/20260714/der-koloss-von-kronstorf",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P24",
@@ -456,7 +502,9 @@
 "schall_signal": "Stadtlage",
 "abwaerme": "unbekannt",
 "stand": "2026-11",
-"quelle": "https://wien.orf.at/stories/3378918/"
+"quelle": "https://wien.orf.at/stories/3378918/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P25",
@@ -475,7 +523,9 @@
 "schall_signal": "Stadtlage",
 "abwaerme": "unbekannt",
 "stand": "2026",
-"quelle": "https://local.microsoft.com/wp-content/uploads/2026/04/2602_Drop-In-Event_Vienna-Event-boards-FINAL-250226.pdf"
+"quelle": "https://local.microsoft.com/wp-content/uploads/2026/04/2602_Drop-In-Event_Vienna-Event-boards-FINAL-250226.pdf",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P26",
@@ -494,7 +544,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "Pflicht ZH",
 "stand": "2026-09",
-"quelle": "https://www.netzwoche.ch/news/2026-09-16/update-digital-realty-startet-bau-eines-neuen-rechenzentrums"
+"quelle": "https://www.netzwoche.ch/news/2026-09-16/update-digital-realty-startet-bau-eines-neuen-rechenzentrums",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P27",
@@ -513,7 +565,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "geplant",
 "stand": "2026-04",
-"quelle": "https://pubdb.bfe.admin.ch/de/publication/download/12666"
+"quelle": "https://pubdb.bfe.admin.ch/de/publication/download/12666",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P28",
@@ -532,7 +586,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
-"quelle": "https://www.jll.com/de-de/insights/datacenter-schweiz"
+"quelle": "https://www.jll.com/de-de/insights/datacenter-schweiz",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P29",
@@ -551,7 +607,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "Pflicht ZH",
 "stand": "2026-07",
-"quelle": "https://www.jll.com/de-de/insights/datacenter-schweiz"
+"quelle": "https://www.jll.com/de-de/insights/datacenter-schweiz",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P30",
@@ -570,7 +628,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
-"quelle": "https://www.jll.com/en-ch/insights/between-global-growth-and-local-challenges"
+"quelle": "https://www.jll.com/en-ch/insights/between-global-growth-and-local-challenges",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P31",
@@ -589,7 +649,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "unbekannt",
 "stand": "2026-04",
-"quelle": "https://baxtel.com/news/data-centers/atlasedge"
+"quelle": "https://baxtel.com/news/data-centers/atlasedge",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P32",
@@ -608,7 +670,9 @@
 "schall_signal": "Stadtlage",
 "abwaerme": "unbekannt",
 "stand": "2026-01",
-"quelle": "https://capacityglobal.com/news/pure-data-centres-new-hyperscale-data-centre-europe/"
+"quelle": "https://capacityglobal.com/news/pure-data-centres-new-hyperscale-data-centre-europe/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P33",
@@ -627,7 +691,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "unbekannt",
 "stand": "2025",
-"quelle": "https://finance.yahoo.com/news/pure-data-centres-invest-1bn-120850844.html"
+"quelle": "https://finance.yahoo.com/news/pure-data-centres-invest-1bn-120850844.html",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P34",
@@ -646,7 +712,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "unbekannt",
 "stand": "2026-05",
-"quelle": "https://datacentrereview.com/2026/05/hscale-commits-e2-billion-to-milan-data-centre-campuses/"
+"quelle": "https://datacentrereview.com/2026/05/hscale-commits-e2-billion-to-milan-data-centre-campuses/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P35",
@@ -665,7 +733,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "unbekannt",
 "stand": "2026-03",
-"quelle": "https://www.barchart.com/story/news/918752/digital-realty-further-expands-mediterranean-presence-with-strategic-land-acquisitions-in-milan"
+"quelle": "https://www.barchart.com/story/news/918752/digital-realty-further-expands-mediterranean-presence-with-strategic-land-acquisitions-in-milan",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P36",
@@ -684,7 +754,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "unbekannt",
 "stand": "2026-05",
-"quelle": "https://baxtel.com/news/data-centers/atlasedge"
+"quelle": "https://baxtel.com/news/data-centers/atlasedge",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P37",
@@ -703,7 +775,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
-"quelle": "https://es.linkedin.com/in/aliciapgv"
+"quelle": "https://es.linkedin.com/in/aliciapgv",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P38",
@@ -722,7 +796,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
-"quelle": "https://es.linkedin.com/in/aliciapgv"
+"quelle": "https://es.linkedin.com/in/aliciapgv",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P39",
@@ -741,7 +817,9 @@
 "schall_signal": "Stadtlage",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
-"quelle": "https://es.linkedin.com/in/aliciapgv"
+"quelle": "https://es.linkedin.com/in/aliciapgv",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P40",
@@ -760,7 +838,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
-"quelle": "https://es.linkedin.com/in/aliciapgv"
+"quelle": "https://es.linkedin.com/in/aliciapgv",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P41",
@@ -779,7 +859,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
-"quelle": "https://es.linkedin.com/in/aliciapgv"
+"quelle": "https://es.linkedin.com/in/aliciapgv",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "P42",
@@ -798,7 +880,9 @@
 "schall_signal": "Stadtlage",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
-"quelle": "https://es.linkedin.com/in/aliciapgv"
+"quelle": "https://es.linkedin.com/in/aliciapgv",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B01",
@@ -817,7 +901,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2026-07",
-"quelle": "https://www.cleanthinking.de/klostermansfeld-europas-groesster-speicher"
+"quelle": "https://www.cleanthinking.de/klostermansfeld-europas-groesster-speicher",
+"beteiligte_firmen": "Zelos Energy Developments (Projektentwicklung); Lieferant und EPC noch offen",
+"firmen_quelle": "https://www.energy-storage.news/its-on-the-up-now-how-grid-fee-clarity-unlocked-bw-ess-german-ambitions/"
 },
 {
 "id": "B02",
@@ -836,7 +922,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2026-09",
-"quelle": "https://www.ingenieur.de/batteriegrossspeicher-im-fokus-was-geht-was-nicht-a2009c2f-1b08-4541-b42c-bd753dea6f56/"
+"quelle": "https://www.ingenieur.de/batteriegrossspeicher-im-fokus-was-geht-was-nicht-a2009c2f-1b08-4541-b42c-bd753dea6f56/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B03",
@@ -855,13 +943,15 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2026-07",
-"quelle": "https://www.power-technology.com/newsletters/enbw-construction-400mw-bess-germany"
+"quelle": "https://www.power-technology.com/newsletters/enbw-construction-400mw-bess-germany",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B04",
 "typ": "BESS",
 "projekt": "GigaBattery Boxberg",
-"betreiber": "unbekannt",
+"betreiber": "LEAG",
 "ort": "Boxberg/O.L.",
 "region": "Mitteldeutschland",
 "land": "DE",
@@ -874,7 +964,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2026-09",
-"quelle": "https://www.ingenieur.de/?p=3642"
+"quelle": "https://www.ingenieur.de/?p=3642",
+"beteiligte_firmen": "LEAG (Eigentümer, Marke GigaBattery)",
+"firmen_quelle": "https://www.energy-storage.news/germany-leag-sungrow-agree-4gwh-project-tsos-complete-first-grid-connection-overhaul/"
 },
 {
 "id": "B05",
@@ -893,7 +985,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2026-09",
-"quelle": "https://www.ingenieur.de/technik/fachbereiche/energie/batteriegrossspeicher-im-fokus-was-geht-was-nicht/?xing_share=news"
+"quelle": "https://www.ingenieur.de/technik/fachbereiche/energie/batteriegrossspeicher-im-fokus-was-geht-was-nicht/?xing_share=news",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B06",
@@ -912,7 +1006,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "n. a.",
 "stand": "2026",
-"quelle": "https://greentechlead.com/?p=55822"
+"quelle": "https://greentechlead.com/?p=55822",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B07",
@@ -931,7 +1027,9 @@
 "schall_signal": "Stadtlage",
 "abwaerme": "n. a.",
 "stand": "2026-10",
-"quelle": "https://www.energy-storage.news/dutch-bess-developer-giga-storage-brings-gigawatt-hour-scale-project-strategy-to-germany/"
+"quelle": "https://www.energy-storage.news/dutch-bess-developer-giga-storage-brings-gigawatt-hour-scale-project-strategy-to-germany/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B08",
@@ -950,7 +1048,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2026-09",
-"quelle": "https://www.energy-storage.news/greenvolt-starts-building-2-4gwh-byd-supplied-poland-bess-900mwh-progressed-elsewhere-in-cee-baltics/"
+"quelle": "https://www.energy-storage.news/greenvolt-starts-building-2-4gwh-byd-supplied-poland-bess-900mwh-progressed-elsewhere-in-cee-baltics/",
+"beteiligte_firmen": "P&Q, ONDE (Bau); BYD (Batteriesysteme)",
+"firmen_quelle": "https://www.energy-storage.news/greenvolt-starts-building-2-4gwh-byd-supplied-poland-bess-900mwh-progressed-elsewhere-in-cee-baltics/"
 },
 {
 "id": "B09",
@@ -969,7 +1069,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "n. a.",
 "stand": "2026-09",
-"quelle": "https://www.energyglobal.com/energy-storage/24092026/greenvolt-begins-construction-of-one-of-europes-largest-battery-energy-storage-projects/amp/"
+"quelle": "https://www.energyglobal.com/energy-storage/24092026/greenvolt-begins-construction-of-one-of-europes-largest-battery-energy-storage-projects/amp/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B10",
@@ -988,7 +1090,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2026-09",
-"quelle": "https://www.energy-storage.news/rwe-and-giga-storage-move-to-construction-on-gigawatt-hour-netherlands-and-belgium-batteries/"
+"quelle": "https://www.energy-storage.news/rwe-and-giga-storage-move-to-construction-on-gigawatt-hour-netherlands-and-belgium-batteries/",
+"beteiligte_firmen": "Tesla (Lieferung, Absichtserklärung)",
+"firmen_quelle": "https://www.energy-storage.news/rwe-and-giga-storage-move-to-construction-on-gigawatt-hour-netherlands-and-belgium-batteries/"
 },
 {
 "id": "B11",
@@ -1007,7 +1111,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2025",
-"quelle": "https://www.energy-storage.news/netherlands-giga-storage-begins-construction-on-1-2gwh-standalone-bess/"
+"quelle": "https://www.energy-storage.news/netherlands-giga-storage-begins-construction-on-1-2gwh-standalone-bess/",
+"beteiligte_firmen": "Vattenfall (Abnahmevertrag 100 MW); InfraVia (Investor)",
+"firmen_quelle": "https://group.vattenfall.com/press-and-media/newsroom/2025/vattenfall-signs-landmark-battery-storage-agreement/"
 },
 {
 "id": "B12",
@@ -1026,7 +1132,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "n. a.",
 "stand": "2026-10",
-"quelle": "https://www.ess-news.com/2026/10/09/italy-authorizes-five-bess-projects-totaling-468-mw/"
+"quelle": "https://www.ess-news.com/2026/10/09/italy-authorizes-five-bess-projects-totaling-468-mw/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B13",
@@ -1045,7 +1153,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "n. a.",
 "stand": "2026-10",
-"quelle": "https://www.ess-news.com/2026/10/09/italy-authorizes-five-bess-projects-totaling-468-mw/"
+"quelle": "https://www.ess-news.com/2026/10/09/italy-authorizes-five-bess-projects-totaling-468-mw/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B14",
@@ -1064,7 +1174,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "n. a.",
 "stand": "2026-10",
-"quelle": "https://www.ess-news.com/2026/10/21/italy-authorizes-1-gw-bess-project-in-puglia/"
+"quelle": "https://www.ess-news.com/2026/10/21/italy-authorizes-1-gw-bess-project-in-puglia/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B15",
@@ -1083,7 +1195,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "n. a.",
 "stand": "2026-09",
-"quelle": "https://www.qualenergia.it/pro/articoli-pro/mase-autorizzato-5-7-gw-bess-inizio-2026/"
+"quelle": "https://www.qualenergia.it/pro/articoli-pro/mase-autorizzato-5-7-gw-bess-inizio-2026/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B16",
@@ -1102,7 +1216,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "n. a.",
 "stand": "2026-09",
-"quelle": "https://www.acenet.co.uk/news/infrastructure-intelligence/farrans-starts-work-on-midlands-battery-energy-storage-scheme/"
+"quelle": "https://www.acenet.co.uk/news/infrastructure-intelligence/farrans-starts-work-on-midlands-battery-energy-storage-scheme/",
+"beteiligte_firmen": "Farrans (Bau)",
+"firmen_quelle": "https://www.acenet.co.uk/news/infrastructure-intelligence/farrans-starts-work-on-midlands-battery-energy-storage-scheme/"
 },
 {
 "id": "B17",
@@ -1121,7 +1237,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2026",
-"quelle": "https://www.power-technology.com/newsletters/fidra-funding-west-burton-c"
+"quelle": "https://www.power-technology.com/newsletters/fidra-funding-west-burton-c",
+"beteiligte_firmen": "Sungrow (Batteriesysteme); H&MV Engineering (Netzanschluss, Montage, Inbetriebnahme)",
+"firmen_quelle": "https://www.constructionenquirer.com/2026/07/22/contractors-unveiled-for-250m-battery-storage-site/"
 },
 {
 "id": "B18",
@@ -1140,26 +1258,30 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2026-11",
-"quelle": "https://www.energy-storage.news/uk-roundup-bess-planning-approvals-acquisitions-and-optimisation-deals-with-field-eelpower-edf/"
+"quelle": "https://www.energy-storage.news/uk-roundup-bess-planning-approvals-acquisitions-and-optimisation-deals-with-field-eelpower-edf/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B19",
 "typ": "BESS",
 "projekt": "Hams Hall",
-"betreiber": "EDF",
+"betreiber": "BW ESS / AIP Management",
 "ort": "Hams Hall (Birmingham)",
 "region": "UK",
 "land": "UK",
 "lat": 52.53,
 "lon": -1.71,
 "mw": 350.0,
-"mwh": null,
+"mwh": 1243.0,
 "mw_basis": "BESS-Leistung",
 "status": "Im Bau",
 "schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2026",
-"quelle": "https://engx.theiet.org/b/articles/posts/350mw-battery-storage-facility-near-birmingham-to-power-1-3-million-homes"
+"quelle": "https://www.bestmag.co.uk/edf-bw-ess-350mw-uk-bess/",
+"beteiligte_firmen": "EDF (Vermarktung/Optimierung)",
+"firmen_quelle": "https://www.bestmag.co.uk/edf-bw-ess-350mw-uk-bess/"
 },
 {
 "id": "B20",
@@ -1178,7 +1300,9 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2026-11",
-"quelle": "https://www.energy-storage.news/rwe-building-470mwh-bess-in-germany-kallista-enlists-envision-for-386mwh-in-france/"
+"quelle": "https://www.energy-storage.news/rwe-building-470mwh-bess-in-germany-kallista-enlists-envision-for-386mwh-in-france/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B21",
@@ -1197,7 +1321,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "n. a.",
 "stand": "2026",
-"quelle": "https://www.power-technology.com/?p=405570"
+"quelle": "https://www.power-technology.com/?p=405570",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B22",
@@ -1216,7 +1342,9 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "n. a.",
 "stand": "2026-09",
-"quelle": "https://www.energy-storage.news/rwe-and-giga-storage-move-to-construction-on-gigawatt-hour-netherlands-and-belgium-batteries/"
+"quelle": "https://www.energy-storage.news/rwe-and-giga-storage-move-to-construction-on-gigawatt-hour-netherlands-and-belgium-batteries/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
 },
 {
 "id": "B23",
@@ -1235,7 +1363,30 @@
 "schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2026",
-"quelle": "https://www.energy-storage.news/bess-projects-totalling-over-1-5gwh-progress-in-bulgaria-romania-finland-and-greece/"
+"quelle": "https://www.energy-storage.news/bess-projects-totalling-over-1-5gwh-progress-in-bulgaria-romania-finland-and-greece/",
+"beteiligte_firmen": "",
+"firmen_quelle": ""
+},
+{
+"id": "B24",
+"typ": "BESS",
+"projekt": "GigaBattery Boxberg 1000",
+"betreiber": "LEAG",
+"ort": "Boxberg/O.L.",
+"region": "Mitteldeutschland",
+"land": "DE",
+"lat": 51.41,
+"lon": 14.59,
+"mw": 1000.0,
+"mwh": 4000.0,
+"mw_basis": "BESS-Leistung",
+"status": "Geplant",
+"schall_signal": "Großprojekt",
+"abwaerme": "n. a.",
+"stand": "2026",
+"quelle": "https://www.energy-storage.news/germany-leag-sungrow-agree-4gwh-project-tsos-complete-first-grid-connection-overhaul/",
+"beteiligte_firmen": "Sungrow (Batteriesysteme und EPC)",
+"firmen_quelle": "https://www.energy-storage.news/germany-leag-sungrow-agree-4gwh-project-tsos-complete-first-grid-connection-overhaul/"
 }
 ]
 }
