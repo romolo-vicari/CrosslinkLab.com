@@ -16,6 +16,7 @@ Reines HTML + CSS, keine externen Dienste, keine Cookies, keine Fremd-Schriften 
 - `style.css` – gesamtes Layout
 - `site.js` – Menü auf dem Handy, Radar-Suche und -Filter, Adresse kopieren, Nach-oben-Knopf
 - `favicon.svg` – Symbol im Browser-Tab
+- `projektradar/` – Projekt-Radar Europa (Rechenzentren und Batteriespeicher), Testversion: nicht im Menü verlinkt, `noindex`; Daten in `projektradar/projekte.json`, Kartengrundlage `projektradar/europa.json` (Natural Earth über world-atlas, gemeinfrei). Wird von `_tools/build.py` und der englischen Übersetzung nicht berührt.
 
 ## Vor dem Veröffentlichen ersetzen (Suchen & Ersetzen in allen Dateien)
 | Platzhalter | durch |

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt-Radar Europa – Crossfield Lab</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Projekt-Radar von Crossfield Lab: Neubauprojekte für Rechenzentren und Großbatteriespeicher in Europa – mit Blick auf Schall und Abwärme.">
+<link rel="preload" href="../fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body id="top">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<div class="topbar"><div class="wrap"><span>Eine Projektplattform von <a href="../ueber-uns.html#praxis">Silent Engineering</a> – mit der Praxis aus über 500 Schallschutz-Projekten</span><span class="topbar-links"><a href="https://www.forcotech.com/" rel="noopener">ForCoTech</a><a href="https://www.esilent-schallhauben.com/" rel="noopener">eSilent</a></span></div></div>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="../index.html" aria-label="Startseite">
+<svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><path d="M6 6 L28 28 M28 6 L6 28" stroke="#0E1A17" stroke-width="3" stroke-linecap="round"/><circle cx="6" cy="6" r="4.3" fill="#6A4BE8"/><circle cx="28" cy="6" r="4.3" fill="#0B76B5"/><circle cx="28" cy="28" r="4.3" fill="#C2410C"/><circle cx="6" cy="28" r="4.3" fill="#9F1239"/><circle cx="17" cy="17" r="5.2" fill="#0E1A17" stroke="#F3F4EF" stroke-width="2"/></svg>
+<b>Crossfield Lab</b>
+</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="hauptnav">Menü</button>
+<nav class="nav" id="hauptnav" aria-label="Hauptnavigation">
+<a href="../felder.html">Themenfelder</a>
+<a href="../index.html#projekte">Projekte</a>
+<a href="../index.html#foerderung">Förderung</a>
+<a href="../radar.html">Radar</a>
+<a href="../orte.html">Anwendungsorte</a>
+<a href="../querschnitt.html">Querschnitt</a>
+<a href="../ueber-uns.html">Über uns</a>
+</nav>
+<a class="btn" href="../ideen.html">Idee prüfen</a>
+</div>
+</header>
+
+<main id="inhalt">
+<style>
+.pr-hero{padding-bottom:24px}
+.pr-test{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.04em;border:1px solid var(--co2);color:var(--co2);padding:2px 8px;margin-bottom:14px}
+.pr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
+.pr-kpi{background:var(--white);border:1px solid var(--line);padding:18px 20px}
+.pr-kpi b{display:block;font-family:var(--display);font-size:34px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.pr-kpi span{font-size:13px;color:var(--muted)}
+.pr-sec{padding:36px 0}
+.pr-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+@media (max-width:900px){.pr-grid{grid-template-columns:minmax(0,1fr)}}
+.pr-card{background:var(--white);border:1px solid var(--line);padding:22px;min-width:0;position:relative}
+.pr-card h2{font-size:22px;margin-bottom:4px}
+.pr-sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+.pr-map svg,.pr-bars svg{display:block;width:100%;height:auto}
+.pr-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--text);margin-top:10px}
+.pr-legend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.pr-tip{position:absolute;pointer-events:none;background:var(--white);border:1px solid var(--line2);box-shadow:0 6px 20px rgba(14,26,23,.12);padding:10px 12px;font-size:13px;line-height:1.4;max-width:280px;z-index:5;display:none}
+.pr-tip strong{display:block;color:var(--ink)}
+.pr-tip span{color:var(--muted)}
+.pr-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pr-filters select{min-height:44px;padding:0 12px;font:inherit;font-size:14px;border:1px solid var(--line2);background:var(--white);color:var(--ink)}
+.pr-count{font-size:13px;color:var(--muted);margin:0 0 8px}
+.pr-tablewrap{overflow-x:auto}
+.pr-table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.pr-table th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line2);padding:8px;white-space:nowrap}
+.pr-table td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.pr-table .num{text-align:right}
+.pr-typ{display:inline-block;width:9px;height:9px;margin-right:6px}
+.pr-table td:first-child{white-space:nowrap}
+.pr-notes{font-size:14px;color:var(--text);line-height:1.6}
+.pr-notes summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.pr-notes ul{padding-left:1.2rem}
+</style>
+<div class="wrap">
+<section class="pr-hero">
+<div class="kicker">PROJEKT-RADAR · EUROPA</div>
+<span class="pr-test">TESTVERSION</span>
+<h1 style="font-size:clamp(34px,4.5vw,52px);margin-bottom:16px">Wo Rechenzentren und Batteriespeicher entstehen</h1>
+<p class="lead" style="max-width:780px">Neubauprojekte, bei denen Schall über die Genehmigung mitentscheidet: bei Rechenzentren Notstromaggregate und Rückkühler, bei Großbatteriespeichern Wechselrichter und Container-Lüfter rund um die Uhr. Bei Rechenzentren kommt die Abwärme als zweite Chance dazu. Jede Angabe ist mit ihrer Quelle verlinkt.</p>
+<div class="pr-kpis" id="pr-kpis">
+<div class="pr-kpi"><b data-k="rz">–</b><span>Rechenzentren</span></div>
+<div class="pr-kpi"><b data-k="rzmw">–</b><span>MW angekündigt (IT/Anschluss)</span></div>
+<div class="pr-kpi"><b data-k="bess">–</b><span>Batteriespeicher (BESS)</span></div>
+<div class="pr-kpi"><b data-k="gwh">–</b><span>GWh Speicherkapazität</span></div>
+<div class="pr-kpi"><b data-k="laender">–</b><span>Länder · Stand <span data-k="stand">–</span></span></div>
+</div>
+</section>
+
+<section class="pr-sec">
+<div class="pr-grid">
+<div class="pr-card">
+<h2>Karte</h2>
+<p class="pr-sub">Kreis = Rechenzentrum, Quadrat = Batteriespeicher · Größe nach MW · folgt den Filtern der Liste. Punkt antippen für Details.</p>
+<div class="pr-map" id="pr-map" role="img" aria-label="Europakarte der erfassten Projekte"></div>
+<div class="pr-legend"><span><i style="background:var(--kuehl);border-radius:50%"></i>Rechenzentrum</span><span><i style="background:var(--co2)"></i>Batteriespeicher (BESS)</span></div>
+<div class="pr-tip" id="pr-tip"></div>
+</div>
+<div class="pr-card">
+<h2>Leistung nach Land</h2>
+<p class="pr-sub">MW je Typ, nur Projekte mit Angabe</p>
+<div class="pr-bars" id="pr-bars" role="img" aria-label="Balkendiagramm der Leistung je Land und Typ"></div>
+<div class="pr-legend"><span><i style="background:var(--kuehl)"></i>Rechenzentren</span><span><i style="background:var(--co2)"></i>Batteriespeicher</span></div>
+</div>
+</div>
+</section>
+
+<section class="pr-sec" id="liste">
+<div class="pr-card">
+<h2>Projektliste</h2>
+<p class="pr-sub">MW-Basis beachten: „FWL Notstrom“ ist die Brennstoffleistung der Notstromaggregate, nicht die IT-Last.</p>
+<div class="pr-filters">
+<select id="f-typ" aria-label="Typ"><option value="">Alle Typen</option><option value="Rechenzentrum">Rechenzentren</option><option value="BESS">Batteriespeicher</option></select>
+<select id="f-land" aria-label="Land"><option value="">Alle Länder</option></select>
+<select id="f-signal" aria-label="Schall-Signal"><option value="">Alle Schall-Signale</option><option>BImSchG-Notstrom</option><option>Großprojekt</option><option>Bürgerinitiative</option><option>Stadtlage</option><option>keine Angabe</option></select>
+<select id="f-status" aria-label="Status"><option value="">Alle Status</option><option>Geplant</option><option>Genehmigt</option><option>Im Bau</option></select>
+</div>
+<p class="pr-count" id="pr-count" aria-live="polite"></p>
+<div class="pr-tablewrap">
+<table class="pr-table"><thead><tr><th>Typ</th><th>Projekt</th><th>Betreiber</th><th>Ort</th><th>Land</th><th class="num">MW</th><th class="num">MWh</th><th>Basis</th><th>Status</th><th>Schall-Signal</th><th>Abwärme</th><th>Stand</th><th>Quelle</th></tr></thead><tbody id="pr-body"><tr><td colspan="13">Daten werden geladen …</td></tr></tbody></table>
+</div>
+</div>
+</section>
+
+<section class="pr-sec">
+<details class="pr-notes">
+<summary>Wie das Radar liest</summary>
+<ul>
+<li><b>BImSchG-Notstrom:</b> Große Rechenzentren brauchen für ihre Notstrom-Dieselaggregate in Deutschland meist eine Genehmigung nach dem Bundes-Immissionsschutzgesetz. Die Bescheide werden öffentlich bekannt gemacht und enthalten Schallauflagen.</li>
+<li><b>Batteriespeicher und Schall:</b> Großspeicher laufen rund um die Uhr. Lärmquellen sind Wechselrichter, Trafos und die Klimageräte der Container, auch nachts.</li>
+<li><b>Großprojekt:</b> ab ca. 100 MW (Rechenzentrum) bzw. 300 MW (Batteriespeicher). <b>Stadtlage:</b> Wohnbebauung in der Nähe. <b>Bürgerinitiative:</b> organisierter Widerstand.</li>
+<li><b>Abwärme</b> (nur Rechenzentren): „geplant“ = in der Quelle genannt; „Pflicht ZH“ = der Kanton Zürich verlangt die Abgabe an Dritte. In Deutschland gilt für Neubauten ab Juli 2026 eine Abwärmequote nach dem Energieeffizienzgesetz.</li>
+<li><b>Status:</b> „Geplant“ umfasst auch Projekte mit Investitionsentscheid oder eingereichtem Genehmigungsantrag.</li>
+<li>Zusammengestellt durch KI-gestützte Recherche in öffentlichen Quellen, ohne Personendaten. Nicht vollständig; Standorte teils nur auf Stadt oder Region genau. Angaben vor Verwendung an der verlinkten Quelle prüfen. Hinweise und Korrekturen an <a href="mailto:info@crossfield-labs.com">info@crossfield-labs.com</a>.</li>
+</ul>
+</details>
+</section>
+</div>
+</main>
+
+<script>
+(function () {
+  var LAND = {DE:'Deutschland',AT:'Österreich',CH:'Schweiz',IT:'Italien',UK:'Vereinigtes Königreich',NL:'Niederlande',BE:'Belgien',PL:'Polen',FR:'Frankreich',ES:'Spanien',FI:'Finnland',NO:'Norwegen',GR:'Griechenland',SE:'Schweden',DK:'Dänemark',IE:'Irland',PT:'Portugal',CZ:'Tschechien',RO:'Rumänien',HU:'Ungarn'};
+  var COL = {Rechenzentrum:'var(--kuehl)', BESS:'var(--co2)'};
+  var NS = 'http://www.w3.org/2000/svg';
+  var nf = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 0});
+  var nf1 = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 1, minimumFractionDigits: 1});
+  var DATA = [], GEO = null, F = {typ:'', land:'', signal:'', status:''};
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function txt(tag, text, parent) { var e = document.createElement(tag); e.textContent = text == null ? '' : text; if (parent) parent.appendChild(e); return e; }
+  function lname(c) { return LAND[c] || c; }
+  function rows() { return DATA.filter(function (p) { return (!F.typ || p.typ === F.typ) && (!F.land || p.land === F.land) && (!F.signal || p.schall_signal === F.signal) && (!F.status || p.status === F.status); }); }
+  function sumMW(arr, test) { return arr.reduce(function (s, p) { return s + (p.mw && test(p) ? p.mw : 0); }, 0); }
+  function isRZcap(p) { return p.typ === 'Rechenzentrum' && (p.mw_basis === 'IT' || p.mw_basis === 'Anschluss'); }
+
+  function kpis(stand) {
+    var rz = DATA.filter(function (p) { return p.typ === 'Rechenzentrum'; });
+    var bess = DATA.filter(function (p) { return p.typ === 'BESS'; });
+    var lands = {}; DATA.forEach(function (p) { lands[p.land] = 1; });
+    var v = {rz: rz.length, rzmw: nf.format(sumMW(rz, isRZcap)), bess: bess.length,
+      gwh: nf1.format(bess.reduce(function (s, p) { return s + (p.mwh || 0); }, 0) / 1000),
+      laender: Object.keys(lands).length, stand: new Date(stand + 'T12:00:00Z').toLocaleDateString('de-DE', {month: 'long', year: 'numeric'})};
+    document.querySelectorAll('[data-k]').forEach(function (e) { e.textContent = v[e.getAttribute('data-k')]; });
+  }
+
+  // Web-Mercator, auf einen Ausschnitt Europas eingepasst
+  function merc(lon, lat) { var r = Math.PI / 180; return [lon * r, Math.log(Math.tan(Math.PI / 4 + lat * r / 2))]; }
+  function drawMap() {
+    var box = document.getElementById('pr-map'); box.textContent = '';
+    var W = Math.max(300, box.clientWidth), H = Math.round(Math.min(640, W * 0.95));
+    var a = merc(-9.5, 36), b = merc(27.5, 64.5);
+    var s = Math.min((W - 12) / (b[0] - a[0]), (H - 12) / (b[1] - a[1]));
+    var ox = (W - s * (b[0] - a[0])) / 2, oy = (H - s * (b[1] - a[1])) / 2;
+    function P(lon, lat) { var m = merc(lon, lat); return [ox + (m[0] - a[0]) * s, H - oy - (m[1] - a[1]) * s]; }
+    var svg = el('svg', {viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, style: 'overflow:hidden'}, box);
+    var g = el('g', {}, svg);
+    if (GEO) GEO.features.forEach(function (f) {
+      var d = '';
+      f.geometry.coordinates.forEach(function (poly) { poly.forEach(function (ring) {
+        ring.forEach(function (c, i) { var q = P(c[0], c[1]); d += (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }); d += 'Z';
+      }); });
+      el('path', {d: d, fill: 'var(--ground)', stroke: 'var(--line2)', 'stroke-width': 0.8}, g);
+    });
+    var tip = document.getElementById('pr-tip');
+    var card = box.parentNode;
+    function size(p) { return (p.mw && p.mw_basis !== 'FWL Notstrom') ? 3.5 + 16.5 * Math.sqrt(Math.min(p.mw, 1000) / 1000) : 4; }
+    rows().slice().sort(function (x, y) { return size(y) - size(x); }).forEach(function (p) {
+      var q = P(p.lon, p.lat), r = size(p), m;
+      if (p.typ === 'BESS') m = el('rect', {x: q[0] - r * .89, y: q[1] - r * .89, width: r * 1.78, height: r * 1.78}, svg);
+      else m = el('circle', {cx: q[0], cy: q[1], r: r}, svg);
+      m.setAttribute('style', 'fill:' + COL[p.typ] + ';fill-opacity:.72;stroke:#fff;stroke-width:1;cursor:pointer');
+      m.setAttribute('tabindex', '0');
+      m.setAttribute('aria-label', p.projekt + ', ' + p.ort);
+      function show(ev) {
+        tip.textContent = '';
+        txt('strong', p.projekt + ' · ' + p.betreiber, tip);
+        txt('span', p.typ + ' · ' + p.ort + ' (' + lname(p.land) + ') · ' + p.status, tip);
+        tip.appendChild(document.createElement('br'));
+        var lei = p.mw ? nf.format(p.mw) + ' MW' + (p.mwh ? ' / ' + nf.format(p.mwh) + ' MWh' : '') + ' (' + p.mw_basis + ')' : 'Leistung unbekannt';
+        txt('span', lei + ' · Schall: ' + p.schall_signal, tip);
+        tip.style.display = 'block';
+        var cr = card.getBoundingClientRect(), x, y;
+        if (ev && ev.clientX) { x = ev.clientX - cr.left; y = ev.clientY - cr.top; } else { var br = m.getBoundingClientRect(); x = br.left - cr.left; y = br.top - cr.top; }
+        tip.style.left = Math.max(4, Math.min(x + 12, cr.width - 290)) + 'px';
+        tip.style.top = (y + 14) + 'px';
+      }
+      m.addEventListener('mousemove', show); m.addEventListener('focus', show); m.addEventListener('click', show);
+      m.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+      m.addEventListener('blur', function () { tip.style.display = 'none'; });
+    });
+  }
+
+  function drawBars() {
+    var box = document.getElementById('pr-bars'); box.textContent = '';
+    var agg = {};
+    DATA.forEach(function (p) {
+      if (!p.mw) return;
+      var ok = isRZcap(p) || (p.typ === 'BESS' && p.mw_basis === 'BESS-Leistung'); if (!ok) return;
+      var a = agg[p.land] || (agg[p.land] = {land: p.land, rz: 0, bess: 0});
+      if (p.typ === 'BESS') a.bess += p.mw; else a.rz += p.mw;
+    });
+    var list = Object.keys(agg).map(function (k) { return agg[k]; }).sort(function (x, y) { return (y.rz + y.bess) - (x.rz + x.bess); });
+    var W = Math.max(260, box.clientWidth), bh = 11, gap = 12, grp = 2 * bh + 2, H = list.length * (grp + gap) + 4;
+    var svg = el('svg', {viewBox: '0 0 ' + W + ' ' + H, width: W, height: H}, box);
+    var lw = 0, labels = [];
+    list.forEach(function (r, i) { var t = el('text', {x: 0, y: i * (grp + gap) + grp / 2 + 4, 'font-size': 12, fill: 'var(--text)'}, svg); t.textContent = lname(r.land); labels.push(t); });
+    labels.forEach(function (t) { lw = Math.max(lw, t.getComputedTextLength()); });
+    lw = Math.min(lw + 10, W * .45);
+    var max = Math.max.apply(null, list.map(function (r) { return Math.max(r.rz, r.bess); }).concat([1]));
+    var span = Math.max(20, W - lw - 56);
+    list.forEach(function (r, i) {
+      [['rz', 'Rechenzentrum', 0], ['bess', 'BESS', 1]].forEach(function (k) {
+        var v = r[k[0]]; if (!v) return;
+        var y = i * (grp + gap) + k[2] * (bh + 2), w = Math.max(2, v / max * span);
+        el('rect', {x: lw, y: y, width: w, height: bh, style: 'fill:' + COL[k[1]]}, svg);
+        var t = el('text', {x: lw + w + 5, y: y + bh - 1, 'font-size': 11, fill: 'var(--muted)'}, svg); t.textContent = nf.format(v);
+      });
+    });
+  }
+
+  function drawTable() {
+    var tb = document.getElementById('pr-body'); tb.textContent = '';
+    var list = rows().sort(function (x, y) { return (y.mw || -1) - (x.mw || -1); });
+    document.getElementById('pr-count').textContent = list.length + ' von ' + DATA.length + ' Projekten';
+    if (!list.length) { var tr0 = tb.insertRow(); var td0 = tr0.insertCell(); td0.colSpan = 13; td0.textContent = 'Kein Projekt passt zu diesen Filtern.'; return; }
+    list.forEach(function (p) {
+      var tr = tb.insertRow();
+      function c(v, cls) { var td = tr.insertCell(); if (cls) td.className = cls; td.textContent = v == null ? '' : v; return td; }
+      var t = tr.insertCell(); var sw = document.createElement('span'); sw.className = 'pr-typ'; sw.style.background = COL[p.typ]; if (p.typ !== 'BESS') sw.style.borderRadius = '50%'; t.appendChild(sw); t.appendChild(document.createTextNode(p.typ === 'BESS' ? 'BESS' : 'RZ'));
+      c(p.projekt); c(p.betreiber); c(p.ort); c(p.land);
+      c(p.mw ? nf.format(p.mw) : '–', 'num'); c(p.mwh ? nf.format(p.mwh) : '–', 'num');
+      c(p.mw_basis); c(p.status); c(p.schall_signal); c(p.abwaerme); c(p.stand);
+      var q = tr.insertCell();
+      if (/^https?:\/\//.test(p.quelle || '')) { var a = document.createElement('a'); a.href = p.quelle; a.target = '_blank'; a.rel = 'noopener nofollow'; a.textContent = new URL(p.quelle).hostname.replace(/^www\./, ''); q.appendChild(a); }
+    });
+  }
+
+  function redraw() { drawMap(); drawTable(); }
+  [['f-typ', 'typ'], ['f-land', 'land'], ['f-signal', 'signal'], ['f-status', 'status']].forEach(function (x) {
+    var s = document.getElementById(x[0]); if (s) s.addEventListener('change', function () { F[x[1]] = s.value; redraw(); });
+  });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { drawMap(); drawBars(); }, 150); });
+
+  Promise.all([fetch('projekte.json').then(function (r) { return r.json(); }), fetch('europa.json').then(function (r) { return r.json(); })])
+    .then(function (res) {
+      DATA = res[0].projekte; GEO = res[1];
+      var sel = document.getElementById('f-land');
+      Object.keys(DATA.reduce(function (o, p) { o[p.land] = 1; return o; }, {})).sort(function (x, y) { return lname(x).localeCompare(lname(y), 'de'); })
+        .forEach(function (l) { var o = document.createElement('option'); o.value = l; o.textContent = lname(l); sel.appendChild(o); });
+      kpis(res[0].stand); drawMap(); drawBars(); drawTable();
+    })
+    .catch(function () { document.getElementById('pr-body').innerHTML = '<tr><td colspan="13">Die Projektdaten konnten nicht geladen werden.</td></tr>'; });
+})();
+</script>
+<footer class="site-footer">
+<div class="wrap foot-grid">
+<div><h2>Plattform</h2><ul><li><a href="../felder.html">Themenfelder</a></li><li><a href="../felder.html#synergien">Synergie-Matrix</a></li><li><a href="../radar.html">Innovationsradar</a></li><li><a href="../orte.html">Anwendungsorte</a></li><li><a href="../querschnitt.html">Querschnittsthemen</a></li><li><a href="../ueber-uns.html">Über uns</a></li><li><a href="../experiment.html">Arbeitsweise</a></li><li><a href="../experiment.html#methode">Methode</a></li></ul></div>
+<div><h2>Projektideen</h2><ul><li><a href="../projekt-p001.html">P-001 Schallhaube mit Verdunstungskühlung</a></li><li><a href="../projekt-p002.html">P-002 Abwärme für CO₂-Sorbentien</a></li><li><a href="../projekt-p003.html">P-003 Schallhauben mit Kennwerten</a></li><li><a href="../projekt-p005.html">P-005 Technikzentrale auf dem Gründach</a></li></ul></div>
+<div><h2>Mitmachen</h2><ul><li><a href="../ideen.html">Ideen-Konfigurator</a></li><li><a href="../index.html#mitmachen">Pilotstandort anbieten</a></li><li><a href="../index.html#partner">Pilotpartner werden</a></li><li><a href="../index.html#foerderung">Förderaufrufe</a></li></ul></div>
+</div>
+<div class="wrap">
+<span>Crossfield Lab · Eine Projektplattform von Silent Engineering di Romolo Vicari</span>
+<nav aria-label="Rechtliches"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav>
+</div>
+</footer>
+
+<a class="totop" href="#top" aria-label="Nach oben">↑</a>
+<script src="../site.js"></script>
+</body>
+</html>
