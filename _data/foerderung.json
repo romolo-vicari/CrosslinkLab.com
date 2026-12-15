@@ -5,7 +5,7 @@
   "ebene": "Deutschland",
   "frist": "laufend; Stichtage 31. Januar, 30. April, 31. August, 31. Oktober",
   "frist_datum": "2027-01-31",
-  "wer": "Unternehmen und Forschungseinrichtungen mit Sitz in Deutschland, auch im Verbund",
+  "wer": "Unternehmen mit Betriebsstätte oder Niederlassung in Deutschland, Hochschulen und Forschungseinrichtungen, auch im Verbund",
   "text": "Unbefristeter Förderschwerpunkt für Forschung, Entwicklung und Demonstration rund um Wärmepumpen und Kältetechnik – passend für Pilotanlagen mit Schallschutz und Vorkühlung. Antrag über einen deutschen Partner.",
   "passt_zu": [
    "P-001",
@@ -14,13 +14,13 @@
   ],
   "url": "https://www.ptj.de/foerdermoeglichkeiten/angewandte-energieforschung/8-efp/waermepumpen-und-kaeltetechnik",
   "quelle": "Projektträger Jülich",
-  "geprueft": "2026-11-29",
+  "geprueft": "2026-12-15",
   "en": {
    "titel": "Heat pumps and refrigeration – 8th Energy Research Programme",
    "programm": "German Federal Ministry for Economic Affairs and Energy (BMWE), Project Management Jülich",
    "ebene": "Germany",
    "frist": "ongoing; cut-off dates 31 January, 30 April, 31 August, 31 October",
-   "wer": "Companies and research institutions based in Germany, also in consortia",
+   "wer": "Companies with a place of business or branch in Germany, universities and research institutions, also in consortia",
    "text": "Open-ended funding priority for research, development and demonstration in heat pumps and refrigeration – suitable for pilot installations with noise control and pre-cooling. Application via a German partner."
   }
  },
@@ -36,9 +36,9 @@
    "P-002",
    "P-001"
   ],
-  "url": "https://www.steinbeis-europa.de/de/foerderungen/efficient-sustainable-and-inclusive-energy-use-horizon-europe_528",
-  "quelle": "Steinbeis Europa Zentrum / EU-Arbeitsprogramm 2026–2027",
-  "geprueft": "2026-11-29",
+  "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-8-climate-energy-and-mobility_horizon-2026-2027_en.pdf",
+  "quelle": "Europäische Kommission, Arbeitsprogramm Horizon Europe 2026–2027, Cluster 5",
+  "geprueft": "2026-12-15",
   "en": {
    "titel": "Horizon Europe: waste heat from IT rooms and small edge data centres",
    "programm": "Horizon Europe, Cluster 5 (HORIZON-CL5-2027-05-D4-06)",
@@ -53,22 +53,22 @@
   "programm": "European Innovation Council",
   "ebene": "EU",
   "frist": "Kurzantrag jederzeit; Vollanträge zu den Stichtagen 20. Januar, 17. März, 1. September und 4. November 2027",
-  "frist_datum": "2027-11-04",
-  "wer": "Einzelne Start-ups und KMU aus der EU",
+  "frist_datum": "2027-01-20",
+  "wer": "Einzelne Start-ups und KMU aus EU-Mitgliedstaaten und assoziierten Ländern",
   "text": "Zuschuss bis 2,5 Mio. € für Innovationen ab TRL 6, optional mit Beteiligung – für den Schritt vom erfolgreichen Piloten zum Serienprodukt.",
   "passt_zu": [
    "P-001",
    "P-005"
   ],
-  "url": "https://iuk-business-connect.org.uk/?p=140278",
-  "quelle": "Innovate UK Business Connect (Übersicht EIC Accelerator 2027)",
-  "geprueft": "2026-11-29",
+  "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+  "quelle": "European Innovation Council (Europäische Kommission)",
+  "geprueft": "2026-12-15",
   "en": {
    "titel": "EIC Accelerator 2027",
    "programm": "European Innovation Council",
    "ebene": "EU",
    "frist": "short proposal any time; full proposals at the cut-offs on 20 January, 17 March, 1 September and 4 November 2027",
-   "wer": "Individual start-ups and SMEs from the EU",
+   "wer": "Individual start-ups and SMEs from EU Member States and associated countries",
    "text": "Grant of up to €2.5 million for innovations from TRL 6, optionally with equity – for the step from a successful pilot to a series product."
   }
  },
@@ -76,7 +76,7 @@
   "titel": "LIFE-Programm 2027 – Vorschau",
   "programm": "EU-Programm für Umwelt- und Klimapolitik (LIFE)",
   "ebene": "EU",
-  "frist": "Aufrufe 2027 erwartet im Frühjahr 2027; die Aufrufe 2026 öffneten am 21. April",
+  "frist": "Aufrufe 2027 erwartet im Frühjahr 2027; Termine sind noch nicht veröffentlicht",
   "frist_datum": null,
   "wer": "Unternehmen, Kommunen, Verbände und Forschung, meist im Konsortium",
   "text": "Fördert Demonstration und Markteinführung in Klimaschutz, Klimaanpassung und Energiewende – ein möglicher Weg für Projekte mit Kommunen wie den Lärmschutzwall oder die Technikzentrale auf dem Gründach.",
@@ -85,14 +85,85 @@
   ],
   "url": "https://cinea.ec.europa.eu/life-calls-proposals-2026_en",
   "quelle": "CINEA, Europäische Kommission",
-  "geprueft": "2026-11-29",
+  "geprueft": "2026-12-15",
   "en": {
    "titel": "LIFE Programme 2027 – preview",
    "programm": "EU Programme for the Environment and Climate Action (LIFE)",
    "ebene": "EU",
-   "frist": "2027 calls expected in spring 2027; the 2026 calls opened on 21 April",
+   "frist": "2027 calls expected in spring 2027; dates not yet published",
    "wer": "Companies, municipalities, associations and research, usually in consortia",
    "text": "Funds demonstration and market uptake in climate protection, climate adaptation and the energy transition – a possible route for projects with municipalities such as the noise berm or the plant room on the green roof."
+  }
+ },
+ {
+  "titel": "Rafforza & Innova – Technologietransfer für KMU in der Lombardei",
+  "programm": "Regione Lombardia, PR FESR 2021–2027",
+  "ebene": "Region Lombardei",
+  "frist": "Laufende Einreichung bis 31. März 2027 (15 Uhr) oder bis die Mittel ausgeschöpft sind",
+  "frist_datum": "2027-03-31",
+  "wer": "Kleine und mittlere Unternehmen mit Betriebsstätte in der Lombardei, gemeinsam mit ein bis drei Forschungseinrichtungen",
+  "text": "Fester Zuschuss für ein gemeinsames Projekt eines KMU mit einer Forschungseinrichtung, das mindestens einen Machbarkeitsnachweis oder Prototyp liefert. Passt zur messtechnischen Absicherung von Schallhauben und zum Prototyp der Schallhaube mit Verdunstungskühlung.",
+  "passt_zu": [
+   "P-003",
+   "P-001"
+  ],
+  "url": "https://www.bandi.regione.lombardia.it/servizi/servizio/bandi/dettaglio/ricerca-innovazione/ricerca-sviluppo-innovazione/rafforza-innova-RLF12025044783",
+  "quelle": "Regione Lombardia, Bandi e Servizi",
+  "geprueft": "2026-12-15",
+  "en": {
+   "titel": "Rafforza & Innova – technology transfer for SMEs in Lombardy",
+   "programm": "Lombardy Region, ERDF Regional Programme 2021–2027",
+   "ebene": "Lombardy Region",
+   "frist": "Rolling submission until 31 March 2027 (3 pm) or until funds are exhausted",
+   "wer": "Small and medium-sized enterprises with an operating site in Lombardy, together with one to three research organisations",
+   "text": "Fixed grant for a joint project between an SME and a research organisation that delivers at least a proof of concept or prototype. Suits the measurement-based validation of acoustic enclosures and the prototype of the acoustic enclosure with evaporative cooling."
+  }
+ },
+ {
+  "titel": "Innovation Fund 2026 – Aufruf für KMU",
+  "programm": "EU-Innovationsfonds, Europäische Kommission (CINEA)",
+  "ebene": "EU",
+  "frist": "Geöffnet seit 4. Dezember 2026; Stichtage 23. März 2027 und 23. September 2027",
+  "frist_datum": "2027-03-23",
+  "wer": "Kleine und mittlere Unternehmen",
+  "text": "Erster eigener Aufruf des Innovationsfonds für kleinere Klimaschutzprojekte von KMU. Ob eine Demonstrationsanlage, die Abwärme für die CO₂-Abscheidung nutzt, in eine der Kategorien fällt, ist im Ausschreibungstext zu prüfen.",
+  "passt_zu": [
+   "P-002"
+  ],
+  "url": "https://cinea.ec.europa.eu/funding-opportunities/calls-proposals/innovation-fund-2026-sme-call_en",
+  "quelle": "CINEA, Europäische Kommission",
+  "geprueft": "2026-12-15",
+  "en": {
+   "titel": "Innovation Fund 2026 – SME call",
+   "programm": "EU Innovation Fund, European Commission (CINEA)",
+   "ebene": "EU",
+   "frist": "Open since 4 December 2026; cut-off dates 23 March 2027 and 23 September 2027",
+   "wer": "Small and medium-sized enterprises",
+   "text": "First dedicated Innovation Fund call for smaller climate projects by SMEs. Whether a demonstration plant using waste heat for CO₂ capture falls within one of the categories needs to be checked in the call text."
+  }
+ },
+ {
+  "titel": "Horizon Europe: Energieeffizienz und Nachhaltigkeit von KI-Rechenzentren",
+  "programm": "Horizon Europe, Cluster 4 (HORIZON-CL4-2027-04-DATA-09)",
+  "ebene": "EU",
+  "frist": "Geöffnet seit 17. November 2026, Einreichung bis 18. März 2027",
+  "frist_datum": "2027-03-18",
+  "wer": "Internationale Konsortien aus Forschung und Industrie",
+  "text": "Innovationsmaßnahme zu Kühlung und Wärmemanagement, Abwärmenutzung und Einbindung von Rechenzentren ins Energiesystem. Ergänzt das Thema zu Abwärme aus IT-Räumen in Cluster 5 und passt zu Kühlung, Schall und Abwärme im Rechenzentrum.",
+  "passt_zu": [
+   "P-001",
+   "P-002"
+  ],
+  "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-7-digital-industry-and-space_horizon-2026-2027_en.pdf",
+  "quelle": "Europäische Kommission, Arbeitsprogramm Horizon Europe 2026–2027, Cluster 4",
+  "geprueft": "2026-12-15",
+  "en": {
+   "titel": "Horizon Europe: energy efficiency and sustainability of AI data centres",
+   "programm": "Horizon Europe, Cluster 4 (HORIZON-CL4-2027-04-DATA-09)",
+   "ebene": "EU",
+   "frist": "Open since 17 November 2026, deadline 18 March 2027",
+   "wer": "International consortia of research and industry",
+   "text": "Innovation action on cooling and thermal management, waste heat reuse and the integration of data centres into the energy system. Complements the Cluster 5 topic on waste heat from IT rooms and suits cooling, noise and waste heat at data centres."
   }
  }
 ]
