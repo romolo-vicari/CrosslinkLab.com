@@ -182,5 +182,31 @@
    "text": "A preprint models a direct air capture variant that regenerates ion-exchange resins through humidity swings under vacuum instead of high-temperature heat. According to the authors, saline water sources are also suitable; water loss remains relevant.",
    "synergie": "Idea: Moisture-swing DAC modules could use blowdown water from adiabatic coolers or grey water, linking the water and carbon cycles on site."
   }
+ },
+ {
+  "feld": "co2",
+  "typ": "Studie",
+  "titel": "Karbonatisierter Feinanteil aus Abbruchbeton als Zementersatz im Mörtel",
+  "text": "Die TU Riga karbonatisierte Feinanteile aus Abbruchbeton; die Masse stieg um rund 3 %, der Karbonatisierungsgrad blieb aber gering. Bei 20 % Zementersatz stieg die Biegezugfestigkeit, bei 7–13 % sank die Druckfestigkeit.",
+  "trl": "3–4",
+  "quelle": "Frontiers in Built Environment",
+  "url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2026.2012519/full",
+  "datum": "Dezember 2026",
+  "synergie": "Idee: Fundamente und Sockel von Schallhauben aus karbonatisiertem Recyclingbeton fertigen und die gebundene CO₂-Menge in der Lebenszyklusbilanz ausweisen.",
+  "synergie_feld": "schall",
+  "querschnitt": [
+   "Kreislauf"
+  ],
+  "orte_fix": [
+   "quartier"
+  ],
+  "region": "europa",
+  "partner": "Riga Technical University",
+  "hinzugefuegt": "2026-12-15",
+  "en": {
+   "titel": "Carbonated fines from demolition concrete as cement replacement in mortar",
+   "text": "Riga Technical University carbonated fines from demolition concrete; mass rose by about 3 %, but the degree of carbonation remained low. At 20 % cement replacement flexural strength rose, while at 7–13 % compressive strength fell.",
+   "synergie": "Idea: Make foundations and plinths for acoustic enclosures from carbonated recycled concrete and report the bound CO₂ in the life-cycle balance."
+  }
  }
 ]

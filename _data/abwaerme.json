@@ -70,5 +70,54 @@
    "text": "A perspective study argues that more efficient chip cooling makes data centre waste heat warmer and therefore usable for DAC and thermal water treatment. The authors propose a new metric that rewards heat reuse.",
    "synergie": "Idea: Liquid-cooled servers and heat pumps in building services could set their temperature level so that the waste heat directly regenerates a DAC module."
   }
+ },
+ {
+  "feld": "abwaerme",
+  "typ": "Produkt",
+  "titel": "Hochtemperatur-Wärmepumpe hebt 41-°C-Abwärme auf über 400 °C",
+  "text": "Ein 8-MW-System mit Luft als Arbeitsmittel hob 41 °C warme Industrieabwärme auf über 400 °C und lud damit einen Salzschmelzespeicher. Im Volllasttest erreichte es eine Leistungszahl von etwa 1,25 (Angaben der Beteiligten).",
+  "trl": "6–7",
+  "quelle": "ESS News (pv magazine)",
+  "url": "https://ess-news.com/2026/12/09/china-completes-full-load-testing-of-8-mw-high-temperature-heat-pump-with-molten-salt-storage/",
+  "datum": "Dezember 2026",
+  "synergie": "Idee: Die rund 40 °C warme Rücklaufwärme von Kaltwassersätzen und Rückkühlern könnte als Quelle für Prozesswärme dienen, statt sie mit Lüfterenergie abzuführen.",
+  "synergie_feld": "kuehl",
+  "querschnitt": [],
+  "orte_fix": [
+   "energie"
+  ],
+  "region": "asien-pazifik",
+  "partner": "Huzhou Industrial Control Technology Research Institute; Zhejiang Luchu Technology",
+  "hinzugefuegt": "2026-12-15",
+  "en": {
+   "titel": "High-temperature heat pump lifts 41 °C waste heat to over 400 °C",
+   "text": "An 8 MW system using air as its working fluid lifted 41 °C industrial waste heat to over 400 °C and used it to charge a molten-salt store. In full-load testing it reached a coefficient of performance of about 1.25 (figures from the parties involved).",
+   "synergie": "Idea: The return heat of around 40 °C from chillers and dry coolers could serve as a source of process heat instead of being rejected with fan power."
+  }
+ },
+ {
+  "feld": "abwaerme",
+  "typ": "Studie",
+  "titel": "Rechenzentrums-Abwärme für Fernwärme: Betriebsstrategie spart bis 64 %",
+  "text": "Eine begutachtete Simulationsstudie aus Peking optimiert die Kopplung von Rechenzentrums-Abwärme und Fernwärme für fünf Städte in Nordchina. Gegenüber Systemen ohne Wärmerückgewinnung sinkt der Energiebedarf in der Heizperiode je nach Stadt um 23 bis 64 %.",
+  "trl": "4–5",
+  "quelle": "Energies (MDPI)",
+  "url": "https://www.mdpi.com/1996-1073/19/24/6039",
+  "datum": "Dezember 2026",
+  "synergie": "Idee: Weil die Einsparung am Wechselspiel von Kühllast und Heizbedarf hängt, sollten Rückkühler-Einhausung und Wärmeauskopplung gemeinsam geregelt werden.",
+  "synergie_feld": "kuehl",
+  "querschnitt": [],
+  "orte_fix": [
+   "rechenzentrum",
+   "quartier"
+  ],
+  "region": "asien-pazifik",
+  "partner": "University of Science and Technology Beijing; CSCEC-TAISEI Construction",
+  "hinzugefuegt": "2026-12-15",
+  "en": {
+   "titel": "Data-centre waste heat for district heating: operating strategy saves up to 64 %",
+   "text": "A peer-reviewed simulation study from Beijing optimises the coupling of data-centre waste heat and district heating for five cities in northern China. Compared with systems without heat recovery, energy demand in the heating season falls by 23 to 64 % depending on the city.",
+   "synergie": "Idea: Because the savings depend on the interplay between cooling load and heat demand, the dry-cooler enclosure and heat extraction should be controlled together."
+  }
  }
 ]

@@ -197,5 +197,57 @@
    "text": "An Austrian project is developing a hybrid AI model that links physical parameters with hundreds of laboratory and on-site measurements from 25 years. The aim is a freely available tool that reduces prediction errors in sound insulation.",
    "synergie": "Idea: The same hybrid approach could predict structure-borne noise from rooftop heat pumps and dry coolers into timber floors, making cooling design more reliable."
   }
+ },
+ {
+  "feld": "schall",
+  "typ": "Regulierung",
+  "titel": "EU-Ökodesign für Heizgeräte: Schallgrenzen und recyclinggerechte Bauweise",
+  "text": "Die Kommission hat dem Rat am 30. November 2026 neue Ökodesign-Regeln für Heizgeräte und Wärmepumpen bis 1000 kW vorgelegt, mit Höchstwerten für die Schallleistung. Für Geräte bis 70 kW kommen Anforderungen an Reparatur und Zerlegbarkeit hinzu.",
+  "trl": "–",
+  "quelle": "Rat der EU / Europäische Kommission (COM(2026) 639)",
+  "url": "https://data.consilium.europa.eu/doc/document/ST-16614-2026-INIT/en/pdf",
+  "datum": "November 2026",
+  "synergie": "Idee: Schallhauben für Wärmepumpen sortenrein zerlegbar auslegen, damit Gerät und Einhausung die künftigen Reparatur- und Zerlegungspflichten gemeinsam erfüllen.",
+  "synergie_feld": "kuehl",
+  "querschnitt": [
+   "Kreislauf"
+  ],
+  "orte_fix": [
+   "quartier",
+   "energie"
+  ],
+  "region": "europa",
+  "hinzugefuegt": "2026-12-15",
+  "en": {
+   "titel": "EU ecodesign for heaters: noise limits and design for recycling",
+   "text": "On 30 November 2026 the Commission submitted to the Council new ecodesign rules for heaters and heat pumps up to 1000 kW, including maximum sound power levels. Units up to 70 kW also face requirements on repair and dismantling.",
+   "synergie": "Idea: Design heat-pump acoustic enclosures for clean, single-material disassembly so that unit and enclosure jointly meet the future repair and dismantling obligations."
+  }
+ },
+ {
+  "feld": "schall",
+  "typ": "Regulierung",
+  "titel": "Muster-Lärmregeln für Rechenzentren mit tieffrequenten Grenzen und Dauermessung",
+  "text": "Ein Arbeitspapier wertet US-Lärmregeln für Rechenzentren aus und schlägt drei Schutzstufen vor, in der strengsten nachts 40 dBA, ergänzt um Grenzen für tieffrequenten Lärm (dBC). Höhere Stufen verlangen Dauermessstationen; noch nicht begutachtet.",
+  "trl": "–",
+  "quelle": "ALEA Institute (SSRN-Arbeitspapier)",
+  "url": "https://aleainstitute.ai/papers/noise-vibration-rules-data-centers-2026-11-30.pdf",
+  "datum": "November 2026",
+  "synergie": "Idee: Dauermessdaten am Rechenzentrum könnten die Rückkühler-Regelung so führen, dass nachts Lärm- und Kühlgrenzen zugleich eingehalten werden.",
+  "synergie_feld": "kuehl",
+  "querschnitt": [
+   "Sensorik & KI"
+  ],
+  "orte_fix": [
+   "rechenzentrum"
+  ],
+  "region": "nordamerika",
+  "partner": "ALEA Institute",
+  "hinzugefuegt": "2026-12-15",
+  "en": {
+   "titel": "Model noise rules for data centres with low-frequency limits and continuous monitoring",
+   "text": "A working paper reviews US noise rules for data centres and proposes three protection tiers, the strictest with 40 dBA at night, supplemented by limits on low-frequency noise (dBC). Higher tiers require continuous monitoring stations; not yet peer-reviewed.",
+   "synergie": "Idea: Continuous noise data at data centres could steer dry-cooler control so that night-time noise and cooling limits are met together."
+  }
  }
 ]

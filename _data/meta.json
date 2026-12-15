@@ -1,6 +1,6 @@
 {
- "stand": "November 2026",
- "letzte_aktualisierung": "2026-11-29",
+ "stand": "Dezember 2026",
+ "letzte_aktualisierung": "2026-12-15",
  "aktualisierungen": [
   {
    "datum": "2026-11-29",
@@ -16,6 +16,11 @@
    "datum": "2026-11-29",
    "neu": 7,
    "hinweis": "Anwendungsort Gebäude: Recherche-Agent (Dach, Fassade, Technikzentrale)"
+  },
+  {
+   "datum": "2026-12-15",
+   "neu": 6,
+   "hinweis": "Vier Recherche-Agenten (Sensorik & KI, Kreislauf, Abwärme, Förderaufrufe); 3 neue Förderaufrufe"
   }
  ]
 }

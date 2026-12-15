@@ -200,5 +200,31 @@
    "text": "A simulation for Tokyo, combined with AI methods, shows that when roof sprinkling starts based on surface temperature affects cooling and air-conditioning power more than tank size or water volume. The storage also buffers heavy rain.",
    "synergie": "Idea: Precisely timed evaporation from the cistern could also adiabatically pre-cool the intake air of heat pumps in rooftop acoustic enclosures."
   }
+ },
+ {
+  "feld": "kuehl",
+  "typ": "KI",
+  "titel": "Roboterlabor und KI entwerfen strahlungskühlende Beschichtungen",
+  "text": "Ein automatisiertes Labor in Japan stellte 11.520 Beschichtungen aus PVDF und fünf Pigmenten her und vermaß sie; damit trainierte Netze zeigen, dass mehr Daten den Vorhersagefehler stetig senken. Preprint, noch nicht begutachtet.",
+  "trl": "3–4",
+  "quelle": "arXiv (Preprint)",
+  "url": "https://arxiv.org/abs/2611.19596",
+  "datum": "November 2026",
+  "synergie": "Idee: Mit demselben Verfahren ließe sich eine strahlungskühlende Deckschicht für Schallhaubenbleche auslegen, die Gehäuse in der Sonne kühler hält.",
+  "synergie_feld": "schall",
+  "querschnitt": [
+   "Sensorik & KI"
+  ],
+  "orte_fix": [
+   "dach"
+  ],
+  "region": "asien-pazifik",
+  "partner": "University of Tokyo, Nagoya Institute of Technology, RIKEN AIP, NIMS",
+  "hinzugefuegt": "2026-12-15",
+  "en": {
+   "titel": "Robotic lab and AI design radiative-cooling coatings",
+   "text": "An automated lab in Japan produced and measured 11,520 coatings made of PVDF and five pigments; networks trained on them show that more data steadily lowers prediction error. Preprint, not yet peer-reviewed.",
+   "synergie": "Idea: The same method could be used to design a radiative-cooling top coat for enclosure panels, keeping housings cooler in the sun."
+  }
  }
 ]
