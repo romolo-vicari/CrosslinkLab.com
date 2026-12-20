@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-14",
+"stand": "2026-12-20",
 "hinweis": "Von Claude per Web-Recherche zusammengestellt; Angaben an der Quelle prüfen. Beteiligte Firmen nur mit Firmennamen, keine Personendaten.",
 "projekte": [
 {
@@ -163,12 +163,14 @@
 "mwh": null,
 "mw_basis": "Anschluss",
 "status": "Im Bau",
-"schall_signal": "keine Angabe",
+"schall_signal": "BImSchG-Notstrom",
 "abwaerme": "unbekannt",
 "stand": "2026-06",
 "quelle": "https://www.it-finanzmagazin.de/?p=246162",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "RP Darmstadt genehmigte 26.09.2025 nach §4 BImSchG zwölf Notstromaggregate (ca. 95 MW FWL) am Standort Am Kronberger Hang 2c; keine Einwendungen.",
+"schall_quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2025-11/besch-ie-rl-tago_2025-09-26.pdf"
 },
 {
 "id": "P09",
@@ -184,12 +186,14 @@
 "mwh": null,
 "mw_basis": "IT",
 "status": "Im Bau",
-"schall_signal": "keine Angabe",
+"schall_signal": "Stadtlage",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
 "quelle": "https://www.cloudmagazin.com/2026/07/06/firstcolo-fra7-rosbach-rechenzentrum-colocation/",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Gertrud-Kornfeld-Straße, Rosbach; Betreiber beschreibt Umfeld als gemischtes Büro-, Gewerbe- und Wohngebiet. Kein Widerstand gefunden.",
+"schall_quelle": "https://firstcolo.net/en/locations/data-center-rosbach/"
 },
 {
 "id": "P10",
@@ -205,12 +209,14 @@
 "mwh": null,
 "mw_basis": "IT",
 "status": "Im Bau",
-"schall_signal": "keine Angabe",
+"schall_signal": "Kein Signal",
 "abwaerme": "unbekannt",
 "stand": "2026",
 "quelle": "https://www.entwicklungsstadt.de/25-milliarden-euro-fuer-maincubes-finanzierung-sichert-ausbau-der-digitalen-infrastruktur/",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "16 MW im Gewerbegebiet Am Kronberger Hang (ehem. Samsung-Gelände); kein BImSchG-Verfahren, kein Widerstand gefunden.",
+"schall_quelle": "https://www.entwicklungsstadt.de/richtfest-fuer-neues-maincubes-rechenzentrum-in-schwalbach/"
 },
 {
 "id": "P11",
@@ -226,12 +232,14 @@
 "mwh": null,
 "mw_basis": "IT",
 "status": "Genehmigt",
-"schall_signal": "keine Angabe",
+"schall_signal": "BImSchG-Notstrom",
 "abwaerme": "unbekannt",
 "stand": "2026",
 "quelle": "https://www.entwicklungsstadt.de/bau-des-cloud-hq-rechenzentrums-in-frankfurt-hoechst-startet-2026/",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "RP Darmstadt genehmigte 10.09.2025 nach BImSchG 60 Notstromaggregate (392 MW FWL) für FRA03, Otto-Horn-Straße; keine Einwendungen. Campus 276 MW.",
+"schall_quelle": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2025-09/2025-09-10_genehmigungsbescheid_fra03_final_mit_unterschrift_scan.pdf"
 },
 {
 "id": "P12",
@@ -247,12 +255,14 @@
 "mwh": null,
 "mw_basis": "unbekannt",
 "status": "Im Bau",
-"schall_signal": "keine Angabe",
+"schall_signal": "Stadtlage",
 "abwaerme": "unbekannt",
 "stand": "2026-01",
 "quelle": "https://www.report.at/tech/digital-realty-neubau-in-frankfurt",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Hanauer Landstraße 360; Stadtplanungsamt nennt Wohnbebauung nördlich der Hanauer Landstraße im Plangebiet. Campus Digital Park Fechenheim bis 200 MW.",
+"schall_quelle": "https://stadtplanungsamt-frankfurt.de/22075.html"
 },
 {
 "id": "P13",
@@ -541,12 +551,14 @@
 "mwh": null,
 "mw_basis": "IT",
 "status": "Im Bau",
-"schall_signal": "keine Angabe",
+"schall_signal": "Kein Signal",
 "abwaerme": "Pflicht ZH",
 "stand": "2026-09",
 "quelle": "https://www.netzwoche.ch/news/2026-09-16/update-digital-realty-startet-bau-eines-neuen-rechenzentrums",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Viertes Gebäude auf bestehendem RZ-Campus am Flughafen Zürich (Glattbrugg/Rümlang), 15 MW, Bau seit Sept. 2026; keine Einsprachen gefunden.",
+"schall_quelle": "https://www.netzwoche.ch/news/2026-09-16/update-digital-realty-startet-bau-eines-neuen-rechenzentrums"
 },
 {
 "id": "P27",
@@ -561,13 +573,15 @@
 "mw": 100.0,
 "mwh": null,
 "mw_basis": "Anschluss",
-"status": "Im Bau",
-"schall_signal": "keine Angabe",
+"status": "Geplant",
+"schall_signal": "Großprojekt",
 "abwaerme": "geplant",
 "stand": "2026-04",
 "quelle": "https://pubdb.bfe.admin.ch/de/publication/download/12666",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Laut BFE 50–60 MW IT-Last bei 100 MW Netzanschluss; drei Datacenter im Industriegebiet geplant. Kein Widerstand gefunden.",
+"schall_quelle": "https://pubdb.bfe.admin.ch/de/publication/download/12666"
 },
 {
 "id": "P28",
@@ -582,13 +596,15 @@
 "mw": 36.0,
 "mwh": null,
 "mw_basis": "Anschluss",
-"status": "Geplant",
-"schall_signal": "keine Angabe",
+"status": "Im Bau",
+"schall_signal": "Bürgerinitiative",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
 "quelle": "https://www.jll.com/de-de/insights/datacenter-schweiz",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Verein «Datenzentren? Nein danke!» fordert Baustopp; Kritik an Strom- und Wasserverbrauch, zusätzlich Protestcamp von Aktivisten. Lärm nicht genannt.",
+"schall_quelle": "https://srf.ch/news/schweiz/widerstand-die-bevoelkerung-wehrt-sich-gegen-datenzentren"
 },
 {
 "id": "P29",
@@ -603,13 +619,15 @@
 "mw": 35.0,
 "mwh": null,
 "mw_basis": "Anschluss",
-"status": "Geplant",
+"status": "Im Bau",
 "schall_signal": "keine Angabe",
 "abwaerme": "Pflicht ZH",
 "stand": "2026-07",
 "quelle": "https://www.jll.com/de-de/insights/datacenter-schweiz",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Lage hinter dem Bahnhof Dielsdorf; Abstand zu Wohnhäusern nicht belegt.",
+"schall_quelle": "https://www.green.ch/fileadmin/user_upload/Pressespiegel/DE/Zuercher_Unterlaender_Green.pdf"
 },
 {
 "id": "P30",
@@ -624,13 +642,15 @@
 "mw": 24.0,
 "mwh": null,
 "mw_basis": "Anschluss",
-"status": "Geplant",
+"status": "Im Bau",
 "schall_signal": "keine Angabe",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
 "quelle": "https://www.jll.com/en-ch/insights/between-global-growth-and-local-challenges",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Reichhold-Areal zwischen den Ortskernen Hausen und Lupfig; angrenzende Wohnquartiere nicht belegt.",
+"schall_quelle": "https://www.hiag.com/media/0whmbfsf/aargauer-zeitung-3-juni-2022.pdf"
 },
 {
 "id": "P31",
@@ -679,21 +699,23 @@
 "typ": "Rechenzentrum",
 "projekt": "Campus Madrid",
 "betreiber": "Pure DC",
-"ort": "Madrid",
+"ort": "Meco (Comunidad de Madrid)",
 "region": "Spanien",
 "land": "ES",
-"lat": 40.42,
-"lon": -3.62,
+"lat": 40.553,
+"lon": -3.328,
 "mw": 70.0,
 "mwh": null,
 "mw_basis": "Anschluss",
 "status": "Genehmigt",
-"schall_signal": "keine Angabe",
+"schall_signal": "Kein Signal",
 "abwaerme": "unbekannt",
 "stand": "2025",
 "quelle": "https://finance.yahoo.com/news/pure-data-centres-invest-1bn-120850844.html",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Campus MAD01 in Meco (17.650 m² ehem. Gewerbegrundstück), 70 MW Endausbau; kein Widerstand und keine nahe Wohnbebauung belegt gefunden.",
+"schall_quelle": "https://puredc.com/2025/11/26/pure-data-centres-receives-approval-for-e400m-for-data-centre-and-substation-in-madrid"
 },
 {
 "id": "P34",
@@ -726,16 +748,18 @@
 "land": "IT",
 "lat": 45.4,
 "lon": 8.92,
-"mw": null,
+"mw": 84.0,
 "mwh": null,
 "mw_basis": "unbekannt",
 "status": "Geplant",
-"schall_signal": "keine Angabe",
+"schall_signal": "Kein Signal",
 "abwaerme": "unbekannt",
 "stand": "2026-03",
 "quelle": "https://www.barchart.com/story/news/918752/digital-realty-further-expands-mediterranean-presence-with-strategic-land-acquisitions-in-milan",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Ehem. Industrieareal Ropal, zwei Parzellen; Endausbau 84 MW (unter 100 MW); Genehmigungsverfahren am Anfang, kein lokaler Widerstand belegt.",
+"schall_quelle": "https://www.ilgiorno.it/milano/cronaca/abbiategrasso-data-center-digital-reality-kw6hfkuo"
 },
 {
 "id": "P36",
@@ -754,9 +778,11 @@
 "schall_signal": "keine Angabe",
 "abwaerme": "unbekannt",
 "stand": "2026-05",
-"quelle": "https://baxtel.com/news/data-centers/atlasedge",
+"quelle": "https://baxtel.com/news/magnora-secures-milan-area-land-for-30-mw-data-center-its-second-italy-project",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Gemeinde und Parzelle nicht veröffentlicht; nur Industriegrundstück im Großraum Mailand mit Exklusivvereinbarung und Netzanschlussantrag.",
+"schall_quelle": "https://baxtel.com/news/magnora-secures-milan-area-land-for-30-mw-data-center-its-second-italy-project"
 },
 {
 "id": "P37",
@@ -784,7 +810,7 @@
 "typ": "Rechenzentrum",
 "projekt": "DC01UK",
 "betreiber": "DC01UK",
-"ort": "Hertsmere (nördl. London)",
+"ort": "South Mimms (Hertsmere)",
 "region": "UK",
 "land": "UK",
 "lat": 51.7,
@@ -793,12 +819,14 @@
 "mwh": null,
 "mw_basis": "unbekannt",
 "status": "Genehmigt",
-"schall_signal": "keine Angabe",
+"schall_signal": "Bürgerinitiative",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
-"quelle": "https://es.linkedin.com/in/aliciapgv",
+"quelle": "https://www.hertsmere.gov.uk/news/data-centre-in-hertsmere-given-outline-permission-by-planning-committee",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "929 Objections im Planning-Verfahren Hertsmere; Green-Belt-Fläche bei South Mimms Services; Outline Permission Januar 2025.",
+"schall_quelle": "https://www.computerweekly.com/news/366618426/DC01UKs-plans-to-build-Europes-biggest-AI-datacentre-win-local-council-approval"
 },
 {
 "id": "P39",
@@ -847,7 +875,7 @@
 "typ": "Rechenzentrum",
 "projekt": "DRA02 Drangedal",
 "betreiber": "Polar Data Centers",
-"ort": "Drangedal",
+"ort": "Tørdal (Drangedal)",
 "region": "Norwegen",
 "land": "NO",
 "lat": 59.1,
@@ -856,12 +884,14 @@
 "mwh": null,
 "mw_basis": "Anschluss",
 "status": "Geplant",
-"schall_signal": "keine Angabe",
+"schall_signal": "Stadtlage",
 "abwaerme": "unbekannt",
 "stand": "2026-07",
-"quelle": "https://es.linkedin.com/in/aliciapgv",
+"quelle": "https://www.datacenterdynamics.com/en/news/polar-dc-to-build-40mw-data-center-next-to-flagship-norway-facility/",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Wohnhäuser direkt angrenzend (Kleppeveien, Sydtveitveien u. a.); Lärmprognose knapp unter Grenzwert, Wohnhaus nordwestlich am nächsten zu DRA02.",
+"schall_quelle": "https://www.statsforvalteren.no/siteassets/fm-vestfold-og-telemark/miljo-og-klima/forurensning/dokumenter/2026/horinger/klingstone-as/utslippssoknad-osl-dra.pdf"
 },
 {
 "id": "P42",
@@ -1002,13 +1032,15 @@
 "mw": 254.0,
 "mwh": 1000.0,
 "mw_basis": "BESS-Leistung",
-"status": "Geplant",
-"schall_signal": "keine Angabe",
+"status": "Genehmigt",
+"schall_signal": "Kein Signal",
 "abwaerme": "n. a.",
 "stand": "2026",
 "quelle": "https://greentechlead.com/?p=55822",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "254 MW auf KKW-Gelände im Industriegebiet; nächste Wohnbebauung knapp 1.000 m (Büttel); Schallgutachten mit >10 dB Reserve; kein organisierter Widerstand.",
+"schall_quelle": "https://www.stadt.brunsbuettel.de/fileadmin/Stadt_Brunsbuettel/Dateien/Bebauungsplaene/BPlan_91/Begruendung_mit_Umweltbericht.pdf"
 },
 {
 "id": "B07",
@@ -1066,12 +1098,14 @@
 "mwh": 800.0,
 "mw_basis": "BESS-Leistung",
 "status": "Im Bau",
-"schall_signal": "keine Angabe",
+"schall_signal": "Kein Signal",
 "abwaerme": "n. a.",
 "stand": "2026-09",
-"quelle": "https://www.energyglobal.com/energy-storage/24092026/greenvolt-begins-construction-of-one-of-europes-largest-battery-energy-storage-projects/amp/",
+"quelle": "https://www.gramwzielone.pl/magazynowanie-energii/20363672/polska-ma-najwiekszy-magazyn-energii-w-europie-bess-elk-podlaczony-do-sieci",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "200 MW (<300), ländlich bei Nowa Wieś Ełcka, Anschluss 220-kV-PSE-Netz; keine Proteste oder Einwände von Anwohnern gefunden.",
+"schall_quelle": "https://www.gramwzielone.pl/magazynowanie-energii/20363672/polska-ma-najwiekszy-magazyn-energii-w-europie-bess-elk-podlaczony-do-sieci"
 },
 {
 "id": "B10",
@@ -1129,24 +1163,26 @@
 "mwh": null,
 "mw_basis": "BESS-Leistung",
 "status": "Genehmigt",
-"schall_signal": "keine Angabe",
+"schall_signal": "Kein Signal",
 "abwaerme": "n. a.",
 "stand": "2026-10",
 "quelle": "https://www.ess-news.com/2026/10/09/italy-authorizes-five-bess-projects-totaling-468-mw/",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Vermutlich auf dem Gelände der Engie-GuD-Zentrale Leinì (ca. 3 km vom Ort, 2,2 km von Settimo); keine Einwände von Gemeinde/Comitati gefunden.",
+"schall_quelle": "https://www.minambiente.it/sites/default/files/archivio/allegati/ISSEG/2021-07-27_dd_10_leini.pdf"
 },
 {
 "id": "B13",
 "typ": "BESS",
 "projekt": "Santa Maria La Longa",
 "betreiber": "Santa Maria Srl",
-"ort": "Santa Maria La Longa (Udine)",
+"ort": "Santa Maria La Longa / Pavia di Udine",
 "region": "Italien",
 "land": "IT",
 "lat": 45.93,
 "lon": 13.29,
-"mw": 104.0,
+"mw": 104.4,
 "mwh": null,
 "mw_basis": "BESS-Leistung",
 "status": "Genehmigt",
@@ -1155,7 +1191,9 @@
 "stand": "2026-10",
 "quelle": "https://www.ess-news.com/2026/10/09/italy-authorizes-five-bess-projects-totaling-468-mw/",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Genaue Fläche in Santa Maria La Longa/Pavia di Udine nicht ermittelbar; keine Einwände von Gemeinden oder Comitati gefunden.",
+"schall_quelle": "https://www.ess-news.com/2026/10/09/italy-authorizes-five-bess-projects-totaling-468-mw/"
 },
 {
 "id": "B14",
@@ -1171,17 +1209,19 @@
 "mwh": null,
 "mw_basis": "BESS-Leistung",
 "status": "Genehmigt",
-"schall_signal": "keine Angabe",
+"schall_signal": "Kein Signal",
 "abwaerme": "n. a.",
 "stand": "2026-10",
 "quelle": "https://www.ess-news.com/2026/10/21/italy-authorizes-1-gw-bess-project-in-puglia/",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Außerhalb zwischen Haftanstalt Uta und Monte Arcosu; Kritik nur in Presse (Unione Sarda), keine formellen Einwände der Gemeinden/Comitati gefunden. Presse nannte früher 478 MW.",
+"schall_quelle": "https://www.unionesarda.it/en/sardinia/mega-battery-on-the-outskirts-of-cagliari-serious-risks-for-the-largest-electrochemical-storage-in-the-world-tt7z90uj"
 },
 {
 "id": "B15",
 "typ": "BESS",
-"projekt": "Rotello (3 Projekte)",
+"projekt": "Rotello (FRV Italia)",
 "betreiber": "FRV Italia",
 "ort": "Rotello (Campobasso)",
 "region": "Italien",
@@ -1192,12 +1232,14 @@
 "mwh": null,
 "mw_basis": "BESS-Leistung",
 "status": "Genehmigt",
-"schall_signal": "keine Angabe",
+"schall_signal": "Kein Signal",
 "abwaerme": "n. a.",
 "stand": "2026-09",
 "quelle": "https://www.qualenergia.it/pro/articoli-pro/mase-autorizzato-5-7-gw-bess-inizio-2026/",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "242 MW (<300); ländliches Gebiet um Rotello mit Streusiedlung, Terna-Umspannwerk ca. 6 km östlich des Ortes; keine Einwände gefunden.",
+"schall_quelle": "https://www.qualenergia.it/pro/articoli-pro/mase-autorizzato-5-7-gw-bess-inizio-2026/"
 },
 {
 "id": "B16",
@@ -1218,7 +1260,9 @@
 "stand": "2026-09",
 "quelle": "https://www.acenet.co.uk/news/infrastructure-intelligence/farrans-starts-work-on-midlands-battery-energy-storage-scheme/",
 "beteiligte_firmen": "Farrans (Bau)",
-"firmen_quelle": "https://www.acenet.co.uk/news/infrastructure-intelligence/farrans-starts-work-on-midlands-battery-energy-storage-scheme/"
+"firmen_quelle": "https://www.acenet.co.uk/news/infrastructure-intelligence/farrans-starts-work-on-midlands-battery-energy-storage-scheme/",
+"schall_hinweis": "Genaues Grundstück nicht ermittelbar; Quellen nennen nur 'nahe Solihull'. Andere Berkswell-BESS-Anträge (Hodgetts Lane, Burton Green) nicht eindeutig zuzuordnen.",
+"schall_quelle": "https://www.solarpowerportal.co.uk/battery-storage/bw-ess-breaks-ground-on-200mw-berkswell-bess"
 },
 {
 "id": "B17",
@@ -1318,12 +1362,14 @@
 "mwh": null,
 "mw_basis": "BESS-Leistung",
 "status": "Im Bau",
-"schall_signal": "keine Angabe",
+"schall_signal": "Kein Signal",
 "abwaerme": "n. a.",
 "stand": "2026",
 "quelle": "https://www.power-technology.com/?p=405570",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "110 MW/220 MWh am bestehenden RTE-Umspannwerk, Lieu-dit Las Graves; keine Opposition von Anwohnern gefunden.",
+"schall_quelle": "https://www.aude.gouv.fr/contenu/telechargement/27319/188883/file/fichierAccuseReception.pdf"
 },
 {
 "id": "B22",
@@ -1339,12 +1385,14 @@
 "mwh": 300.0,
 "mw_basis": "BESS-Leistung",
 "status": "Im Bau",
-"schall_signal": "keine Angabe",
+"schall_signal": "Stadtlage",
 "abwaerme": "n. a.",
 "stand": "2026-09",
-"quelle": "https://www.energy-storage.news/rwe-and-giga-storage-move-to-construction-on-gigawatt-hour-netherlands-and-belgium-batteries/",
+"quelle": "https://www.ess-news.com/2026/09/17/covenergo-and-delta-capacity-break-ground-on-125-mw-300-mwh-finnish-big-battery/",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Nächstes Wohnhaus ca. 220 m entfernt; ein Anwohner wandte im Planverfahren 2024 Lärm ein (keine organisierte Initiative).",
+"schall_quelle": "https://dynasty.lapinlahti.fi/Internet/kokous/2024497-5.PDF"
 },
 {
 "id": "B23",
@@ -1776,16 +1824,18 @@
 "land": "US",
 "lat": 32.69,
 "lon": -114.62,
-"mw": null,
+"mw": 300.0,
 "mwh": 1200.0,
 "mw_basis": "unbekannt",
 "status": "Im Bau",
-"schall_signal": "keine Angabe",
+"schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2026-02",
 "quelle": "https://www.energy-storage.news/?p=95187",
 "beteiligte_firmen": "Arizona Public Service (Abnehmer)",
-"firmen_quelle": "https://www.energy-storage.news/?p=95187"
+"firmen_quelle": "https://www.energy-storage.news/?p=95187",
+"schall_hinweis": "Batteriespeicher 300 MW / 1.200 MWh plus 300 MW PV; ländlich bei Deponie/Kieswerk, kein Widerstand gefunden.",
+"schall_quelle": "https://brightnightpower.com/pioneer/"
 },
 {
 "id": "UB05",
@@ -1801,12 +1851,14 @@
 "mwh": 470.0,
 "mw_basis": "BESS-Leistung",
 "status": "Geplant",
-"schall_signal": "keine Angabe",
+"schall_signal": "Kein Signal",
 "abwaerme": "n. a.",
 "stand": "2026-02",
 "quelle": "https://www.energy-storage.news/?p=95809",
 "beteiligte_firmen": "D. E. Shaw Renewable Investments (Investor)",
-"firmen_quelle": "https://www.energy-storage.news/?p=95809"
+"firmen_quelle": "https://www.energy-storage.news/?p=95809",
+"schall_hinweis": "235 MW, ländlich am 345-kV-Anschluss South Texas Project (Matagorda County); kein projektbezogener Anwohnerprotest gefunden.",
+"schall_quelle": "https://www.infrasure.ai/project/ercot-26inr0250-duffy-bess"
 },
 {
 "id": "UB06",
@@ -1822,12 +1874,14 @@
 "mwh": 1000.0,
 "mw_basis": "BESS-Leistung",
 "status": "Im Bau",
-"schall_signal": "keine Angabe",
+"schall_signal": "Kein Signal",
 "abwaerme": "n. a.",
 "stand": "2026-02",
-"quelle": "https://www.energy-storage.news/desri-clearway-move-texas-bess-projects-forward/",
+"quelle": "https://www.prnewswire.com/news-releases/desri-announces-start-of-construction-at-catclaw-solar--storage-facility-in-buckeye-az-302479188.html",
 "beteiligte_firmen": "Arizona Public Service (Abnahmevertrag)",
-"firmen_quelle": "https://www.energy-storage.news/?p=95809"
+"firmen_quelle": "https://www.energy-storage.news/?p=95809",
+"schall_hinweis": "250 MW Speicher, rund 1.600 Acres einige Meilen nördlich von Tartesso; Teravalis erst geplant; kein Widerstand gefunden.",
+"schall_quelle": "https://inbuckeye.com/community/1600-acre-solar-farm-breaks-ground-in-buckeye-north-of-tartesso/"
 },
 {
 "id": "UB07",
@@ -1874,23 +1928,25 @@
 {
 "id": "UB09",
 "typ": "BESS",
-"projekt": "Speicherprojekte Otero County (2)",
+"projekt": "Four Suns + Cinco (Otero County)",
 "betreiber": "NextEra Energy",
 "ort": "Otero County (südl. Alamogordo)",
 "region": "New Mexico",
 "land": "US",
 "lat": 32.78,
 "lon": -105.96,
-"mw": null,
+"mw": 370.0,
 "mwh": null,
 "mw_basis": "unbekannt",
 "status": "Genehmigt",
-"schall_signal": "keine Angabe",
+"schall_signal": "Großprojekt",
 "abwaerme": "n. a.",
 "stand": "2026-12",
-"quelle": "https://www.energy-storage.news/us-roundup-bess-project-advancements-from-oci-energy-mn8-energy-gridstor-grenergy/",
+"quelle": "https://www.energy-storage.news/otero-county-approves-up-to-us468-million-in-bonds-for-two-nextera-bess-projects-in-new-mexico/",
 "beteiligte_firmen": "",
-"firmen_quelle": ""
+"firmen_quelle": "",
+"schall_hinweis": "Four Suns (300 MW) und Cinco (70 MW), zusammen 370 MW; Schallschutzwände vorgesehen; Bewilligung ohne Gegenstimmen.",
+"schall_quelle": "https://www.energy-storage.news/otero-county-approves-up-to-us468-million-in-bonds-for-two-nextera-bess-projects-in-new-mexico/"
 }
 ]
 }

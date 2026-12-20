@@ -109,7 +109,7 @@
 <div class="pr-filters">
 <select id="f-typ" aria-label="Typ"><option value="">Alle Typen</option><option value="Rechenzentrum">Rechenzentren</option><option value="BESS">Batteriespeicher</option></select>
 <select id="f-land" aria-label="Land"><option value="">Alle Länder</option></select>
-<select id="f-signal" aria-label="Schall-Signal"><option value="">Alle Schall-Signale</option><option>BImSchG-Notstrom</option><option>Großprojekt</option><option>Bürgerinitiative</option><option>Stadtlage</option><option>keine Angabe</option></select>
+<select id="f-signal" aria-label="Schall-Signal"><option value="">Alle Schall-Signale</option><option>BImSchG-Notstrom</option><option>Großprojekt</option><option>Bürgerinitiative</option><option>Stadtlage</option><option>Kein Signal</option><option>keine Angabe</option></select>
 <select id="f-status" aria-label="Status"><option value="">Alle Status</option><option>Geplant</option><option>Genehmigt</option><option>Im Bau</option></select>
 </div>
 <p class="pr-count" id="pr-count" aria-live="polite"></p>
@@ -126,7 +126,7 @@
 <li><b>BImSchG-Notstrom:</b> Große Rechenzentren brauchen für ihre Notstrom-Dieselaggregate in Deutschland meist eine Genehmigung nach dem Bundes-Immissionsschutzgesetz. Die Bescheide werden öffentlich bekannt gemacht und enthalten Schallauflagen.</li>
 <li><b>Batteriespeicher und Schall:</b> Großspeicher laufen rund um die Uhr. Lärmquellen sind Wechselrichter, Trafos und die Klimageräte der Container, auch nachts.</li>
 <li><b>USA:</b> nur Projekte ab 100 MW; Leistungsangaben oft für den Endausbau. Das Diagramm zeigt dort Bundesstaaten statt Länder.</li>
-<li><b>Großprojekt:</b> ab ca. 100 MW (Rechenzentrum) bzw. 300 MW (Batteriespeicher). <b>Stadtlage:</b> Wohnbebauung in der Nähe. <b>Bürgerinitiative:</b> organisierter Widerstand.</li>
+<li><b>Großprojekt:</b> ab ca. 100 MW (Rechenzentrum) bzw. 300 MW (Batteriespeicher). <b>Stadtlage:</b> Wohnbebauung in der Nähe. <b>Bürgerinitiative:</b> organisierter Widerstand. <b>Kein Signal:</b> geprüft, nichts davon trifft zu. <b>keine Angabe:</b> noch nicht geprüft.</li>
 <li><b>Abwärme</b> (nur Rechenzentren): „geplant“ = in der Quelle genannt; „Pflicht ZH“ = der Kanton Zürich verlangt die Abgabe an Dritte. In Deutschland gilt für Neubauten ab Juli 2026 eine Abwärmequote nach dem Energieeffizienzgesetz.</li>
 <li><b>Status:</b> „Geplant“ umfasst auch Projekte mit Investitionsentscheid oder eingereichtem Genehmigungsantrag.</li>
 <li><b>Beteiligte Firmen:</b> Generalunternehmer, EPC-Partner, Lieferanten oder Vermarkter, soweit öffentlich genannt – nur Firmennamen, keine Personendaten. Der Pfeil führt zur Quelle.</li>
@@ -251,7 +251,11 @@
       var t = tr.insertCell(); var sw = document.createElement('span'); sw.className = 'pr-typ'; sw.style.background = COL[p.typ]; if (p.typ !== 'BESS') sw.style.borderRadius = '50%'; t.appendChild(sw); t.appendChild(document.createTextNode(p.typ === 'BESS' ? 'BESS' : 'RZ'));
       c(p.projekt); c(p.betreiber); c(p.ort); c(p.land);
       c(p.mw ? nf.format(p.mw) : '–', 'num'); c(p.mwh ? nf.format(p.mwh) : '–', 'num');
-      c(p.mw_basis); c(p.status); c(p.schall_signal); c(p.abwaerme);
+      c(p.mw_basis); c(p.status);
+      var ss = c(p.schall_signal + ' ');
+      if (p.schall_hinweis) ss.title = p.schall_hinweis;
+      if (/^https?:\/\//.test(p.schall_quelle || '')) { var sa = document.createElement('a'); sa.href = p.schall_quelle; sa.target = '_blank'; sa.rel = 'noopener nofollow'; sa.textContent = '↗'; sa.setAttribute('aria-label', 'Quelle zum Schall-Signal'); if (p.schall_hinweis) sa.title = p.schall_hinweis; ss.appendChild(sa); }
+      c(p.abwaerme);
       var bf = tr.insertCell(); bf.style.minWidth = '180px';
       if (p.beteiligte_firmen) { bf.appendChild(document.createTextNode(p.beteiligte_firmen + ' '));
         if (/^https?:\/\//.test(p.firmen_quelle || '')) { var fa = document.createElement('a'); fa.href = p.firmen_quelle; fa.target = '_blank'; fa.rel = 'noopener nofollow'; fa.textContent = '↗'; fa.setAttribute('aria-label', 'Quelle zu den beteiligten Firmen'); bf.appendChild(fa); } }
