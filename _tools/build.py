@@ -680,6 +680,7 @@ _urls=[]
 for _pg in sorted(glob.glob(S+'*.html')):
     _n=os.path.basename(_pg); _p='' if _n=='index.html' else _n
     _urls.append(SITE+_p); _urls.append(SITE+'en/'+_p)
+_urls.append(SITE+'projektradar/')  # nur Deutsch
 _sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{_heute}</lastmod></url>\n' for u in _urls)+'</urlset>\n'
 open(S+'sitemap.xml','w',encoding='utf-8').write(_sm)
 open(S+'robots.txt','w',encoding='utf-8').write('User-agent: *\nAllow: /\n\nSitemap: '+SITE+'sitemap.xml\n')
