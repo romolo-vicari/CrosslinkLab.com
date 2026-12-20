@@ -42,6 +42,7 @@ Die Markierung „Arbeitstitel“ in `index.html` (Kopfzeile) entfernen.
 - `_tools/build.py` – erzeugt Radar, Anwendungsorte, Querschnitt, Ideen-Konfigurator, Über uns und Experiment aus den Daten neu: `python3 _tools/build.py`
 - `_tools/AKTUALISIERUNG.md` – Anleitung für die Aktualisierung alle zwei Wochen durch KI-Agenten (Vorschlag als Pull Request, Freigabe durch Romolo)
 - Ordner mit Unterstrich (`_data`, `_tools`) veröffentlicht GitHub Pages nicht.
+- Der Build setzt außerdem Vorschau-Tags (Open Graph, Bild `og.png` bzw. `og-en.png`) und kanonische Adressen in alle Seiten und erzeugt `sitemap.xml` und `robots.txt` neu. Förderaufrufe mit Frist in den nächsten 6 Wochen bekommen den Hinweis „Frist bald“ (`FRIST_BALD_TAGE` in `build.py`).
 
 ## Englische Fassung
 

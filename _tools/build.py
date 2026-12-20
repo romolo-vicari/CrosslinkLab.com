@@ -610,10 +610,16 @@ _today=_dt.date.today().isoformat()
 FOE=[f for f in FOE if not f.get('frist_datum') or f['frist_datum']>=_today]
 FOE.sort(key=lambda f:(f.get('frist_datum') is None, f.get('frist_datum') or '9999'))
 PNAMES={k:v[0] if isinstance(v,(list,tuple)) else k for k,v in PROJECTS.items()} if 'PROJECTS' in globals() else {}
+FRIST_BALD_TAGE=42  # Aufrufe mit Frist in den nächsten 6 Wochen werden hervorgehoben
+def frist_bald(f):
+    fd=f.get('frist_datum')
+    return bool(fd) and (_dt.date.fromisoformat(fd)-_dt.date.today()).days<=FRIST_BALD_TAGE
 def foe_card(f, proj_links=True):
     pl=''.join(f'<a href="projekt-{p.lower().replace("-","")}.html">{esc(p)}</a>' for p in f.get('passt_zu',[])) if proj_links else ''
-    return (f'<article class="foerder"><div class="f-top"><span>{esc(f["ebene"])}</span><span>{esc(f["programm"])}</span></div>'
-            f'<h3>{esc(f["titel"])}</h3><div class="f-frist">{esc(f["frist"])}</div><p>{esc(f["text"])}</p>'
+    bald=frist_bald(f)
+    badge=(f'<div class="f-bald">Frist bald: {_dt.date.fromisoformat(f["frist_datum"]).strftime("%d.%m.%Y")}</div>') if bald else ''
+    return (f'<article class="foerder{" bald" if bald else ""}"><div class="f-top"><span>{esc(f["ebene"])}</span><span>{esc(f["programm"])}</span></div>'
+            f'{badge}<h3>{esc(f["titel"])}</h3><div class="f-frist">{esc(f["frist"])}</div><p>{esc(f["text"])}</p>'
             f'<div class="f-wer">{esc(f["wer"])}</div>'
             f'<a class="f-src" href="{esc(f["url"])}" rel="noopener" target="_blank">{esc(f["quelle"])} · geprüft am {esc(_dt.date.fromisoformat(f["geprueft"]).strftime("%d.%m.%Y"))} →</a>'
             + (f'<div class="f-proj">{pl}</div>' if pl else '') + '</article>')
@@ -633,6 +639,48 @@ for _n in range(1,10):
     open(_pp,'w',encoding='utf-8').write(_ps)
 print('foerderung ok', len(FOE), 'Aufrufe')
 
+# ================= Vorschau-Tags (Open Graph) für LinkedIn & Co. =================
+import glob
+SITE='https://crossfield-labs.com/'
+def _attr(v): return v.replace('&','&amp;').replace('"','&quot;')
+for _pg in sorted(glob.glob(S+'*.html')):
+    _name=os.path.basename(_pg)
+    _s=open(_pg,encoding='utf-8').read()
+    _t=re.search(r'<title>(.*?)</title>',_s,re.S)
+    _d=re.search(r'<meta name="description" content="([^"]*)"',_s)
+    _title=html.unescape(_t.group(1).strip()) if _t else 'Crossfield Lab'
+    _desc=html.unescape(_d.group(1)) if _d else 'Crossfield Lab verbindet Schall, Abwärme, Kühlung und CO₂-Abscheidung, macht Synergien sichtbar und bringt Partner für Pilotprojekte und Förderkonsortien zusammen.'
+    _url=SITE+('' if _name=='index.html' else _name)
+    _og=('<!--OG-->\n'
+         f'<link rel="canonical" href="{_url}">\n'
+         '<meta property="og:type" content="website">\n'
+         '<meta property="og:site_name" content="Crossfield Lab">\n'
+         '<meta property="og:locale" content="de_DE">\n'
+         f'<meta property="og:title" content="{_attr(_title)}">\n'
+         f'<meta property="og:description" content="{_attr(_desc)}">\n'
+         f'<meta property="og:url" content="{_url}">\n'
+         f'<meta property="og:image" content="{SITE}og.png">\n'
+         '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+         '<meta name="twitter:card" content="summary_large_image">\n'
+         '<!--/OG-->\n')
+    if '<!--OG-->' in _s:
+        _s=re.sub(r'<!--OG-->.*?<!--/OG-->\n?',lambda m:_og,_s,flags=re.S)
+    else:
+        _s=_s.replace('</head>',_og+'</head>',1)
+    open(_pg,'w',encoding='utf-8').write(_s)
+print('open graph ok')
+
 # ================= Englische Fassung (/en) =================
 import runpy as _runpy
 _runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'translate.py'), run_name='__main__')
+
+# ================= Sitemap und robots.txt =================
+_heute=_dt.date.today().isoformat()
+_urls=[]
+for _pg in sorted(glob.glob(S+'*.html')):
+    _n=os.path.basename(_pg); _p='' if _n=='index.html' else _n
+    _urls.append(SITE+_p); _urls.append(SITE+'en/'+_p)
+_sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{_heute}</lastmod></url>\n' for u in _urls)+'</urlset>\n'
+open(S+'sitemap.xml','w',encoding='utf-8').write(_sm)
+open(S+'robots.txt','w',encoding='utf-8').write('User-agent: *\nAllow: /\n\nSitemap: '+SITE+'sitemap.xml\n')
+print('sitemap ok', len(_urls), 'Seiten')
