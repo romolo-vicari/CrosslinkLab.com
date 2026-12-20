@@ -275,6 +275,16 @@ def build_en(page):
                 t['content'] = tr_plain(t['content'], page)
                 if t.get('property') == 'og:locale':
                     t['content'] = 'en_GB'
+    # Vorschau-Tags und kanonische Adresse auf die englische Seite umstellen
+    _site = 'https://crossfield-labs.com/'
+    for t in soup.find_all('meta', property=True):
+        if t['property'] == 'og:url' and t.get('content', '').startswith(_site) and not t['content'].startswith(_site + 'en/'):
+            t['content'] = _site + 'en/' + t['content'][len(_site):]
+        elif t['property'] == 'og:image' and t.get('content') == _site + 'og.png':
+            t['content'] = _site + 'og-en.png'
+    for t in soup.find_all('link', rel='canonical'):
+        if t.get('href', '').startswith(_site) and not t['href'].startswith(_site + 'en/'):
+            t['href'] = _site + 'en/' + t['href'][len(_site):]
     out = str(soup)
     if not out.lstrip().lower().startswith('<!doctype'):
         out = '<!DOCTYPE html>\n' + out
