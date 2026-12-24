@@ -128,7 +128,10 @@ ST=[
  ['Bezahlt wird das Ergebnis, nicht die Stunde. Kleine Teams bieten an, was früher ein ganzes Büro brauchte.','Stundensätze für Routine und alle Zwischenschritte, die nur Informationen weiterreichen.','Entscheiden, was Agenten allein dürfen und wo ein Mensch freigibt. Diese Grenze gehört zum Geschäftsmodell.'],
  ('Crossfield Lab','Der Kreis schließt sich: KI-Agenten suchen in Fachquellen, wir prüfen und verbinden. Das ist Infobroker-Arbeit mit den Mitteln von heute, offen beschrieben auf der Seite <a href="../experiment.html" style="color:#7FD1B2">Arbeitsweise</a>.')),
 ]
-stair=''.join(f'<li><a href="#stufe-{n}" style="--i:{n-1};--c:{CS[k]}"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">{ICON[n]}</svg><small>{re.sub("Ab ","",y).replace("Vor","vor")}</small><b lang="de">{a}</b></a></li>' for n,k,y,a,*_ in ST)
+def shy(a):
+    for x,y in(('Fachdatenbanken','Fach&shy;daten&shy;banken'),('Internetblase','Internet&shy;blase'),('Plattformen','Platt&shy;formen'),('Smartphone','Smart&shy;phone'),('Generative','Gene&shy;rative')): a=a.replace(x,y)
+    return a
+stair=''.join(f'<li><a href="#stufe-{n}" style="--i:{n-1};--c:{CS[k]}"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">{ICON[n]}</svg><small>{re.sub("Ab ","",y).replace("Vor","vor")}</small><b>{shy(a)}</b></a></li>' for n,k,y,a,*_ in ST)
 ARR='<svg viewBox="0 0 36 16" aria-label="danach wird knapp" role="img"><path d="M1 8h32M26 2l7 6-7 6" fill="none" stroke="#1F6B57" stroke-width="2.500"/></svg>'
 shift=''.join(f'<div><strong>{a}</strong><span>{ch}</span>{ARR}<b>{sc}</b></div>' for n,k,y,a,s,ch,sc,*_ in ST)
 CAP={4:'Jahresschlussstände 1995–2003, dazu Höchst- und Tiefststand.',6:'ITU über Our World in Data, gerundet.',8:'Eurostat. 2026 gilt eine neue Branchenabgrenzung.'}

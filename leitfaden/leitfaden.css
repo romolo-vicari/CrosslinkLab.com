@@ -11,7 +11,7 @@
 .stair a:hover,.stair a:focus-visible{color:var(--ink);background:var(--mint)}
 .stair svg{width:34px;height:34px;flex:none}
 .stair small{font-family:var(--mono);font-size:13px}
-.stair b{font-size:15px;line-height:1.2;overflow-wrap:break-word;hyphens:auto}
+.stair b{font-size:15px;line-height:1.2;hyphens:manual}
 .stair-note{font-size:14px;color:#A8B2AC;margin:16px 0 0;padding-bottom:36px}
 @media(max-width:900px){
  .stair{grid-template-columns:1fr;gap:4px}
