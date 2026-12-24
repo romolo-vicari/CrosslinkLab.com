@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt leitfaden/index.html – „Vom Suchen zum Handeln“ (nur Deutsch).
+"""Erzeugt leitfaden/index.html – „Vom Suchen zum Handeln“ (Deutsch; Englisch: leitfaden_en.py).
 Wird von build.py aufgerufen; Kopf- und Fußzeile kommen aus index.html."""
 import re, html
 from pathlib import Path
@@ -387,7 +387,8 @@ BODY=f'''<main id="inhalt">
 <div class="check"><div>{check}</div><div class="res" aria-live="polite"><h3 id="lf-t"></h3><ul id="lf-r"></ul></div></div>
 </div></section>
 <section id="leitsaetze"><div class="wrap"><h2>Neun Leitsätze für die nächste Stufe</h2><ol class="rules">{rules}</ol>
-<div class="btns" style="margin-top:36px"><a class="btn" href="ideen.html">Eigene Idee prüfen</a><a class="btn btn-ghost" href="ueber-uns.html">Wer wir sind</a></div></div></section>
+<h3 style="font-size:24px;margin-top:44px">Sie haben ein Archiv voller Erfahrung?</h3><p style="margin:10px 0 0">Sprechen wir über ein Pilotprojekt.</p>
+<div class="btns" style="margin-top:20px"><a class="btn" href="ideen.html">Eigene Idee prüfen</a><a class="btn btn-ghost" href="ueber-uns.html">Wer wir sind</a></div></div></section>
 <section class="bg-white" id="quellen"><div class="wrap"><h2 style="font-size:26px">Quellen und Entstehung</h2>
 <p style="max-width:780px;font-size:15px;color:var(--text);margin:14px 0 0">Autoren: Liliana Menduni und Romolo Vicari. Recherche, Entwurf und Illustrationen sind mit Claude entstanden, auch der Abschnitt über Claude selbst. Lehren, Rollenverteilung und Ausblick sind Einschätzungen. Stand: Dezember 2026.</p>
 <ul class="src">{src}</ul></div></section>
@@ -416,8 +417,9 @@ def build():
     head=re.sub(r'(<link rel="canonical" href=")[^"]*',lambda m:m[1]+URL,head)
     head=head.replace('</title>','</title>\n<meta name="author" content="Liliana Menduni, Romolo Vicari">',1)
     head=re.sub(r'<link rel="alternate" hreflang[^>]*>\n?','',head)
-    head=head.replace('</head>','<link rel="stylesheet" href="leitfaden.css">\n</head>',1)
-    fix=lambda s:re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:|leitfaden\.css)([^"]*)"',r'\1="../\2"',re.sub(r'href="#(?!inhalt|top|abfragen|domaene|kontrolle|wahrheit|archiv|kapital|nachfolge|einheits|forcotech|stufe|muster|weg|zusammen|ausblick|pruefen|leits|quellen)([^"]+)"',r'href="index.html#\1"',s))
+    head=re.sub(r'(<a class="lang-switch" href=")[^"]*',r'\1../en/leitfaden/',head)
+    head=head.replace('</head>','<link rel="stylesheet" href="leitfaden.css">\n<link rel="alternate" hreflang="de" href="./">\n<link rel="alternate" hreflang="en" href="../en/leitfaden/">\n</head>',1)
+    fix=lambda s:re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:|\./|leitfaden\.css)([^"]*)"',r'\1="../\2"',re.sub(r'href="#(?!inhalt|top|abfragen|domaene|kontrolle|wahrheit|archiv|kapital|nachfolge|einheits|forcotech|stufe|muster|weg|zusammen|ausblick|pruefen|leits|quellen)([^"]+)"',r'href="index.html#\1"',s))
     out=fix(head)+fix(BODY)+fix(foot).replace('</body>',JS+'</body>')
     (R/'leitfaden'/'index.html').write_text(out,encoding='utf-8'); print('leitfaden ok')
 if __name__=='__main__': build()

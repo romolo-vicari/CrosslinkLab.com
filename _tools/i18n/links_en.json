@@ -4,5 +4,7 @@
  "https://www.forcotech.com/adiabatik/": "https://www.forcotech.com/en/adiabatic-precooling/",
  "https://www.forcotech.com/rechenzentren/": "https://www.forcotech.com/en/data-centres/",
  "https://esilent-schallhauben.com/de/bess-planung.html": "https://esilent-schallhauben.com/en/index.html",
- "https://www.forcotech.com/iot/": "https://www.forcotech.com/en/iot/"
+ "https://www.forcotech.com/iot/": "https://www.forcotech.com/en/iot/",
+ "../leitfaden/": "leitfaden/",
+ "leitfaden/": "leitfaden/"
 }
