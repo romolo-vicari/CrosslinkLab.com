@@ -308,6 +308,19 @@ RECH=f'''<section class="stage" id="rechnung" style="--c:{CS['a']};background:va
 <div class="wt v3"><div class="hd"><div>Grenze</div><div>Was dahintersteckt</div><div>Was hilft</div></div>{''.join(f'<div><strong>{a}</strong><div data-l="Dahinter">{b}</div><div data-l="Was hilft">{d}</div></div>' for a,b,d in GR)}</div>
 <p style="max-width:760px;margin-top:26px">Die Angaben zum Recht sind ein Überblick mit Stand Dezember 2026 und ersetzen keine Beratung.</p>
 </div></section>'''
+KU=[('Das Muster', 'Drei Wellen in dreißig Jahren: Erst wurde Information frei, dann wurden Märkte und Prozesse digital, jetzt wird Arbeit automatisiert. Jedes Mal wurde etwas billig. Verdient hat, wer das anbot, was danach knapp war.'), ('Unser Fall', 'Ein technisches Angebot mit Zeichnungen und 3D-Modell: rund drei Stunden statt etwa einer Woche. Zwei der drei Stunden waren Prüfung. Die beste Idee kam vom Menschen, die wichtigste Warnung von der KI.'), ('Die Lehre', 'Das Erstellen wird billig, das Urteil wird knapp. Im Vorteil ist, wer sein Fach kennt, sein Wissen als Regeln aufschreibt und sauber prüft. Wer nur Ergebnisse weiterreicht, wird austauschbar.')]
+PL=[('Tag 1 bis 30: auswählen', 'Eine Aufgabe nehmen, die jede Woche vorkommt und deren Ergebnis Sie selbst beurteilen können. Zehn abgeschlossene Fälle heraussuchen, von denen Sie den Ausgang kennen. Messen, wie lange die Aufgabe heute dauert.'), ('Tag 31 bis 60: aufschreiben', 'Regeln, Ausnahmen und die häufigsten Fehler auf zwei Seiten festhalten. Bestimmen, welche Daten die KI nie bekommt und wer freigibt. Dann die zehn alten Fälle damit rechnen lassen und mit dem echten Ausgang vergleichen.'), ('Tag 61 bis 90: echt arbeiten', 'Neue Aufträge mit der KI bearbeiten, anfangs neben dem gewohnten Weg. Erstellen und Prüfen getrennt messen. Aus jedem Fehler eine Regel machen.')]
+KURZ=f'''<section id="kurz" class="bg-white"><div class="wrap">
+<h2 style="max-width:820px">Das Wichtigste in zwei Minuten</h2>
+<div class="db" style="border-color:var(--green);margin-top:26px">{''.join(f'<div><strong>{a}</strong><p>{b}</p></div>' for a,b in KU)}</div>
+<p class="kl"><a href="#fall">Der Fall im Detail</a><a href="#rechnung">Kosten und Grenzen</a><a href="#pruefen">Selbsttest</a><a href="#plan">Der 90-Tage-Plan</a></p>
+</div></section>'''
+PLAN=f'''<section id="plan"><div class="wrap">
+<h2 style="max-width:820px">Und jetzt? Ein Plan für 90 Tage</h2>
+<p class="lead" style="margin:16px 0 0;max-width:760px">Der Selbsttest zeigt, wo es drückt. Nehmen Sie davon eine Stelle und nur eine Aufgabe. Dafür braucht es kein Projekt und keine Beratung, aber jemanden, der sein Fach kennt.</p>
+<div class="db" style="border-color:var(--co2);margin-top:30px">{''.join(f'<div><strong>{a}</strong><p>{b}</p></div>' for a,b in PL)}</div>
+<div class="own" style="max-width:760px;margin-top:34px"><strong>Am Tag 90 entscheiden</strong><p>Sind Erstellen und Prüfen zusammen schneller als früher, und stimmt die Qualität? Dann kommt die nächste Aufgabe dran. Wenn nicht, wechseln Sie zuerst die Aufgabe und nicht das Werkzeug.</p></div>
+</div></section>'''
 DUO=[('Frage klären','Gespräch mit dem Auftraggeber: Was soll entschieden werden?','Dasselbe Gespräch. Es ist der Schritt, der sich am wenigsten verändert hat.'),
 ('Quellen finden','Boolesche Abfragen in kostenpflichtigen Datenbanken, dazu Bibliotheken und Telefon','Agenten durchsuchen weltweit offene Quellen, viele gleichzeitig'),
 ('Prüfen','Zweite Quelle, Rückruf, Erfahrung','Abgleich mit dem eigenen Regelwerk, zweite Quelle, Gegenrechnung. Dazu die Frage, ob die KI richtig gelesen hat'),
@@ -392,7 +405,8 @@ BODY=f'''<main id="inhalt">
 <ol class="stair">{stair}</ol>
 <p class="stair-note">Die Treppe zeigt die Reihenfolge, keine Messwerte. Jede Stufe führt zum passenden Abschnitt.</p>
 </div></div>
-<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#abfragen">Boolesche Suche</a><a href="#einheitsbrei">Social Media</a><a href="#wahrheit">Wahrheit und Quellen</a><a href="#forcotech">ForCoTech</a><a href="#archiv">Historische Daten</a><a href="#kapital">Kapital und IP</a><a href="#domaene">Fachwissen und KI</a><a href="#nachfolge">Nachfolge</a><a href="#weg">Infobroker und KI</a><a href="#kette">Die ganze Kette</a><a href="#fall">Ein echter Fall</a><a href="#rechnung">Kosten und Grenzen</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#kontrolle">Wer kontrolliert?</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#leitsaetze">Leitsätze</a></nav></div>
+<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#kurz">Kurzfassung</a><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#abfragen">Boolesche Suche</a><a href="#einheitsbrei">Social Media</a><a href="#wahrheit">Wahrheit und Quellen</a><a href="#forcotech">ForCoTech</a><a href="#archiv">Historische Daten</a><a href="#kapital">Kapital und IP</a><a href="#domaene">Fachwissen und KI</a><a href="#nachfolge">Nachfolge</a><a href="#weg">Infobroker und KI</a><a href="#kette">Die ganze Kette</a><a href="#fall">Ein echter Fall</a><a href="#rechnung">Kosten und Grenzen</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#kontrolle">Wer kontrolliert?</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#plan">90-Tage-Plan</a><a href="#leitsaetze">Leitsätze</a></nav></div>
+{KURZ}
 <section id="muster" style="padding-top:40px"><div class="wrap">
 <h2 style="max-width:820px">Der Wert wandert immer dorthin, wo es knapp wird</h2>
 <p class="lead" style="margin:16px 0 0;max-width:760px">Wer dieses Muster erkennt, kann es auf die eigene Branche anwenden. Links steht, was auf jeder Stufe günstig und allgemein verfügbar wurde. Rechts steht, wofür Kunden danach bezahlt haben.</p>
@@ -450,6 +464,7 @@ BODY=f'''<main id="inhalt">
 <p style="margin:14px 0 0;color:var(--text)">Kreuzen Sie an, was zutrifft. Zwei Beispiele sind schon gesetzt. Alles bleibt in Ihrem Browser.</p>
 <div class="check"><div>{check}</div><div class="res" aria-live="polite"><h3 id="lf-t"></h3><ul id="lf-r"></ul></div></div>
 </div></section>
+{PLAN}
 <section id="leitsaetze"><div class="wrap"><h2>Neun Leitsätze für die nächste Stufe</h2><ol class="rules">{rules}</ol>
 <h3 style="font-size:24px;margin-top:44px">Sie haben ein Archiv voller Erfahrung?</h3><p style="margin:10px 0 0">Sprechen wir über ein Pilotprojekt.</p>
 <div class="btns" style="margin-top:20px"><a class="btn" href="ideen.html">Eigene Idee prüfen</a><a class="btn btn-ghost" href="ueber-uns.html">Wer wir sind</a></div></div></section>
