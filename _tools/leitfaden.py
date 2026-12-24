@@ -387,7 +387,8 @@ BODY=f'''<main id="inhalt">
 <div class="check"><div>{check}</div><div class="res" aria-live="polite"><h3 id="lf-t"></h3><ul id="lf-r"></ul></div></div>
 </div></section>
 <section id="leitsaetze"><div class="wrap"><h2>Neun Leitsätze für die nächste Stufe</h2><ol class="rules">{rules}</ol>
-<div class="btns" style="margin-top:36px"><a class="btn" href="ideen.html">Eigene Idee prüfen</a><a class="btn btn-ghost" href="ueber-uns.html">Wer wir sind</a></div></div></section>
+<h3 style="font-size:24px;margin-top:44px">Sie haben ein Archiv voller Erfahrung?</h3><p style="margin:10px 0 0">Sprechen wir über ein Pilotprojekt.</p>
+<div class="btns" style="margin-top:20px"><a class="btn" href="ideen.html">Eigene Idee prüfen</a><a class="btn btn-ghost" href="ueber-uns.html">Wer wir sind</a></div></div></section>
 <section class="bg-white" id="quellen"><div class="wrap"><h2 style="font-size:26px">Quellen und Entstehung</h2>
 <p style="max-width:780px;font-size:15px;color:var(--text);margin:14px 0 0">Autoren: Liliana Menduni und Romolo Vicari. Recherche, Entwurf und Illustrationen sind mit Claude entstanden, auch der Abschnitt über Claude selbst. Lehren, Rollenverteilung und Ausblick sind Einschätzungen. Stand: Dezember 2026.</p>
 <ul class="src">{src}</ul></div></section>
