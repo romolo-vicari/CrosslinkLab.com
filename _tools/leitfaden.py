@@ -108,6 +108,12 @@ F['n']=svg(t(24,34,'Mittelstand in Deutschland, Pläne bis Ende 2029',W,16,w=600
   person(70,232,O,1.2)+t(70,280,'Wissen im Kopf',W,14.5,'middle',600)+t(70,300,'geht mit',T,14,'middle')+l(126,226,190,226,T,3,'flow')+
   r(204,190,92,66,'none',M,3)+t(250,220,'Regeln',W,14.5,'middle')+t(250,240,'Daten',W,14.5,'middle')+t(250,280,'Wissen im System',W,14.5,'middle',600)+t(250,300,'bleibt',T,14,'middle')+l(310,226,372,226,T,3,'flow')+person(412,232,K,1.2)+t(412,280,'Nachfolge',W,14.5,'middle',600)+t(412,300,'arbeitet damit',T,14,'middle'),
   'Bis Ende 2029 suchen 545.000 Mittelständler eine Nachfolge, 569.000 wollen schließen. Darunter: Wissen wandert vom Kopf des Inhabers ins System und von dort zur Nachfolge')
+def quad(x,y,fill,h,z1,z2,ink='#0E1A17'): return r(x,y,196,122,fill)+t(x+14,y+34,h,ink,17,w=700)+t(x+14,y+62,z1,ink,14.5)+t(x+14,y+82,z2,ink,14.5)
+F['d']=svg(quad(60,20,P,'Gründlich','Gute Arbeit,','aber langsam')+quad(262,20,M,'Schwer einzuholen','Schnell, und jemand','merkt die Fehler')+quad(60,148,'#33473F','Austauschbar','Weder Tempo','noch Tiefe',W)+quad(262,148,G,'Schnell falsch','Überzeugend und','niemand merkt es')+
+  t(158,296,'wenig KI',T,14.5,'middle')+t(360,296,'viel KI',T,14.5,'middle')+t(38,81,'viel Fachwissen',T,14.5,'middle',extra='transform="rotate(-90 38 81)"')+t(38,209,'wenig',T,14.5,'middle',extra='transform="rotate(-90 38 209)"')+t(60,326,'KI verstärkt, was schon da ist',W,16),
+  'Vier Felder aus Fachwissen und KI: viel von beidem ist schwer einzuholen, viel KI ohne Fachwissen ist schnell falsch')
+F['q']=svg(l(52,24,52,308,T,5)+l(252,24,252,308,T,5)+''.join((l(52,y,252,y,cc,12) if not d else f'<line x1="58" y1="{y}" x2="246" y2="{y}" stroke="{G}" stroke-width="4" stroke-dasharray="4 10"/>')+t(276,y-2,a,cc,17,w=700)+t(276,y+18,b,W if not d else T,14.5) for y,a,b,cc,d in [(56,'KI kontrollieren','Fehler erkennen',M,0),(118,'Urteilen','Sonderfälle lösen',M,0),(180,'Erfahrung sammeln','eigene Fehler machen',M,0),(242,'Routine','übernimmt die KI',G,1),(292,'Einstieg','übernimmt die KI',G,1)]),
+  'Eine Leiter: Die oberen Sprossen Erfahrung, Urteil und Kontrolle sind da, die unteren Sprossen Einstieg und Routine fehlen, weil die KI sie übernimmt')
 OLD=['Anfrage','Rückfragen','Auslegung','Preis','Entscheidung'];NEW=['Auslegung','Preis','Entscheidung','Anfrage','Fertigung']
 F['f']=svg(t(24,32,'Üblich',G,17,w=700)+t(262,32,'Mit Konfigurator',M,17,w=700)+
   ''.join(r(24,48+i*50,194,40,'#33473F')+t(40,74+i*50,f'{i+1}  {a}',W,16,w=600) for i,a in enumerate(OLD))+
@@ -227,6 +233,17 @@ KAP=f'''<section class="stage" id="kapital" style="--c:{CS['g']}"><div class="wr
 <div class="tw"><div><h3 class="wh">Die Gegenrechnung</h3><p>Sachkapital verschwindet nicht, es wandert. Die fünf größten US-Rechenzentrumsbetreiber investieren 2026 voraussichtlich rund 790 Milliarden Dollar, vor allem in Server, Gebäude und Strom. Wer auf IP setzt, mietet deren Maschinen. Und am Ende muss jemand die Haube bauen.</p></div>
 <div><h3 class="wh">Beweglich heißt auch kopierbar</h3><p>Rein von KI erzeugte Werke sind in den USA nicht urheberrechtlich geschützt, der menschliche Beitrag zählt. Halten Sie ihn fest. Als Geschäftsgeheimnis gilt Wissen nur, wenn man es auch schützt. Klären Sie, wem die Rechte gehören: Inhaber, Firma, Partner oder Kunde. Eine Verlagerung ins Ausland kann Steuern auslösen und gehört vorab zum Fachberater.</p></div></div>
 </div></section>'''
+CP=[('Oberfläche und Funktionen','Wochen',10),('Regeln aus Normen und Datenblättern','Monate',28),('Fälle mit Ausgang, auch die gescheiterten','Jahre',68),('Urteil und Vertrauen im Markt','Jahrzehnte',100)]
+DOM=f'''<section class="stage" id="domaene" style="--c:{CS['k']}"><div class="wrap in">
+<figure class="fig">{F['d']}</figure>
+<div><p class="yr">Strategie · Fachwissen und KI</p><h2>Das Werkzeug lässt sich schnell kopieren, das Fachwissen dahinter nicht</h2>
+<p>Dieselbe KI steht allen offen, auch dem Wettbewerber. Einen Vorsprung ergibt erst die Verbindung mit tiefem Fachwissen: Man stellt die richtige Frage, erkennt die falsche Antwort und kennt die Ausnahme, die in keiner Norm steht.</p>
+<p>In einem Feldversuch mit 758 Beratern lieferte KI bei passenden Aufgaben schnellere und bessere Ergebnisse. Bei einer Aufgabe jenseits ihrer Fähigkeiten lagen die Nutzer der KI um 19 Prozentpunkte seltener richtig als die Gruppe ohne KI. Von außen sahen beide Aufgaben ähnlich schwer aus.</p>
+<h3 class="wh" style="margin-top:26px">Wie lange braucht ein Nachahmer?</h3>
+<div class="cp">{''.join(f'<div><span>{a}</span><i style="width:{w}%"></i><b>{b}</b></div>' for a,b,w in CP)}</div>
+<p style="font-size:14px;color:var(--muted);margin-top:10px">Unsere Einschätzung, keine Messung.</p>
+<div class="own"><strong>Ein Vorsprung auf Zeit</strong><p>Uneinholbar ist auch diese Verbindung nur, solange neue Fälle dazukommen. Wer aufhört zu lernen, hat nach einigen Jahren ein Archiv und keinen Vorsprung mehr.</p></div></div>
+</div></section>'''
 NACH=f'''<section class="stage" id="nachfolge" style="--c:{CS['a']}"><div class="wrap in">
 <figure class="fig">{F['n']}<figcaption>KfW-Nachfolge-Monitoring, Januar 2026.</figcaption></figure>
 <div><p class="yr">Strategie · Unternehmensnachfolge</p><h2>Übernommen wird, was ohne den Inhaber läuft</h2>
@@ -235,7 +252,7 @@ NACH=f'''<section class="stage" id="nachfolge" style="--c:{CS['a']}"><div class=
 <dl><div><dt>Für die Übergabe</dt><dd>Der Betrieb hängt weniger an einer Person. Das senkt das Risiko des Käufers und stützt den Preis.</dd></div><div><dt>Für die Übernahme</dt><dd>Mehr Bewerber kommen infrage. Gesucht wird jemand mit Urteilsvermögen, nicht mehr das Ebenbild des Gründers.</dd></div><div><dt>Was bleibt</dt><dd>Beziehungen, Ruf und Haftung lassen sich nicht codieren. Dafür braucht es eine gemeinsame Übergangszeit.</dd></div></dl>
 <div class="own"><strong>In dieser Reihenfolge</strong><p>Erst die zehn häufigsten Entscheidungen aufschreiben, mit Begründung. Dann die Ausnahmen. Dann jemanden damit arbeiten lassen, der nicht dabei war. Wo er nachfragen muss, fehlt noch etwas. Beginnen Sie Jahre vor der Übergabe.</p></div></div>
 </div></section>'''
-stages='\n'.join(stage(x)+(BOOL if x[0]==1 else SOCIAL+WAHR if x[0]==8 else '') for x in ST)+FLIP+HIST+KAP+NACH
+stages='\n'.join(stage(x)+(BOOL if x[0]==1 else SOCIAL+WAHR if x[0]==8 else '') for x in ST)+FLIP+HIST+KAP+DOM+NACH
 DUO=[('Frage klären','Gespräch mit dem Auftraggeber: Was soll entschieden werden?','Dasselbe Gespräch. Es ist der Schritt, der sich am wenigsten verändert hat.'),
 ('Quellen finden','Boolesche Abfragen in kostenpflichtigen Datenbanken, dazu Bibliotheken und Telefon','Agenten durchsuchen weltweit offene Quellen, viele gleichzeitig'),
 ('Prüfen','Zweite Quelle, Rückruf, Erfahrung','Abgleich mit dem eigenen Regelwerk, zweite Quelle, Gegenrechnung. Dazu die Frage, ob die KI richtig gelesen hat'),
@@ -259,7 +276,8 @@ RU=[('Fragen Sie, was billig wird','Alles, was eine neue Technik fast kostenlos 
 ('Schreiben Sie Ihr Wissen auf','Regeln, Ausnahmen, Gründe. Das ist die Grundlage für Automatisierung und für Nachfolge.'),
 ('Legen Sie Freigaben fest','Was darf ohne Rückfrage geschehen, was nie? Halten Sie es fest, bevor der erste Agent arbeitet.'),
 ('Fangen Sie mit einem echten Auftrag an','Ein vollständiger Ablauf, von der Anfrage bis zum Ergebnis, lehrt mehr als zehn Pilotversuche.'),
-('Bleiben Sie wechselbereit','AltaVista gehörte zu den führenden Suchmaschinen. Halten Sie Daten und Abläufe so, dass Sie den Anbieter wechseln können.')]
+('Bleiben Sie wechselbereit','AltaVista gehörte zu den führenden Suchmaschinen. Halten Sie Daten und Abläufe so, dass Sie den Anbieter wechseln können.'),
+('Bilden Sie Menschen aus, die Nein sagen können','KI braucht jemanden, der ihre Fehler erkennt. Dieses Können wächst nur an echten Fällen.')]
 rules=''.join(f'<li><strong>{a}</strong><p>{b}</p></li>' for a,b in RU)
 SRC=[('AltaVista: Start und Größe des Index','Tom’s Hardware','https://tomshardware.com/tech-industry/big-tech/search-pioneer-altavistas-star-shone-bright-with-a-clean-and-minimal-ui-30-years-ago-engine-lost-momentum-after-multiple-ownership-changes-and-the-embrace-of-the-web-portal-trend'),
 ('AltaVista: Yahoo, Nutzeranteile 2000, Verkauf, Ende','Wikipedia','https://en.wikipedia.org/wiki/AltaVista'),
@@ -298,6 +316,8 @@ SRC=[('AltaVista: Start und Größe des Index','Tom’s Hardware','https://tomsh
 ('Immaterielle Investitionen 2026','WIPO','https://www.wipo.int/pressroom/en/articles/2026/article_0011.html'),
 ('Investitionen der Rechenzentrumsbetreiber 2026','Al Jazeera','https://interactive.aljazeera.com/aje/2026/ai-spend-2026/'),
 ('Urheberrecht an KI-Werken in den USA','Morgan Lewis','https://www.morganlewis.com/pubs/2026/03/us-supreme-court-declines-to-consider-whether-ai-alone-can-create-copyrighted-works'),
+('KI im Feldversuch mit 758 Beratern','Harvard Business School','https://www.library.hbs.edu/working-knowledge/humans-vs-machines-untangling-the-tasks-ai-can-and-cant-handle'),
+('Berufseinsteiger und KI, August 2026','Stanford Digital Economy Lab','https://digitaleconomy.stanford.edu/news/canariesaug26/'),
 ('Nachfolge und Stilllegung im Mittelstand','KfW über Baugewerblicher Verband','https://bauwirtschaft-hessen.de/nachfolge-monitoring-mittelstand-kfw-veroeffentlicht-neue-umfrageergebnisse/'),
 ('Altersstruktur der Inhaber','KfW über IGCP','https://www.igcp.de/insights/nachfolge-statistik-deutschland'),
 ('ForCoTech: Funktionen des Konfigurators','forcotech.com','https://www.forcotech.com/'),
@@ -313,14 +333,14 @@ BODY=f'''<main id="inhalt">
 <ol class="stair">{stair}</ol>
 <p class="stair-note">Die Treppe zeigt die Reihenfolge, keine Messwerte. Jede Stufe führt zum passenden Abschnitt.</p>
 </div></div>
-<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#abfragen">Boolesche Suche</a><a href="#einheitsbrei">Social Media</a><a href="#wahrheit">Wahrheit und Quellen</a><a href="#forcotech">ForCoTech</a><a href="#archiv">Historische Daten</a><a href="#kapital">Kapital und IP</a><a href="#nachfolge">Nachfolge</a><a href="#weg">Infobroker und KI</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#leitsaetze">Leitsätze</a></nav></div>
+<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#abfragen">Boolesche Suche</a><a href="#einheitsbrei">Social Media</a><a href="#wahrheit">Wahrheit und Quellen</a><a href="#forcotech">ForCoTech</a><a href="#archiv">Historische Daten</a><a href="#kapital">Kapital und IP</a><a href="#domaene">Fachwissen und KI</a><a href="#nachfolge">Nachfolge</a><a href="#weg">Infobroker und KI</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#kontrolle">Wer kontrolliert?</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#leitsaetze">Leitsätze</a></nav></div>
 <section id="muster" style="padding-top:40px"><div class="wrap">
 <h2 style="max-width:820px">Der Wert wandert immer dorthin, wo es knapp wird</h2>
 <p class="lead" style="margin:16px 0 0;max-width:760px">Wer dieses Muster erkennt, kann es auf die eigene Branche anwenden. Links steht, was auf jeder Stufe günstig und allgemein verfügbar wurde. Rechts steht, wofür Kunden danach bezahlt haben.</p>
 <div class="shift"><div class="hd"><div>Stufe</div><div>Wird billig</div><div></div><div>Wird knapp und wertvoll</div></div>{shift}</div>
 </div></section>
 {stages}
-<section id="weg" class="bg-white"><div class="wrap">
+<section id="weg"><div class="wrap">
 <h2 style="max-width:820px">Vom Infobroker zur KI: Der Auftrag ist geblieben, das Handwerk hat sich verändert</h2>
 <p class="lead" style="margin:16px 0 0;max-width:760px">Informationen zu vernetzen war immer unsere Arbeit. Der Vergleich zeigt, wo KI wirklich etwas ändert und wo kaum.</p>
 <div class="duo">{duo}</div>
@@ -344,6 +364,14 @@ BODY=f'''<main id="inhalt">
 <li>Vertrauliches und Kundennamen bleiben außerhalb der Veröffentlichung. Freigaben gibt immer ein Mensch.</li></ul></div></div>
 <div class="voice"><p>„Die besten Ergebnisse entstehen hier nicht durch den perfekten Auftrag, sondern durch kurze Korrekturen von jemandem, der sein Fach kennt. Ich kann schnell viele Wege ausarbeiten. Ob ein Weg auf der Baustelle trägt, weiß ich nicht aus eigener Erfahrung. Ich mache Fehler, und manche bemerke ich nicht. Deshalb ist die Prüfung kein Misstrauen, sondern Teil der Arbeit.“</p><p>Claude, gebeten um eine eigene Einschätzung der Zusammenarbeit. Dezember 2026.</p></div>
 </div></section>
+<section class="stage" id="kontrolle" style="--c:{CS['a']};background:var(--white)"><div class="wrap in">
+<div><p class="yr">Die große offene Frage</p><h2>Wer kontrolliert die KI, wenn niemand mehr das Fach von Grund auf lernt?</h2>
+<p>Heute prüfen Menschen die KI, die ihr Fach ohne sie gelernt haben. Sie haben Routine abgearbeitet, Fehler gemacht und daraus ein Gespür entwickelt. Genau diese Routine übernimmt jetzt die KI. Damit fehlen die unteren Sprossen der Leiter, auf der Kontrolleure nachwachsen.</p>
+<p>Erste Zeichen gibt es. In den USA liegt die Beschäftigung der 22- bis 25-Jährigen in stark KI-betroffenen Berufen rund 19 Prozent unter dem Niveau, das sie bei einer Entwicklung wie in weniger betroffenen Berufen hätte. Bei Erfahrenen zeigt sich kein solcher Abstand. Einen breiten Stellenabbau sehen die Forscher nicht.</p>
+<p>Die Gegenposition verdient Gehör: Auch Taschenrechner und CAD haben Fertigkeiten verdrängt, und das Fach hat überlebt. Der Unterschied liegt darin, dass ein Taschenrechner nicht überzeugend falsch rechnet.</p></div>
+<figure class="fig">{F['q']}<figcaption>Schematische Darstellung. Zahlen im Text: Stanford Digital Economy Lab, August 2026.</figcaption></figure></div>
+<div class="wrap"><h3 class="bt">Was Betriebe jetzt tun können</h3><div class="db" style="border-color:var(--abwaerme)"><div><strong>Erst schätzen, dann fragen</strong><p>Nachwuchs notiert sein Ergebnis, bevor die KI rechnet. Aus der Abweichung lernt man, aus der fertigen Antwort kaum.</p></div><div><strong>Begründungen aufbewahren</strong><p>Ein Regelwerk ohne Warum lässt sich nur befolgen. Mit Warum lässt es sich prüfen und ändern.</p></div><div><strong>Erfahrene weitergeben lassen</strong><p>Zeit für Baustelle, Rückfragen und gemeinsame Fehlersuche gehört in den Plan, solange die Erfahrenen noch da sind.</p></div></div>
+<p style="max-width:760px;margin-top:28px;font-size:18px;color:var(--ink);font-weight:600">Eine fertige Antwort haben wir nicht. Wer sie zuerst findet, hat vermutlich den nächsten Vorsprung.</p></div></section>
 <section id="ausblick"><div class="wrap">
 <h2 style="max-width:820px">Ausblick: Aus Werkzeugen werden Mitarbeitende auf Abruf</h2>
 <p class="lead" style="margin:16px 0 0;max-width:760px">Die Zahlen beschreiben den Stand Ende 2026. Die drei Zeiträume darunter sind unsere Einschätzung, keine Prognose mit Garantie.</p>
@@ -351,14 +379,14 @@ BODY=f'''<main id="inhalt">
 <div class="hor">
 <article style="background:var(--green)"><h3>2027</h3><em>Der Ablauf wird durchgängig</em><ul><li>Anfragen werden vorgeprüft, ausgelegt und als Entwurf vorgelegt.</li><li>Kleine Betriebe holen auf, weil fertige Abläufe die eigene IT ersetzen.</li><li>Ab 2. Dezember 2027 gelten in der EU die Pflichten für viele Hochrisiko-Systeme. Transparenzpflichten gelten schon seit August 2026.</li></ul></article>
 <article style="background:var(--kuehl)"><h3>2028 bis 2030</h3><em>Agenten verhandeln mit Agenten</em><ul><li>Einkäufer lassen Anbieter von Agenten suchen und vergleichen. Lesbare, belegte Produktdaten entscheiden über die Vorauswahl.</li><li>Bezahlt wird öfter pro Ergebnis als pro Stunde oder Lizenz.</li><li>Neue Torwächter entstehen: die Assistenten, die der Kunde täglich nutzt.</li></ul></article>
-<article style="background:var(--abwaerme)"><h3>Was offen bleibt</h3><em>Darauf achten wir</em><ul><li>Folgt auf die hohen Erwartungen eine Korrektur wie im Jahr 2000? Möglich. Die Technik würde auch sie überdauern.</li><li>Wer haftet, wenn ein Agent falsch entscheidet?</li><li>Wie lernt der Nachwuchs das Urteilen, wenn die Einstiegsarbeit wegfällt?</li></ul></article></div>
+<article style="background:var(--abwaerme)"><h3>Was offen bleibt</h3><em>Darauf achten wir</em><ul><li>Folgt auf die hohen Erwartungen eine Korrektur wie im Jahr 2000? Möglich. Die Technik würde auch sie überdauern.</li><li>Wer haftet, wenn ein Agent falsch entscheidet?</li><li>Bleibt KI so günstig, wenn die Rechenzentren bezahlt werden müssen?</li></ul></article></div>
 </div></section>
 <section id="pruefen" class="bg-white"><div class="wrap">
 <h2>Selbsttest: Wo steht Ihr Geschäftsmodell unter Druck?</h2>
 <p class="lead" style="margin:16px 0 0">Kreuzen Sie an, was zutrifft. Zwei Beispiele sind schon gesetzt. Alles bleibt in Ihrem Browser.</p>
 <div class="check"><div>{check}</div><div class="res" aria-live="polite"><h3 id="lf-t"></h3><ul id="lf-r"></ul></div></div>
 </div></section>
-<section id="leitsaetze"><div class="wrap"><h2>Acht Leitsätze für die nächste Stufe</h2><ol class="rules">{rules}</ol>
+<section id="leitsaetze"><div class="wrap"><h2>Neun Leitsätze für die nächste Stufe</h2><ol class="rules">{rules}</ol>
 <div class="btns" style="margin-top:36px"><a class="btn" href="ideen.html">Eigene Idee prüfen</a><a class="btn btn-ghost" href="ueber-uns.html">Wer wir sind</a></div></div></section>
 <section class="bg-white" id="quellen"><div class="wrap"><h2 style="font-size:26px">Quellen und Entstehung</h2>
 <p style="max-width:780px;font-size:15px;color:var(--text);margin:14px 0 0">Autoren: Liliana Menduni und Romolo Vicari. Recherche, Entwurf und Illustrationen sind mit Claude entstanden, auch der Abschnitt über Claude selbst. Lehren, Rollenverteilung und Ausblick sind Einschätzungen. Stand: Dezember 2026.</p>
@@ -389,7 +417,7 @@ def build():
     head=head.replace('</title>','</title>\n<meta name="author" content="Liliana Menduni, Romolo Vicari">',1)
     head=re.sub(r'<link rel="alternate" hreflang[^>]*>\n?','',head)
     head=head.replace('</head>','<link rel="stylesheet" href="leitfaden.css">\n</head>',1)
-    fix=lambda s:re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:|leitfaden\.css)([^"]*)"',r'\1="../\2"',re.sub(r'href="#(?!inhalt|top|abfragen|wahrheit|archiv|kapital|nachfolge|einheits|forcotech|stufe|muster|weg|zusammen|ausblick|pruefen|leits|quellen)([^"]+)"',r'href="index.html#\1"',s))
+    fix=lambda s:re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:|leitfaden\.css)([^"]*)"',r'\1="../\2"',re.sub(r'href="#(?!inhalt|top|abfragen|domaene|kontrolle|wahrheit|archiv|kapital|nachfolge|einheits|forcotech|stufe|muster|weg|zusammen|ausblick|pruefen|leits|quellen)([^"]+)"',r'href="index.html#\1"',s))
     out=fix(head)+fix(BODY)+fix(foot).replace('</body>',JS+'</body>')
     (R/'leitfaden'/'index.html').write_text(out,encoding='utf-8'); print('leitfaden ok')
 if __name__=='__main__': build()
