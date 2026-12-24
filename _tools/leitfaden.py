@@ -122,6 +122,10 @@ F['e']=svg(''.join(l(a,y,b,y,T,3,'flow') for a,b,y in((160,172,75),(308,320,75),
   r(24,134,336,42,M)+t(192,161,'Ein Datensatz für alle Schritte','#0E1A17',16,'middle',700)+
   c(36,298,7,O)+t(52,304,'An jeder Station gibt ein Mensch frei',W,16),
   'Sechs Stationen als Kette: Akquise, Entwicklung, Planung, Administration, Einkauf, Fertigung. Alle greifen auf denselben Datensatz zu, an jeder Station gibt ein Mensch frei')
+_rz=[('Heute',1,2,'3 Stunden'),('KI doppelt so schnell',.5,2,'2,5 Stunden'),('Prüfung halbiert',1,1,'2 Stunden')]
+F['g']=svg(t(24,34,'Zeit je Angebot, nach unserem Fall',W,16,w=600)+''.join(t(24,76+i*78,a,T,16)+r(24,86+i*78,b*108,32,M)+r(24+b*108,86+i*78,d*108,32,O)+t(34+(b+d)*108,108+i*78,z,W,16,w=600) for i,(a,b,d,z) in enumerate(_rz))+
+  r(24,302,16,16,M)+t(48,316,'Erstellen',W,15)+r(148,302,16,16,O)+t(172,316,'Prüfzeit',W,15),
+  'Balken: heute eine Stunde Erstellen und zwei Stunden Prüfen, zusammen 3 Stunden. Mit doppelt so schneller KI 2,5 Stunden, mit halbierter Prüfung 2 Stunden')
 F['f']=svg(t(24,32,'Üblich',G,17,w=700)+t(262,32,'Mit Konfigurator',M,17,w=700)+
   ''.join(r(24,48+i*50,194,40,'#33473F')+t(40,74+i*50,f'{i+1}  {a}',W,16,w=600) for i,a in enumerate(OLD))+
   ''.join(r(262,48+i*50,194,40,M if a in('Auslegung','Preis') else O if a=='Anfrage' else '#1F6B57')+t(278,74+i*50,f'{i+1}  {a}','#0E1A17' if a in('Auslegung','Preis','Anfrage') else W,16,w=700) for i,a in enumerate(NEW))+
@@ -289,6 +293,21 @@ FALL=f'''<section class="stage" id="fall" style="--c:{CS['c']};background:var(--
 <div class="tw"><div><h3 class="wh">Das Ergebnis</h3><p>Die letzte Lösung ist leiser und günstiger als die dritte Variante und passt wieder in den geplanten Grundriss. Weder der erste Entwurf der KI noch die Idee allein hätte gereicht. Von den drei Stunden gingen rund zwei in die Prüfung. Das Erstellen ist schnell geworden, das Urteil braucht weiterhin Zeit.</p></div>
 <div><h3 class="wh">Der Fehler dazwischen</h3><p>Die erste Kostenschätzung zur neuen Idee war zu niedrig. Die KI hatte einen Teil der Bauteile nicht mitgerechnet, das zeigte sich erst beim vollständigen Durchrechnen. Unsere Regel daraus: Eine Schätzung ist kein Angebot. Geprüft und verschickt wird von Hand.</p></div></div>
 </div></section>'''
+GR=[('Kosten und Abhängigkeit','Mit dem Abonnement ist es nicht getan. Dazu kommen das Aufräumen der Daten, die Pflege der Schnittstellen und die Prüfung. In einer Umfrage unter 500 Führungskräften aus IT und Daten gaben 39 Prozent an, mindestens ein Viertel des KI-Budgets für Datenprobleme auszugeben. Der Auftraggeber Fivetran verkauft allerdings selbst Datenwerkzeuge. Dazu kommt das Risiko, dass der Anbieter teurer wird, sein Modell ändert oder ausfällt.','Regeln, Preise und Projektdaten in eigenen Dateien und offenen Formaten halten. Einmal im Jahr einen echten Auftrag mit einem zweiten Anbieter rechnen. Prüfzeit in jedes Angebot einkalkulieren.'),
+('Haftung und Versicherung','Für eine Auslegung oder ein Angebot steht grundsätzlich gerade, wer es abgibt, nicht die KI. In Deutschland zählen seit dem 9. Dezember 2026 auch Software, KI-Systeme und digitale Konstruktionsdateien als Produkt im Sinne der Produkthaftung. Schäden an rein beruflich genutzten Sachen erfasst sie nicht, dort kommt es vor allem auf den Vertrag an. In den USA können Haftpflichtversicherer seit Januar 2026 Musterklauseln verwenden, die Schäden durch generative KI ausschließen.','Beim eigenen Versicherer schriftlich nachfragen, ob KI-gestützte Arbeit gedeckt ist. Im Angebot trennen, was Prognose ist und was Zusage. Festhalten, wer was wann geprüft hat.'),
+('Prüfung als Engpass','Solange die Prüfung einen erfahrenen Menschen zwei Stunden bindet, schafft er an einem Acht-Stunden-Tag höchstens vier solche Angebote, egal wie schnell die KI ist. Wer mehr will und weniger prüft, verkauft irgendwann Fehler.','Die Fleißarbeit der KI-Prüfung überlassen und aus jedem gefundenen Fehler eine feste Kontrolle machen. Standardfälle über Regeln laufen lassen, damit nur Sonderfälle auf dem Tisch landen. Früh Menschen anlernen, die prüfen können.')]
+RECH=f'''<section class="stage" id="rechnung" style="--c:{CS['a']};background:var(--white)"><div class="wrap">
+<div class="in"><div><p class="yr">Die Gegenrechnung · Was gern übersehen wird</p><h2>Eine schnellere KI hilft wenig, wenn die Prüfung gleich lange dauert</h2>
+<p>Ein kleines Team kann heute anbieten, was früher ein ganzes Büro brauchte. Beliebig wachsen kann es damit nicht. Unser eigener Fall zeigt, warum: Von drei Stunden waren zwei Prüfung.</p>
+<p>Würde die KI doppelt so schnell, sparten wir eine halbe Stunde. Halbieren wir die Prüfung, ist es eine ganze. Der Hebel liegt also nicht im nächsten Modell, sondern in besseren Regeln und mehr Menschen, die prüfen können.</p></div>
+<figure class="fig">{F['g']}<figcaption>Eigene Rechnung mit gerundeten Werten aus einem einzelnen Fall.</figcaption></figure></div>
+<h3 class="wh" style="margin-top:44px">So prüfen wir: KI prüft KI, und der Mensch prüft</h3>
+<div class="tw" style="margin-top:14px"><div><p><strong>KI prüft KI.</strong> Ein eigener Durchgang kontrolliert, was vorher erstellt wurde: Summen, Maße und ob Zeichnung, Preisliste und Text zusammenpassen. Das ist Fleißarbeit, bei der Menschen müde werden.</p></div>
+<div><p><strong>Der Mensch prüft.</strong> Er stellt die Fragen, die keine Rechnung beantwortet: Stimmen die Annahmen? Funktioniert das auf diesem Dach? Stehen wir dafür ein?</p></div></div>
+<p style="max-width:760px;margin:18px 0 40px">Ersetzen kann die erste Prüfung die zweite nicht. Zwei Durchgänge derselben KI können denselben Irrtum teilen, wie zwei Quellen, die voneinander abgeschrieben haben. Am meisten taugt die KI-Prüfung, wenn sie unabhängig ist und den Auftrag hat, Fehler zu finden. Die Ausgangsdaten prüft immer ein Mensch.</p>
+<div class="wt v3"><div class="hd"><div>Grenze</div><div>Was dahintersteckt</div><div>Was hilft</div></div>{''.join(f'<div><strong>{a}</strong><div data-l="Dahinter">{b}</div><div data-l="Was hilft">{d}</div></div>' for a,b,d in GR)}</div>
+<p style="max-width:760px;margin-top:26px">Die Angaben zum Recht sind ein Überblick mit Stand Dezember 2026 und ersetzen keine Beratung.</p>
+</div></section>'''
 DUO=[('Frage klären','Gespräch mit dem Auftraggeber: Was soll entschieden werden?','Dasselbe Gespräch. Es ist der Schritt, der sich am wenigsten verändert hat.'),
 ('Quellen finden','Boolesche Abfragen in kostenpflichtigen Datenbanken, dazu Bibliotheken und Telefon','Agenten durchsuchen weltweit offene Quellen, viele gleichzeitig'),
 ('Prüfen','Zweite Quelle, Rückruf, Erfahrung','Abgleich mit dem eigenen Regelwerk, zweite Quelle, Gegenrechnung. Dazu die Frage, ob die KI richtig gelesen hat'),
@@ -357,6 +376,10 @@ SRC=[('AltaVista: Start und Größe des Index','Tom’s Hardware','https://tomsh
 ('Nachfolge und Stilllegung im Mittelstand','KfW über Baugewerblicher Verband','https://bauwirtschaft-hessen.de/nachfolge-monitoring-mittelstand-kfw-veroeffentlicht-neue-umfrageergebnisse/'),
 ('Altersstruktur der Inhaber','KfW über IGCP','https://www.igcp.de/insights/nachfolge-statistik-deutschland'),
 ('ForCoTech: Funktionen des Konfigurators','forcotech.com','https://www.forcotech.com/'),
+('Datenprobleme im KI-Budget, November 2026','Fivetran','https://wf.fivetran.com/blog/the-cost-of-ai-without-connected-data'),
+('Neues Produkthaftungsgesetz ab 9. Dezember 2026','CSP','https://www.csp-sw.de/blog/neues-produkthaftungsgesetz-software'),
+('Produkthaftung: erfasste Schäden und Konstruktionsdateien','Rechtsanwalt für KI-Recht','https://ki-rechtsexperten.de/blog/produkthaftung-software-ki-2026/'),
+('KI-Ausschlüsse in US-Haftpflichtpolicen, August 2026','Gen Re','https://www.genre.com/us/knowledge/publications/2026/august/priced-for-the-worst-the-market-for-lemons-and-the-retreat-from-ai-cover-de'),
 ('Fristen der KI-Verordnung','William Laurent, Avocat','https://williamlaurentavocat.com/en/notes/ai-act-timeline-digital-omnibus/')]
 src=''.join(f'<li>{a}: <a href="{html.escape(u)}" rel="noopener">{b}</a></li>' for a,b,u in SRC)
 
@@ -369,7 +392,7 @@ BODY=f'''<main id="inhalt">
 <ol class="stair">{stair}</ol>
 <p class="stair-note">Die Treppe zeigt die Reihenfolge, keine Messwerte. Jede Stufe führt zum passenden Abschnitt.</p>
 </div></div>
-<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#abfragen">Boolesche Suche</a><a href="#einheitsbrei">Social Media</a><a href="#wahrheit">Wahrheit und Quellen</a><a href="#forcotech">ForCoTech</a><a href="#archiv">Historische Daten</a><a href="#kapital">Kapital und IP</a><a href="#domaene">Fachwissen und KI</a><a href="#nachfolge">Nachfolge</a><a href="#weg">Infobroker und KI</a><a href="#kette">Die ganze Kette</a><a href="#fall">Ein echter Fall</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#kontrolle">Wer kontrolliert?</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#leitsaetze">Leitsätze</a></nav></div>
+<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#abfragen">Boolesche Suche</a><a href="#einheitsbrei">Social Media</a><a href="#wahrheit">Wahrheit und Quellen</a><a href="#forcotech">ForCoTech</a><a href="#archiv">Historische Daten</a><a href="#kapital">Kapital und IP</a><a href="#domaene">Fachwissen und KI</a><a href="#nachfolge">Nachfolge</a><a href="#weg">Infobroker und KI</a><a href="#kette">Die ganze Kette</a><a href="#fall">Ein echter Fall</a><a href="#rechnung">Kosten und Grenzen</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#kontrolle">Wer kontrolliert?</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#leitsaetze">Leitsätze</a></nav></div>
 <section id="muster" style="padding-top:40px"><div class="wrap">
 <h2 style="max-width:820px">Der Wert wandert immer dorthin, wo es knapp wird</h2>
 <p class="lead" style="margin:16px 0 0;max-width:760px">Wer dieses Muster erkennt, kann es auf die eigene Branche anwenden. Links steht, was auf jeder Stufe günstig und allgemein verfügbar wurde. Rechts steht, wofür Kunden danach bezahlt haben.</p>
@@ -385,6 +408,7 @@ BODY=f'''<main id="inhalt">
 </div></section>
 {KETTE}
 {FALL}
+{RECH}
 <section id="zusammenarbeit" class="bg-dark" style="padding:80px 0"><div class="wrap">
 <h2 style="color:#F3F4EF;max-width:820px">Wie wir mit Claude arbeiten und was wir dabei gelernt haben</h2>
 <p class="lead" style="margin:16px 0 0;max-width:760px">Claude, die KI von Anthropic, ist 2026 ein fester Teil unserer Abläufe geworden: von der Akquise über Planung und Einkauf bis zu den Produktionsdaten. Die Grafik zeigt unsere Einschätzung, wer welchen Teil trägt.</p>
