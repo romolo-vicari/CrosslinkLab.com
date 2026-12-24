@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Erzeugt leitfaden/index.html – „Vom Suchen zum Handeln“ (nur Deutsch).
+Wird von build.py aufgerufen; Kopf- und Fußzeile kommen aus index.html."""
+import re, html
+from pathlib import Path
+R=Path(__file__).resolve().parents[1]
+idx=(R/'index.html').read_text(encoding='utf-8')
+P,G,K,O,M,W,D,T='#A99BFF','#FF8FA3','#6EC3F0','#FF9A66','#7FD1B2','#F3F4EF','#2C3934','#A8B2AC'
+CS={'s':'var(--schall)','a':'var(--abwaerme)','k':'var(--kuehl)','c':'var(--co2)','g':'var(--green)'}
+
+def t(x,y,s,f=W,z=16,a='start',w=500,mono=False,extra=''):
+    fam='ui-monospace,Consolas,monospace' if mono else 'Inter,system-ui,sans-serif'
+    return f'<text x="{x}" y="{y}" fill="{f}" font-size="{z}" text-anchor="{a}" font-weight="{w}" font-family="{fam}" {extra}>{html.escape(s,quote=False)}</text>'
+def r(x,y,w,h,f,s='none',sw=2,rx=0,extra=''): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{f}" stroke="{s}" stroke-width="{sw}" rx="{rx}" {extra}/>'
+def l(x1,y1,x2,y2,s=T,sw=2,c=''): return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{s}" stroke-width="{sw}" class="{c}"/>'
+def c(x,y,q,f,s='none',sw=2,k=''): return f'<circle cx="{x}" cy="{y}" r="{q}" fill="{f}" stroke="{s}" stroke-width="{sw}" class="{k}"/>'
+def p(d,s=T,sw=2,f='none',k=''): return f'<path d="{d}" fill="{f}" stroke="{s}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round" class="{k}"/>'
+def svg(b,label): return f'<svg viewBox="0 0 480 340" role="img" aria-label="{html.escape(label)}">{b}</svg>'
+def doc(x,y,w=46,h=58,f=W,ln='#9AA59F'):
+    return r(x,y,w,h,f)+''.join(l(x+8,y+14+i*11,x+w-8-(10 if i==3 else 0),y+14+i*11,ln,3) for i in range(4))
+def person(x,y,f=O,s=1): return f'<g transform="translate({x} {y}) scale({s})">{c(0,-16,11,f)}<path d="M-20 20a20 20 0 0 1 40 0z" fill="{f}"/></g>'
+
+# ---------- Illustrationen ----------
+F={}
+F[1]=svg(r(0,272,480,68,'#1F3A33')+
+  p('M70 84h206l14 16v128H70z','none',0,'#CFC9B4')+p('M276 84l14 16v128h-14z','none',0,'#A9A38D')+r(88,102,170,104,'#07110E')+
+  t(98,128,'? suche holz',M,15,mono=True)+t(98,150,'  UND energie',M,15,mono=True)+t(98,172,'> 214 Treffer',M,15,mono=True)+r(98,182,10,14,M,extra='class="pulse"')+
+  r(120,228,120,14,'#A9A38D')+r(80,242,200,30,'#CFC9B4')+''.join(r(92+i*15,248,11,7,'#8E8975')+r(92+i*15,259,11,7,'#8E8975') for i in range(12))+
+  r(306,226,134,46,'#26443B')+c(324,249,5,O,k='pulse')+c(342,249,5,M)+t(360,254,'Modem',W,15)+
+  p('M280 256C292 256 296 249 306 249',T,3)+
+  p('M373 226C373 150 420 160 420 60',T,3,k='flow')+r(330,28,130,34,'none',T)+t(395,51,'Datenbank-Host',W,15,'middle')+
+  t(88,310,'Suchzeit kostet Geld – jede Minute zählt',W,16),
+  'Ein Bildschirm-Terminal mit Suchanfrage, über ein Modem mit einem Datenbank-Host verbunden')
+F[2]=svg(''.join(doc(18+(i%8)*57,96+(i//8)*72,46,58,W if i in(3,12,18) else '#33473F','#1F6B57' if i in(3,12,18) else '#4A5F56') for i in range(24))+
+  r(40,26,400,44,W)+t(56,54,'+wärmepumpe +schall -auto',"#0E1A17",17,mono=True)+r(366,26,74,44,M)+t(403,54,'Suche',"#0E1A17",16,'middle',600)+
+  c(268,206,52,'rgba(127,209,178,.18)',M,7)+l(306,244,350,290,M,12)+
+  t(20,330,'16 Mio. Seiten im Volltext, ab 15. Dezember 1995',W,15),
+  'Eine Suchmaske über vielen Webseiten; wenige Seiten sind als Treffer hervorgehoben')
+nodes={'a':(150,150,34),'b':(52,70,11),'c':(150,42,13),'d':(246,76,16),'e':(40,170,12),'f':(66,262,14),'g':(166,272,12),'h':(248,226,18)}
+E_=[('b','a'),('c','a'),('d','a'),('e','a'),('f','a'),('g','a'),('h','a'),('c','d'),('g','h'),('b','e')]
+F[3]=svg(''.join(l(*nodes[u][:2],*nodes[v][:2],P if v=='a' else '#4A5F56',3 if v=='a' else 2,'flow' if v=='a' else '') for u,v in E_)+''.join(c(x,y,q,M if n=='a' else P if n in'dh' else '#7E8E86') for n,(x,y,q) in nodes.items())+
+  t(150,156,'1',"#0E1A17",26,'middle',700)+
+  t(306,38,'Trefferliste',T,15)+''.join(r(306,50+i*46,w,36,cc) + t(318,74+i*46,str(i+1),"#0E1A17",17,w=700) for i,(w,cc) in enumerate([(154,M),(118,P),(100,P),(60,'#7E8E86')]))+
+  r(306,240,154,40,'none',O,2)+t(383,265,'Anzeige · pro Klick',O,14.5,'middle',600)+
+  t(20,322,'Links zählen als Empfehlung, die Anzeige finanziert',W,15),
+  'Netz aus verlinkten Seiten; die meistverlinkte steht oben in der Trefferliste, darunter eine bezahlte Anzeige')
+# Nasdaq: Jahresschlussstände 1995–2003, dazu Hoch (10.3.2000) und Tief (9.10.2002)
+nd=[(1995,1052),(1996,1291),(1997,1570),(1998,2193),(1999,4069),(1999.19,5049),(2000,2471),(2001,1950),(2001.77,1114),(2002,1336),(2003,2003)]
+X=lambda v:48+(v-1995)*50; Y=lambda v:286-v*.043
+pts=[(round(X(a),1),round(Y(b),1)) for a,b in nd]
+F[4]=svg(''.join(l(48,Y(v),460,Y(v),D,1)+t(42,Y(v)+5,f'{v//1000}.000' if v else '0',T,13,'end') for v in(0,1000,2000,3000,4000,5000))+
+  p('M'+'L'.join(f'{a} {b}' for a,b in pts)+f'L{pts[-1][0]} 286L48 286z','none',0,'rgba(255,143,163,.28)')+p('M'+'L'.join(f'{a} {b}' for a,b in pts),G,4)+
+  c(X(1999.19),Y(5049),7,W)+t(X(1999.19)+14,Y(5049)+2,'5.048 · 10. März 2000',W,15,w=600)+
+  c(X(2001.77),Y(1114),7,W)+t(X(2001.77)+6,Y(1114)-84,'1.114',W,15,'start',600)+t(X(2001.77)+6,Y(1114)-66,'Okt. 2002',W,14)+l(X(2001.77),Y(1114)-60,X(2001.77),Y(1114)-9,W,1.5)+
+  t(400,112,'−78 %',G,34,'middle',700)+
+  ''.join(t(X(a),306,f'{b}',T,13,'middle') for a,b in[(1995,1995),(1997,1997),(1999,1999),(2001,2001),(2003,2003)])+t(48,330,'Nasdaq Composite, Jahresende sowie Hoch und Tief',W,14),
+  'Kurve des Nasdaq Composite: Anstieg von rund 1.050 Punkten Ende 1995 auf 5.048 im März 2000, Absturz auf 1.114 im Oktober 2002')
+sup=[56,116,176,236]; 
+F[5]=svg(''.join(l(74,y,240,146,K,3,'flow')+l(240,146,406,y,M,3,'flow') for y in sup)+''.join(r(34,y-17,40,34,K)+p(f'M34 {y-17}l20 -14l20 14z','none',0,K)+person(426,y,M,.8) for y in sup)+
+  c(240,146,62,'#0E1A17',O,6)+t(240,142,'Plattform',W,18,'middle',700)+t(240,164,'Regeln, Daten',T,14,'middle')+
+  r(212,218,56,24,O)+t(240,235,'Provision',"#0E1A17",11.5,'middle',700)+
+  t(54,286,'Anbieter',K,16,'middle',600)+t(426,286,'Kunden',M,16,'middle',600)+t(240,322,'Wer den Kontakt hält, setzt die Bedingungen',W,16,'middle'),
+  'Anbieter links und Kunden rechts sind nur über eine zentrale Plattform verbunden, die eine Provision nimmt')
+iu=[(2005,15.6),(2008,22.8),(2010,28.4),(2012,33.3),(2015,39.9),(2018,49.4),(2020,60.1),(2022,67.0),(2024,71.2),(2025,73.6)]
+F[6]=svg(t(24,34,'Anteil der Weltbevölkerung, der online ist',W,16,w=600)+''.join(r(24+i*44,278-v*2.6,36,v*2.6,M if i==9 else K)+t(42+i*44,270-v*2.6,f'{v:.0f}',W,15,'middle',600)+t(42+i*44,298,f"’{str(a)[2:]}",T,14,'middle') for i,(a,v) in enumerate(iu))+
+  t(24,326,'in Prozent, 2005–2025',T,14),
+  'Balken: Anteil der Weltbevölkerung im Internet steigt von 16 Prozent 2005 auf 74 Prozent 2025')
+st=['Anfrage','Auslegung','Angebot','Fertigung','Rückbau']
+F[7]=svg(t(24,34,'Früher: Medienbrüche',G,16,w=600)+''.join(doc(24+i*92,52,52,62)+(p(f'M{82+i*92} 76l10 12l-8 6l10 12',G,3) if i<4 else '') for i in range(5))+
+  t(24,166,'Heute: ein Datensatz, eine Kette',M,16,w=600)+r(24,186,432,64,'#1F6B57')+l(34,218,446,218,M,4,'flow')+''.join(c(60+i*90,218,15,W)+c(60+i*90,218,7,'#1F6B57')+t(60+i*90,278,s,W,14.5,'middle') for i,s in enumerate(st))+
+  t(24,322,'Der Vorteil entsteht zwischen den Schritten',W,16),
+  'Oben fünf einzelne Papierdokumente mit Brüchen dazwischen, unten eine durchgehende Prozesskette von der Anfrage bis zum Rückbau')
+ai=[('2021',7.7),('2024',13.5),('2025',20.0),('2026',32.5)]
+F[8]=svg(p('M24 14h196v60H84l-18 16v-16H24z','none',0,P)+t(38,38,'Welche Lösung',"#0E1A17",16,w=600)+t(38,60,'passt zu uns?',"#0E1A17",16,w=600)+
+  p('M250 44h206v68h-26v18l-18 -18H250z','none',0,W)+t(264,73,'Drei Möglichkeiten,',"#0E1A17",16,w=600)+t(264,96,'hier der Vergleich …',"#0E1A17",16,w=600)+
+  t(24,160,'EU-Unternehmen, die KI nutzen',W,16,w=600)+''.join(t(24,199+i*32,a,T,15)+r(72,182+i*32,v*9.6,24,M if i==3 else P)+t(80+v*9.6,200+i*32,f'{v:.1f} %'.replace('.',','),W,16,w=600) for i,(a,v) in enumerate(ai))+t(24,328,'ab 10 Beschäftigten, Eurostat',T,14),
+  'Dialog zwischen Mensch und KI; darunter Balken: Anteil der EU-Unternehmen mit KI steigt von 7,7 Prozent 2021 auf 32,5 Prozent 2026')
+F[9]=svg(person(56,150,O,1.3)+t(56,206,'Auftrag',W,16,'middle',600)+l(90,146,136,146,T,3,'flow')+
+  r(140,44,174,204,'none',M,3,extra='stroke-dasharray="8 7"')+t(227,34,'KI-Agenten',M,16,'middle',600)+
+  ''.join(r(152,y,150,42,'#1F3A33')+c(168,y+21,6,M,k='pulse')+t(184,y+27,s,W,15.5) for y,s in[(60,'recherchieren'),(125,'rechnen'),(190,'zeichnen')])+
+  l(318,146,332,146,T,3,'flow')+p('M372 104l40 42l-40 42l-40 -42z','none',0,O)+t(372,152,'Prüfung',"#0E1A17",13,'middle',700)+l(414,146,434,146,T,3,'flow')+doc(434,118,38,54)+t(372,214,'Mensch',W,16,'middle',600)+t(372,234,'gibt frei',W,15,'middle')+
+  p('M372 254V284H227V256',O,3,k='flow')+t(300,304,'zurück mit Korrektur',O,15,'middle')+t(24,328,'',W),
+  'Ein Mensch gibt einen Auftrag, KI-Agenten recherchieren, rechnen und zeichnen, ein Mensch prüft und gibt frei oder schickt zurück')
+
+ICON={1:'<path d="M4 6h22v15H4zM10 26h10M8 11h9M8 15h5"/>',2:'<circle cx="13" cy="13" r="8"/><path d="M19 19l8 8"/>',3:'<circle cx="15" cy="15" r="5"/><path d="M4 5l7 7M26 5l-7 7M4 26l7-7M26 26l-7-7"/>',4:'<path d="M3 24l7-6 6-13 5 17 6 3"/>',5:'<circle cx="15" cy="15" r="5"/><path d="M3 8h5v5M3 22h5v-5M27 8h-5v5M27 22h-5v-5"/>',6:'<path d="M8 22a6 6 0 0 1 0-12 8 8 0 0 1 15 1 5.500 5.500 0 0 1 0 11z"/>',7:'<path d="M3 15h24"/><circle cx="6" cy="15" r="3"/><circle cx="15" cy="15" r="3"/><circle cx="24" cy="15" r="3"/>',8:'<path d="M4 5h22v15H14l-6 6v-6H4zM9 11h12M9 15h7"/>',9:'<path d="M6 6h7v7H6zM17 6h7v7h-7zM6 17h7v7H6zM16 21l3 3 6-7"/>'}
+
+ST=[
+(1,'s','Vor 1995','Fachdatenbanken','Wissen gegen Gebühr','Fernzugriff auf Quellen','Die richtige Frage',
+ 'Vor dem Web lag Fachwissen in Datenbanken, die man anwählte und deren Abfragesprache man beherrschen musste. Abgerechnet wurde nach Verbindungszeit. Wer schlecht fragte, zahlte viel für wenig.',
+ ['Der Infobroker verkauft Zeit, Zugang und Können: die Frage klären, Quellen finden, prüfen, für die Entscheidung aufbereiten.','Unternehmen ohne eigene Recherche. Sie entscheiden mit dem, was gerade auf dem Tisch liegt.','Wissensvorsprung durch Zugang. Er hält, solange der Zugang teuer bleibt.'],
+ ('Unser Anfang','In den 1990er-Jahren arbeiten wir gemeinsam als Infobroker. Wir recherchieren für Auftraggeber, prüfen und bereiten auf. Der Kern dieser Arbeit begleitet uns durch alle weiteren Stufen.')),
+(2,'k','1995','AltaVista','Das Web wird durchsuchbar','Finden','Auswahl aus zu vielen Treffern',
+ 'Am 15. Dezember 1995 startet AltaVista mit rund 16 Millionen Seiten im Volltext. Gebaut hat es der Computerhersteller Digital Equipment, um seine Server vorzuführen. Schon 1996 liefert AltaVista die Suchergebnisse für Yahoo.',
+ ['Noch keines. Die Suche ist Werbung für Hardware, später soll ein Portal mit Nachrichten und Einkauf das Geld bringen.','Anbieter, die nur den Zugang zu Informationen verkaufen. Selbst der Datenbank-Pionier Dialog muss die Abrechnung nach Zeit aufgeben.','Ein Vorsprung in der Technik genügt nicht. AltaVista wechselt mehrfach den Besitzer, wird 2003 für 140 Millionen Dollar verkauft und 2013 abgeschaltet.'],None),
+(3,'g','1998','Google','Aus Relevanz wird ein Geschäft','Sortieren','Aufmerksamkeit und Sichtbarkeit',
+ 'Google wertet Links als Empfehlungen und sortiert damit besser. Im Jahr 2000 nutzen noch 17,7 Prozent der Internetnutzer AltaVista und nur 7 Prozent Google. Im Oktober desselben Jahres startet AdWords mit etwa 350 Werbekunden, buchbar in Selbstbedienung.',
+ ['Der Nutzer zahlt nichts, der Werbekunde zahlt für Aufmerksamkeit im Moment des Bedarfs. Suche wird zur Auktion.','Branchenverzeichnisse, Kleinanzeigen, Fachzeitschriften. Ihre Einnahmen hingen daran, dass Kunden sonst nicht fündig wurden.','Gefunden werden ist jetzt eine eigene Aufgabe. Auch kleine Betriebe erreichen plötzlich Kunden in ganz Europa.'],None),
+(4,'a','2000','Internetblase','Die Idee war richtig, die Rechnung nicht','Kapital und Reichweite','Ein tragfähiges Ergebnis',
+ 'Allein 1999 steigt der Nasdaq um rund 86 Prozent. Bewertet werden Besucherzahlen, nicht Gewinne. Nach dem Hoch im März 2000 verliert der Index 78 Prozent. Erst 2015 erreicht er den alten Stand wieder.',
+ ['Wachstum zuerst, Ertrag später. Das trägt nur, solange neues Geld nachkommt.','Händler ohne Marge und Portale ohne zahlende Kunden. Viele verschwinden innerhalb weniger Monate.','Die Technik überlebt die Blase. Amazon und eBay bleiben, weil jede Transaktion zählt. Netze und Software, die damals entstanden, tragen die nächste Stufe.'],None),
+(5,'c','Ab 2002','Plattformen','Der Vermittler kehrt zurück, digital und groß','Vermittlung','Der direkte Kontakt zum Kunden',
+ 'Plattformen besitzen weder Ware noch Hotel noch Werkstatt. Sie bringen beide Seiten zusammen, und jede neue Seite macht sie für die andere wertvoller. So entstehen Märkte, in denen oft einer den größten Teil gewinnt.',
+ ['Provision, Gebühr, Werbung. Dazu kommt das Wissen aus jeder Transaktion.','Großhändler und Makler, später auch die Anbieter selbst: Sie werden vergleichbar und zahlen für Sichtbarkeit.','Eine offene Nische zuerst besetzen. Wer Teilnehmer einer Plattform ist, braucht zusätzlich einen eigenen Weg zum Kunden.'],
+ ('Unsere eigene Plattform','Aus einem Infobroker-Auftrag entsteht Naturpellets, eine der ersten Handelsplattformen für Biomasse. Wir bauen sie auf und verkaufen sie später. Aus Wissen über einen Markt wird der Markt selbst.')),
+(6,'k','Ab 2006','Cloud und Smartphone','Rechenleistung aus der Steckdose','Infrastruktur','Einfachheit und Zeit des Nutzers',
+ 'Im März 2006 startet Amazon Web Services mit einem einzigen Dienst, der Datenspeicherung S3. 2007 folgt das iPhone, im Juli 2008 der App Store mit rund 500 Anwendungen. Software wird gemietet und ist überall dabei.',
+ ['Abonnement statt Lizenz. Der Umsatz wird planbar, muss aber jeden Monat neu verdient werden.','Verkäufer von Softwarelizenzen und eigener Serverraum. Kapital schützt nicht mehr vor neuen Wettbewerbern.','Klein anfangen, messen, ausbauen. Ein Zweierteam kann Werkzeuge betreiben, für die es früher eine IT-Abteilung brauchte.'],None),
+(7,'g','Ab 2010','Digitale Prozesse','Vom Dokument zum durchgehenden Datensatz','Abwicklung','Saubere Daten und klare Regeln',
+ 'Jetzt trifft es den Kern der Unternehmen: Vertrieb, Planung, Einkauf, Fertigung. 2025 erreichen 72 Prozent der EU-Unternehmen eine grundlegende digitale Intensität. Bei ERP-Software ist der Abstand groß: 89 Prozent der großen, aber nur 41 Prozent der kleinen Unternehmen setzen sie ein.',
+ ['Aus dem Produkt wird ein Ablauf: konfigurieren, auslegen, anbieten, liefern, zurücknehmen. Verkauft wird auch die Sicherheit, dass alles zusammenpasst.','Betriebe, deren Vorteil in Tabellen, Köpfen und Zuruf steckt. Der Kunde wartet nicht mehr eine Woche auf eine Antwort.','Zuerst das eigene Regelwissen aufschreiben. Erst was als Regel vorliegt, lässt sich automatisieren.'],
+ ('Vom Fachwissen zum Konfigurator','Unser Wissen aus über 500 Schallschutz-Projekten steckt heute in einem Online-Konfigurator für ForCoTech, inzwischen eine Produktreihe der ABSORA GmbH. Planer erhalten damit Vorauslegung, Ausschreibungstext und BIM-Datei. Seither kommt der größte Teil neuer Anfragen auf diesem Weg.')),
+(8,'s','2022','Generative KI','Die Maschine antwortet, statt zu verweisen','Formulieren und Zusammenfassen','Prüfung und Urteil',
+ 'ChatGPT startet am 30. November 2022 und erreicht nach Schätzung der UBS in zwei Monaten 100 Millionen Nutzer. Die Suche selbst gerät unter Druck: Steht eine KI-Zusammenfassung über den Treffern, klicken laut Pew nur noch 8 statt 15 Prozent auf ein Ergebnis. Google widerspricht der Methode dieser Studie.',
+ ['Zugang zu Können im Abonnement oder nach Verbrauch. Text, Code, Bild und Analyse kosten fast nichts mehr.','Verlage und Agenturen, die von Klicks oder Standardtexten leben. Ebenso jede Beratung, die nur zusammenträgt.','Eigenes Wissen, eigene Daten und Quellen, die man vorzeigen kann. Austauschbares verliert seinen Preis.'],None),
+(9,'c','Heute','KI-Agenten','Vom Antworten zum Handeln','Ausführen','Verantwortung und Vertrauen',
+ 'Agenten arbeiten Aufträge in mehreren Schritten ab: recherchieren, rechnen, Dateien erstellen, Systeme bedienen. Große Unternehmen gehen voran. In der McKinsey-Umfrage 2026 sagen 40 Prozent der Befragten aus großen Unternehmen, dass sie Agenten ausweiten. Bei kleineren sind es unverändert 22 Prozent.',
+ ['Bezahlt wird das Ergebnis, nicht die Stunde. Kleine Teams bieten an, was früher ein ganzes Büro brauchte.','Stundensätze für Routine und alle Zwischenschritte, die nur Informationen weiterreichen.','Entscheiden, was Agenten allein dürfen und wo ein Mensch freigibt. Diese Grenze gehört zum Geschäftsmodell.'],
+ ('Crossfield Lab','Der Kreis schließt sich: KI-Agenten suchen in Fachquellen, wir prüfen und verbinden. Das ist Infobroker-Arbeit mit den Mitteln von heute, offen beschrieben auf der Seite <a href="../experiment.html" style="color:#7FD1B2">Arbeitsweise</a>.')),
+]
+stair=''.join(f'<li><a href="#stufe-{n}" style="--i:{n-1};--c:{CS[k]}"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">{ICON[n]}</svg><small>{re.sub("Ab ","",y).replace("Vor","vor")}</small><b lang="de">{a}</b></a></li>' for n,k,y,a,*_ in ST)
+ARR='<svg viewBox="0 0 36 16" aria-label="danach wird knapp" role="img"><path d="M1 8h32M26 2l7 6-7 6" fill="none" stroke="#1F6B57" stroke-width="2.500"/></svg>'
+shift=''.join(f'<div><strong>{a}</strong><span>{ch}</span>{ARR}<b>{sc}</b></div>' for n,k,y,a,s,ch,sc,*_ in ST)
+CAP={4:'Jahresschlussstände 1995–2003, dazu Höchst- und Tiefststand.',6:'ITU über Our World in Data, gerundet.',8:'Eurostat. 2026 gilt eine neue Branchenabgrenzung.'}
+def stage(s):
+    n,k,y,a,sub,ch,sc,txt,(gm,dr,sr),own=s
+    cap=f'<figcaption>{CAP[n]}</figcaption>' if n in CAP else ''
+    o=f'<div class="own"><strong>{own[0]}</strong><p>{own[1]}</p></div>' if own else ''
+    return f'''<section class="stage" id="stufe-{n}" style="--c:{CS[k]}"><div class="wrap in">
+<figure class="fig">{F[n]}{cap}</figure>
+<div><p class="yr">{y} · {a}</p><h2>{sub}</h2><p>{txt}</p>
+<dl><div><dt>Geschäftsmodell</dt><dd>{gm}</dd></div><div><dt>Unter Druck</dt><dd>{dr}</dd></div><div><dt>Lehre für die Strategie</dt><dd>{sr}</dd></div></dl>{o}</div>
+</div></section>'''
+stages='\n'.join(map(stage,ST))
+DUO=[('Frage klären','Gespräch mit dem Auftraggeber: Was soll entschieden werden?','Dasselbe Gespräch. Es ist der Schritt, der sich am wenigsten verändert hat.'),
+('Quellen finden','Wenige kostenpflichtige Datenbanken, Bibliotheken, Telefon','Agenten durchsuchen weltweit offene Quellen, viele gleichzeitig'),
+('Prüfen','Zweite Quelle, Rückruf, Erfahrung','Zweite Quelle, Gegenrechnung, Erfahrung. Dazu die Frage, ob die KI richtig gelesen hat'),
+('Verbinden','Im Kopf und auf Papier','KI schlägt Verbindungen vor, wir verwerfen oder vertiefen'),
+('Liefern','Ein Bericht','Bericht, Berechnung, Zeichnung, 3D-Modell oder gleich ein Werkzeug')]
+duo='<div class="hd">Schritt</div><div class="hd">Infobroker, 1990er</div><div class="hd now">Mit KI, 2026</div>'+''.join(f'<div class="st">{a}</div><div>{b}</div><div class="now">{d}</div>' for a,b,d in DUO)
+RO=[('Quellen suchen und zusammenfassen',4),('Entwürfe für Texte, Mails, Angebote',4),('Programmieren, Webseiten, 3D-Modelle',4),('Berechnen und Zeichnen nach festen Regeln',3),('Technische Bewertung und Plausibilität',1),('Ziele, Preise, Verhandlung, Beziehung',0),('Freigabe und Verantwortung',0)]
+roles=''.join(f'<div class="r"><span>{a}</span><div class="scale" role="img" aria-label="KI {n} von 5, Mensch {5-n} von 5">'+''.join(f'<i class="{"k" if i<n else "m"}"></i>' for i in range(5))+'</div></div>' for a,n in RO)
+CH=[('Unsere Kunden zahlen vor allem für Informationen, die wir beschaffen.','Zugang ist kein Produkt mehr','Verkaufen Sie die Bewertung: Was bedeutet die Information für genau diesen Kunden?',1),
+('Neue Kunden finden uns fast nur über Suchmaschinen.','Der Klick ist nicht mehr sicher','Bauen Sie direkte Wege auf: eigene Werkzeuge, Verteiler, Partner. Belegen Sie Aussagen so, dass auch KI-Systeme Sie als Quelle nennen.',0),
+('Ein großer Teil des Umsatzes läuft über fremde Plattformen.','Die Plattform kennt Ihre Kunden besser als Sie','Schaffen Sie ein Angebot, das nur im direkten Kontakt zu haben ist.',0),
+('Ein Angebot dauert bei uns länger als zwei Tage.','Tempo ist sichtbar geworden','Schreiben Sie die Regeln hinter Ihren Angeboten auf. Standardfälle zuerst automatisieren, Sonderfälle bleiben bei Menschen.',1),
+('Wichtiges Wissen steckt in den Köpfen weniger Personen.','Ihr größter Wert ist ungesichert','Halten Sie Entscheidungen samt Begründung fest. Genau dieses Material macht KI in Ihrem Betrieb nützlich.',0),
+('Wir rechnen überwiegend nach Stunden ab.','Schneller werden kostet Sie Umsatz','Prüfen Sie Festpreise für klar umrissene Ergebnisse.',0)]
+check=''.join(f'<label for="lf-{i}"><input type="checkbox" id="lf-{i}" data-h="{html.escape(h)}" data-r="{html.escape(x)}"{" checked" if on else ""}><span>{q}</span></label>' for i,(q,h,x,on) in enumerate(CH))
+RU=[('Fragen Sie, was billig wird','Alles, was eine neue Technik fast kostenlos macht, taugt nicht länger als Kern Ihres Angebots.'),
+('Gehen Sie dorthin, wo es knapp wird','Heute sind das Urteil, Verantwortung, Vertrauen und eigene Daten.'),
+('Unterscheiden Sie Blase und Richtung','Überzogene Bewertungen verschwinden, die Technik bleibt. Investieren Sie in Nutzen, der sich im Betrieb zeigt.'),
+('Halten Sie den Kundenkontakt','Jede Plattform war erst Partner und später Torwächter. Das wird bei KI-Assistenten kaum anders sein.'),
+('Schreiben Sie Ihr Wissen auf','Regeln, Ausnahmen, Gründe. Das ist die Grundlage für Automatisierung und für Nachfolge.'),
+('Legen Sie Freigaben fest','Was darf ohne Rückfrage geschehen, was nie? Halten Sie es fest, bevor der erste Agent arbeitet.'),
+('Fangen Sie mit einem echten Auftrag an','Ein vollständiger Ablauf, von der Anfrage bis zum Ergebnis, lehrt mehr als zehn Pilotversuche.'),
+('Bleiben Sie wechselbereit','AltaVista gehörte zu den führenden Suchmaschinen. Halten Sie Daten und Abläufe so, dass Sie den Anbieter wechseln können.')]
+rules=''.join(f'<li><strong>{a}</strong><p>{b}</p></li>' for a,b in RU)
+SRC=[('AltaVista: Start und Größe des Index','Tom’s Hardware','https://tomshardware.com/tech-industry/big-tech/search-pioneer-altavistas-star-shone-bright-with-a-clean-and-minimal-ui-30-years-ago-engine-lost-momentum-after-multiple-ownership-changes-and-the-embrace-of-the-web-portal-trend'),
+('AltaVista: Yahoo, Nutzeranteile 2000, Verkauf, Ende','Wikipedia','https://en.wikipedia.org/wiki/AltaVista'),
+('Dialog und das Ende der Abrechnung nach Zeit','The Register, 1999','https://www.theregister.com/on-prem/1999/10/12/oldest-online-info-service-goes-portal/914614'),
+('AdWords: Start mit 350 Werbekunden','Search Engine Land','https://searchengineland.com/google-adwords-turns-15-a-look-back-at-the-origins-of-a-60-billion-business-234579'),
+('Nasdaq: Anstieg 1999 und Hoch 2000','Goldman Sachs','https://www.goldmansachs.com/our-firm/history/moments/2000-dot-com-bubble'),
+('Nasdaq: Tief 2002, minus 78 Prozent','Kiplinger','https://kiplinger.com/article/investing/t058-c016-s002-3-lessons-for-investors-from-the-tech-bubble.html'),
+('Nasdaq: alter Stand 2015 wieder erreicht','Fortune','https://www.fortune.com/2015/04/23/nasdaq-supasses-internet-bubble-peak-to-set-new-record'),
+('Amazon Web Services: Start 2006','Amazon','https://www.aboutamazon.com/news/aws/the-earliest-aws-customers-who-helped-build-the-cloud'),
+('App Store: Start 2008','MacStories','https://www.macstories.net/stories/developers-decade-long-rollercoaster-ride-the-business-of-selling-apps-on-the-app-store/'),
+('Internetnutzung weltweit','ITU über Our World in Data','https://ourworldindata.org/grapher/share-of-individuals-using-the-internet'),
+('Digitale Intensität der Unternehmen 2025','Eurostat','https://ec.europa.eu/eurostat/web/interactive-publications/digitalisation-2026'),
+('ERP nach Unternehmensgröße 2025','Eurostat','https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20260520-1'),
+('KI in Unternehmen 2026','Eurostat','https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises'),
+('KI in Unternehmen 2021 bis 2025','The Brussels Times','https://www.brusselstimes.com/1878918/one-fifth-of-eu-businesses-use-ai-technologies'),
+('ChatGPT: 100 Millionen Nutzer','UBS, zitiert im Inquirer','https://business.inquirer.net/?p=384799'),
+('ChatGPT: 1,2 Milliarden Nutzer pro Woche','Le Temps','https://www.letemps.ch/en/cyber/artificial-intelligence/despite-its-1-2-billion-users-chatgpt-celebrates-its-fourth-birthday-in-a-strange-atmosphere'),
+('Klicks bei KI-Zusammenfassungen','Pew Research Center','https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/'),
+('Widerspruch von Google zur Pew-Studie','9to5Google','https://9to5google.com/2025/07/23/google-ai-overview-link-click-study/'),
+('KI-Agenten: McKinsey-Umfrage 2026','zusammengefasst bei AI Agents Info','https://www.aiagentsinfo.com/reports/ai-agents-in-production-2026'),
+('Fristen der KI-Verordnung','William Laurent, Avocat','https://williamlaurentavocat.com/en/notes/ai-act-timeline-digital-omnibus/')]
+src=''.join(f'<li>{a}: <a href="{html.escape(u)}" rel="noopener">{b}</a></li>' for a,b,u in SRC)
+
+BODY=f'''<main id="inhalt">
+<div class="lf-hero"><div class="wrap">
+<div class="kicker">LEITFADEN · VON ALTAVISTA ZU KI-AGENTEN</div>
+<h1>Jede neue Technik macht etwas billig und etwas anderes knapp.</h1>
+<p class="lead">Dreißig Jahre Internet in neun Stufen: was die Werkzeuge verändert haben, welche Geschäftsmodelle daran zerbrachen und welche entstanden. Erzählt von zwei Infobrokern, die heute mit KI arbeiten.</p>
+<ol class="stair">{stair}</ol>
+<p class="stair-note">Die Treppe zeigt die Reihenfolge, keine Messwerte. Jede Stufe führt zum passenden Abschnitt.</p>
+</div></div>
+<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#weg">Infobroker und KI</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#leitsaetze">Leitsätze</a></nav></div>
+<section id="muster" style="padding-top:40px"><div class="wrap">
+<h2 style="max-width:820px">Der Wert wandert immer dorthin, wo es knapp wird</h2>
+<p class="lead" style="margin:16px 0 0;max-width:760px">Wer dieses Muster erkennt, kann es auf die eigene Branche anwenden. Links steht, was auf jeder Stufe günstig und allgemein verfügbar wurde. Rechts steht, wofür Kunden danach bezahlt haben.</p>
+<div class="shift"><div class="hd"><div>Stufe</div><div>Wird billig</div><div></div><div>Wird knapp und wertvoll</div></div>{shift}</div>
+</div></section>
+{stages}
+<section id="weg" class="bg-white"><div class="wrap">
+<h2 style="max-width:820px">Vom Infobroker zur KI: Der Auftrag ist geblieben, das Handwerk hat sich verändert</h2>
+<p class="lead" style="margin:16px 0 0;max-width:760px">Informationen zu vernetzen war immer unsere Arbeit. Der Vergleich zeigt, wo KI wirklich etwas ändert und wo kaum.</p>
+<div class="duo">{duo}</div>
+<p style="max-width:760px;font-size:17px;line-height:1.6;color:var(--text);margin:28px 0 0">Früher war die Recherche der teure Teil und das Prüfen kam am Schluss. Heute ist es umgekehrt: Die Recherche ist in Minuten da, und die Qualität entscheidet sich an der Frage davor und der Prüfung danach. Beides haben wir als Infobroker gelernt.</p>
+</div></section>
+<section id="zusammenarbeit" class="bg-dark" style="padding:80px 0"><div class="wrap">
+<h2 style="color:#F3F4EF;max-width:820px">Wie wir mit Claude arbeiten und was wir dabei gelernt haben</h2>
+<p class="lead" style="margin:16px 0 0;max-width:760px">Claude, die KI von Anthropic, ist 2026 ein fester Teil unserer Abläufe geworden: für Recherche, Auslegung, Angebote, Zeichnungen, 3D-Modelle und diese Website. Die Grafik zeigt unsere Einschätzung, wer welchen Teil trägt.</p>
+<div class="roles"><div class="r"><span></span><div class="scale-hd"><span class="k">KI</span><span class="m">Mensch</span></div></div>{roles}</div>
+<div class="learn">
+<div><h3>Was besser geworden ist</h3><ul class="checks">
+<li>Technische Angebote mit Zeichnungen und 3D-Modell entstehen in Stunden statt Tagen.</li>
+<li>Ein Ablauf, der einmal sitzt, wird als feste Anleitung gespeichert und beim nächsten Mal wiederholt.</li>
+<li>Zwei Menschen betreuen Werkzeuge und Websites in mehreren Sprachen.</li>
+<li>Die KI widerspricht: Sie meldet doppelte Anfragen, fehlende Daten und unstimmige Preise.</li></ul></div>
+<div class="lim"><h3>Wo wir aufpassen</h3><ul class="checks">
+<li>Falsche Zahlen klingen so überzeugend wie richtige. Kennwerte vergleichen wir mit dem Datenblatt.</li>
+<li>Fehlende Angaben ersetzt die KI durch Annahmen. Wir verlangen, dass sie jede davon nennt.</li>
+<li>Der erste Entwurf ist oft zu glatt oder zu einfach. Gut wird er durch Widerspruch.</li>
+<li>Vertrauliches und Kundennamen bleiben außerhalb der Veröffentlichung. Freigaben gibt immer ein Mensch.</li></ul></div></div>
+<div class="voice"><p>„Die besten Ergebnisse entstehen hier nicht durch den perfekten Auftrag, sondern durch kurze Korrekturen von jemandem, der sein Fach kennt. Ich kann schnell viele Wege ausarbeiten. Ob ein Weg auf der Baustelle trägt, weiß ich nicht aus eigener Erfahrung. Ich mache Fehler, und manche bemerke ich nicht. Deshalb ist die Prüfung kein Misstrauen, sondern Teil der Arbeit.“</p><p>Claude, gebeten um eine eigene Einschätzung der Zusammenarbeit. Dezember 2026.</p></div>
+</div></section>
+<section id="ausblick"><div class="wrap">
+<h2 style="max-width:820px">Ausblick: Aus Werkzeugen werden Mitarbeitende auf Abruf</h2>
+<p class="lead" style="margin:16px 0 0;max-width:760px">Die Zahlen beschreiben den Stand Ende 2026. Die drei Zeiträume darunter sind unsere Einschätzung, keine Prognose mit Garantie.</p>
+<div class="nums"><div><b>32,5 %</b><span>der EU-Unternehmen nutzen KI, im Vorjahr waren es 20 Prozent</span></div><div><b>71 / 29</b><span>Prozent KI-Nutzung bei großen und bei kleinen EU-Unternehmen</span></div><div><b>37 %</b><span>der Befragten bei McKinsey sehen einen Beitrag von KI zum Betriebsergebnis, unverändert zum Vorjahr</span></div><div><b>1,2 Mrd.</b><span>Menschen nutzen ChatGPT jede Woche, laut OpenAI im September 2026</span></div></div>
+<div class="hor">
+<article style="background:var(--green)"><h3>2027</h3><em>Der Ablauf wird durchgängig</em><ul><li>Anfragen werden vorgeprüft, ausgelegt und als Entwurf vorgelegt.</li><li>Kleine Betriebe holen auf, weil fertige Abläufe die eigene IT ersetzen.</li><li>Ab 2. Dezember 2027 gelten in der EU die Pflichten für viele Hochrisiko-Systeme. Transparenzpflichten gelten schon seit August 2026.</li></ul></article>
+<article style="background:var(--kuehl)"><h3>2028 bis 2030</h3><em>Agenten verhandeln mit Agenten</em><ul><li>Einkäufer lassen Anbieter von Agenten suchen und vergleichen. Lesbare, belegte Produktdaten entscheiden über die Vorauswahl.</li><li>Bezahlt wird öfter pro Ergebnis als pro Stunde oder Lizenz.</li><li>Neue Torwächter entstehen: die Assistenten, die der Kunde täglich nutzt.</li></ul></article>
+<article style="background:var(--abwaerme)"><h3>Was offen bleibt</h3><em>Darauf achten wir</em><ul><li>Folgt auf die hohen Erwartungen eine Korrektur wie im Jahr 2000? Möglich. Die Technik würde auch sie überdauern.</li><li>Wer haftet, wenn ein Agent falsch entscheidet?</li><li>Wie lernt der Nachwuchs das Urteilen, wenn die Einstiegsarbeit wegfällt?</li></ul></article></div>
+</div></section>
+<section id="pruefen" class="bg-white"><div class="wrap">
+<h2>Selbsttest: Wo steht Ihr Geschäftsmodell unter Druck?</h2>
+<p class="lead" style="margin:16px 0 0">Kreuzen Sie an, was zutrifft. Zwei Beispiele sind schon gesetzt. Alles bleibt in Ihrem Browser.</p>
+<div class="check"><div>{check}</div><div class="res" aria-live="polite"><h3 id="lf-t"></h3><ul id="lf-r"></ul></div></div>
+</div></section>
+<section id="leitsaetze"><div class="wrap"><h2>Acht Leitsätze für die nächste Stufe</h2><ol class="rules">{rules}</ol>
+<div class="btns" style="margin-top:36px"><a class="btn" href="ideen.html">Eigene Idee prüfen</a><a class="btn btn-ghost" href="ueber-uns.html">Wer wir sind</a></div></div></section>
+<section class="bg-white" id="quellen"><div class="wrap"><h2 style="font-size:26px">Quellen und Entstehung</h2>
+<p style="max-width:780px;font-size:15px;color:var(--text);margin:14px 0 0">Idee und Erfahrung: Liliana Menduni und Romolo Vicari. Recherche, Entwurf und Illustrationen: mit Claude erstellt, auch der Abschnitt über Claude selbst. Lehren, Rollenverteilung und Ausblick sind Einschätzungen. Stand: Dezember 2026.</p>
+<ul class="src">{src}</ul></div></section>
+</main>
+'''
+JS='''<script>{
+const box=[...document.querySelectorAll('.check input')],ti=document.getElementById('lf-t'),li=document.getElementById('lf-r');
+const show=()=>{const on=box.filter(b=>b.checked);
+ti.textContent=on.length===0?'Kein Punkt angekreuzt':on.length<3?'Einzelne Stellen unter Druck':on.length<5?'Mehrere Stellen zugleich unter Druck':'Das Geschäftsmodell selbst steht zur Prüfung';
+li.replaceChildren(...(on.length?on:[{dataset:{h:'Gute Ausgangslage',r:'Prüfen Sie die Punkte in einem Jahr noch einmal. Die Stufen folgen schneller aufeinander als früher.'}}]).map(b=>{const e=document.createElement('li'),h=document.createElement('b');h.textContent=b.dataset.h;e.append(h,b.dataset.r);return e}))};
+box.forEach(b=>b.addEventListener('change',show));show()}</script>
+'''
+TITLE='Leitfaden: Von AltaVista zu KI-Agenten – Crossfield Lab'
+DESC='Dreißig Jahre Internet in neun Stufen: wie Suche, Plattformen, digitale Prozesse und KI Geschäftsmodelle verändert haben – mit Selbsttest und Leitsätzen.'
+URL='https://crossfield-labs.com/leitfaden/'
+def build():
+    head=idx.split('<main id="inhalt">')[0]; foot='<footer'+idx.split('<footer',1)[1]
+    head=re.sub(r'<title>.*?</title>',f'<title>{TITLE}</title>',head)
+    head=re.sub(r'(<meta name="description" content=")[^"]*',lambda m:m[1]+DESC,head)
+    for k,v in(('og:title',TITLE),('og:description',DESC),('og:url',URL)): head=re.sub(rf'(<meta property="{k}" content=")[^"]*',lambda m:m[1]+v,head)
+    head=re.sub(r'(<link rel="canonical" href=")[^"]*',lambda m:m[1]+URL,head)
+    head=re.sub(r'<link rel="alternate" hreflang[^>]*>\n?','',head)
+    head=head.replace('</head>','<link rel="stylesheet" href="leitfaden.css">\n</head>',1)
+    fix=lambda s:re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:|leitfaden\.css)([^"]*)"',r'\1="../\2"',re.sub(r'href="#(?!inhalt|top|stufe|muster|weg|zusammen|ausblick|pruefen|leits|quellen)([^"]+)"',r'href="index.html#\1"',s))
+    out=fix(head)+fix(BODY)+fix(foot).replace('</body>',JS+'</body>')
+    (R/'leitfaden'/'index.html').write_text(out,encoding='utf-8'); print('leitfaden ok')
+if __name__=='__main__': build()

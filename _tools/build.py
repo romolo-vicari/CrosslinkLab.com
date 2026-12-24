@@ -395,6 +395,7 @@ ueber=uh+'''<main id="inhalt">
 <li><b>2015</b><div><strong>Schallschutz für Anlagen</strong><p>Erste Projekte mit modularen Schallhauben für Wärmepumpen, Kälte- und Energieanlagen – heute in ganz Europa, in kleinerer Zahl auch in den USA und Australien; seit 2024 unter Silent Engineering.</p></div></li>
 <li class="now"><b>2026</b><div><strong>Crossfield Lab</strong><p>Dasselbe Prinzip mit heutigen Mitteln: KI-Agenten recherchieren, wir prüfen – und testen, wie weit sich das automatisieren lässt.</p></div></li>
 </ol>
+<p style="margin:28px 0 0"><a class="btn btn-ghost" href="leitfaden/">Leitfaden: Von AltaVista zu KI-Agenten</a></p>
 </div>
 </section>
 <section class="bg-white">
@@ -670,6 +671,10 @@ for _pg in sorted(glob.glob(S+'*.html')):
     open(_pg,'w',encoding='utf-8').write(_s)
 print('open graph ok')
 
+# ================= Leitfaden (/leitfaden, nur Deutsch) =================
+import runpy as _rp
+_rp.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'leitfaden.py'), run_name='__main__')
+
 # ================= Englische Fassung (/en) =================
 import runpy as _runpy
 _runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'translate.py'), run_name='__main__')
@@ -681,6 +686,7 @@ for _pg in sorted(glob.glob(S+'*.html')):
     _n=os.path.basename(_pg); _p='' if _n=='index.html' else _n
     _urls.append(SITE+_p); _urls.append(SITE+'en/'+_p)
 _urls.append(SITE+'projektradar/')  # nur Deutsch
+_urls.append(SITE+'leitfaden/')  # nur Deutsch
 _sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{_heute}</lastmod></url>\n' for u in _urls)+'</urlset>\n'
 open(S+'sitemap.xml','w',encoding='utf-8').write(_sm)
 open(S+'robots.txt','w',encoding='utf-8').write('User-agent: *\nAllow: /\n\nSitemap: '+SITE+'sitemap.xml\n')
