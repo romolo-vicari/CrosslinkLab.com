@@ -165,9 +165,14 @@ ST=[
 def shy(a):
     for x,y in(('Fachdatenbanken','Fach&shy;daten&shy;banken'),('Internetblase','Internet&shy;blase'),('Plattformen','Platt&shy;formen'),('Smartphone','Smart&shy;phone'),('Generative','Gene&shy;rative')): a=a.replace(x,y)
     return a
-stair=''.join(f'<li><a href="#stufe-{n}" style="--i:{n-1};--c:{CS[k]}"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">{ICON[n]}</svg><small>{re.sub("Ab ","",y).replace("Vor","vor")}</small><b>{shy(a)}</b></a></li>' for n,k,y,a,*_ in ST)
+WE={1:('Erste Welle','Information wird frei','Stufe 1 bis 3','Wissen war teuer und lag hinter Gebühren. Suchmaschinen machen den Zugang kostenlos. Wer vom Zugang lebte, braucht ein neues Geschäft.'),
+4:('Zweite Welle','Märkte und Prozesse werden digital','Stufe 4 bis 7','Nach der Internetblase wandern Handel, Kundenkontakt und Abläufe ins Netz. Es gewinnt, wer die Verbindung zum Kunden hält und seine Daten im Griff hat.'),
+8:('Dritte Welle','Arbeit wird automatisiert','Stufe 8 und 9','Jetzt übernimmt die Maschine auch das Formulieren, Rechnen und Ausführen. Damit trifft es zum ersten Mal die Kopfarbeit selbst.')}
+SP={1:'1/4',4:'4/8',8:'8/10'}
+band=lambda n:f'<div class="wave"><div class="wrap"><p>{WE[n][0]} · {WE[n][2]}</p><strong>{WE[n][1]}</strong><span>{WE[n][3]}</span></div></div>\n' if n in WE else ''
+stair=''.join((f'<li class="w" style="--sp:{SP[n]}"><small>{WE[n][0]}</small><b>{WE[n][1]}</b></li>' if n in WE else '')+f'<li><a href="#stufe-{n}" style="--i:{n-1};--c:{CS[k]}"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">{ICON[n]}</svg><small>{re.sub("Ab ","",y).replace("Vor","vor")}</small><b>{shy(a)}</b></a></li>' for n,k,y,a,*_ in ST)
 ARR='<svg viewBox="0 0 36 16" aria-label="danach wird knapp" role="img"><path d="M1 8h32M26 2l7 6-7 6" fill="none" stroke="#1F6B57" stroke-width="2.500"/></svg>'
-shift=''.join(f'<div><strong>{a}</strong><span>{ch}</span>{ARR}<b>{sc}</b></div>' for n,k,y,a,s,ch,sc,*_ in ST)
+shift=''.join((f'<div class="wv">{WE[n][0]}: {WE[n][1]}</div>' if n in WE else '')+f'<div><strong>{a}</strong><span>{ch}</span>{ARR}<b>{sc}</b></div>' for n,k,y,a,s,ch,sc,*_ in ST)
 CAP={4:'Jahresschlussstände 1995–2003, dazu Höchst- und Tiefststand.',6:'ITU über Our World in Data, gerundet.',8:'Eurostat. 2026 gilt eine neue Branchenabgrenzung.'}
 def stage(s):
     n,k,y,a,sub,ch,sc,txt,(gm,dr,sr),own=s
@@ -259,7 +264,7 @@ NACH=f'''<section class="stage" id="nachfolge" style="--c:{CS['a']}"><div class=
 <dl><div><dt>Für die Übergabe</dt><dd>Der Betrieb hängt weniger an einer Person. Das senkt das Risiko des Käufers und stützt den Preis.</dd></div><div><dt>Für die Übernahme</dt><dd>Mehr Bewerber kommen infrage. Gesucht wird jemand mit Urteilsvermögen, nicht mehr das Ebenbild des Gründers.</dd></div><div><dt>Was bleibt</dt><dd>Beziehungen, Ruf und Haftung lassen sich nicht codieren. Dafür braucht es eine gemeinsame Übergangszeit.</dd></div></dl>
 <div class="own"><strong>In dieser Reihenfolge</strong><p>Erst die zehn häufigsten Entscheidungen aufschreiben, mit Begründung. Dann die Ausnahmen. Dann jemanden damit arbeiten lassen, der nicht dabei war. Wo er nachfragen muss, fehlt noch etwas. Beginnen Sie Jahre vor der Übergabe.</p></div></div>
 </div></section>'''
-stages='\n'.join(stage(x)+(BOOL if x[0]==1 else SOCIAL+WAHR if x[0]==8 else '') for x in ST)+FLIP+HIST+KAP+DOM+NACH
+stages='\n'.join(band(x[0])+stage(x)+(BOOL if x[0]==1 else SOCIAL+WAHR if x[0]==8 else '') for x in ST)+FLIP+HIST+KAP+DOM+NACH
 KT=[('Projekte gewinnen','Rechercheagenten durchsuchen weltweit Projektmeldungen und Förderaufrufe. Der Konfigurator liefert Anfragen, die schon vorausgelegt sind.','Wen sprechen wir an, und passt das Projekt zu uns?'),
 ('Produkte entwickeln','Varianten durchspielen, Strömung simulieren, Bauteile als CAD-Modell ausarbeiten.','Welche Variante wird gebaut und erprobt?'),
 ('Planen und anbieten','Auslegung nach dem eigenen Regelwerk, Schallprognose, Zeichnungen, 3D-Modell und Angebotsentwurf.','Annahmen, Preis und Freigabe'),
@@ -359,6 +364,7 @@ BODY=f'''<main id="inhalt">
 <section id="muster" style="padding-top:40px"><div class="wrap">
 <h2 style="max-width:820px">Der Wert wandert immer dorthin, wo es knapp wird</h2>
 <p class="lead" style="margin:16px 0 0;max-width:760px">Wer dieses Muster erkennt, kann es auf die eigene Branche anwenden. Links steht, was auf jeder Stufe günstig und allgemein verfügbar wurde. Rechts steht, wofür Kunden danach bezahlt haben.</p>
+<p style="margin:14px 0 0;max-width:760px;font-size:17px;line-height:1.6;color:var(--text)">Die neun Stufen gehören zu drei großen Wellen. Zuerst wird Information frei, dann werden Märkte und Prozesse digital, jetzt wird die Arbeit selbst automatisiert. Jede Welle setzt auf der vorigen auf und rückt näher an den Kern des Unternehmens.</p>
 <div class="shift"><div class="hd"><div>Stufe</div><div>Wird billig</div><div></div><div>Wird knapp und wertvoll</div></div>{shift}</div>
 </div></section>
 {stages}
@@ -406,7 +412,8 @@ BODY=f'''<main id="inhalt">
 </div></section>
 <section id="pruefen" class="bg-white"><div class="wrap">
 <h2>Selbsttest: Wo steht Ihr Geschäftsmodell unter Druck?</h2>
-<p class="lead" style="margin:16px 0 0">Kreuzen Sie an, was zutrifft. Zwei Beispiele sind schon gesetzt. Alles bleibt in Ihrem Browser.</p>
+<p class="lead" style="margin:16px 0 0;max-width:760px">Dreißig Jahre lang hat jede Welle Geschäftsmodelle an einer bestimmten Stelle getroffen: beim Zugang zu Wissen, beim Kundenkontakt, bei den Abläufen, bei der Arbeitszeit. Prüfen Sie hier, an welchen dieser Stellen Ihr eigenes heute angreifbar ist.</p>
+<p style="margin:14px 0 0;color:var(--text)">Kreuzen Sie an, was zutrifft. Zwei Beispiele sind schon gesetzt. Alles bleibt in Ihrem Browser.</p>
 <div class="check"><div>{check}</div><div class="res" aria-live="polite"><h3 id="lf-t"></h3><ul id="lf-r"></ul></div></div>
 </div></section>
 <section id="leitsaetze"><div class="wrap"><h2>Neun Leitsätze für die nächste Stufe</h2><ol class="rules">{rules}</ol>
