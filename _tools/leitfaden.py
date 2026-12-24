@@ -162,11 +162,11 @@ FLIP=f'''<section class="stage" id="forcotech" style="--c:{CS['c']}"><div class=
 stages='\n'.join(stage(x)+(SOCIAL if x[0]==8 else '') for x in ST)+FLIP
 DUO=[('Frage klären','Gespräch mit dem Auftraggeber: Was soll entschieden werden?','Dasselbe Gespräch. Es ist der Schritt, der sich am wenigsten verändert hat.'),
 ('Quellen finden','Wenige kostenpflichtige Datenbanken, Bibliotheken, Telefon','Agenten durchsuchen weltweit offene Quellen, viele gleichzeitig'),
-('Prüfen','Zweite Quelle, Rückruf, Erfahrung','Zweite Quelle, Gegenrechnung, Erfahrung. Dazu die Frage, ob die KI richtig gelesen hat'),
+('Prüfen','Zweite Quelle, Rückruf, Erfahrung','Abgleich mit dem eigenen Regelwerk, zweite Quelle, Gegenrechnung. Dazu die Frage, ob die KI richtig gelesen hat'),
 ('Verbinden','Im Kopf und auf Papier','KI schlägt Verbindungen vor, wir verwerfen oder vertiefen'),
 ('Liefern','Ein Bericht','Bericht, Berechnung, Zeichnung, 3D-Modell oder gleich ein Werkzeug')]
 duo='<div class="hd">Schritt</div><div class="hd">Infobroker, 1990er</div><div class="hd now">Mit KI, 2026</div>'+''.join(f'<div class="st">{a}</div><div>{b}</div><div class="now">{d}</div>' for a,b,d in DUO)
-RO=[('Quellen suchen und zusammenfassen',4),('Entwürfe für Texte, Mails, Angebote',4),('Programmieren, Webseiten, 3D-Modelle',4),('Berechnen und Zeichnen nach festen Regeln',3),('Technische Bewertung und Plausibilität',1),('Ziele, Preise, Verhandlung, Beziehung',0),('Freigabe und Verantwortung',0)]
+RO=[('Quellen suchen und zusammenfassen',4),('Entwürfe für Texte, Mails, Angebote',4),('Programmieren, Webseiten, 3D-Modelle',4),('Berechnen und Zeichnen nach festen Regeln',3),('Technische Bewertung und Plausibilität',3),('Ziele, Preise, Verhandlung, Beziehung',0),('Freigabe und Verantwortung',0)]
 roles=''.join(f'<div class="r"><span>{a}</span><div class="scale" role="img" aria-label="KI {n} von 5, Mensch {5-n} von 5">'+''.join(f'<i class="{"k" if i<n else "m"}"></i>' for i in range(5))+'</div></div>' for a,n in RO)
 CH=[('Unsere Kunden zahlen vor allem für Informationen, die wir beschaffen.','Zugang ist kein Produkt mehr','Verkaufen Sie die Bewertung: Was bedeutet die Information für genau diesen Kunden?',1),
 ('Neue Kunden finden uns fast nur über Suchmaschinen.','Der Klick ist nicht mehr sicher','Bauen Sie direkte Wege auf: eigene Werkzeuge, Verteiler, Partner. Belegen Sie Aussagen so, dass auch KI-Systeme Sie als Quelle nennen.',0),
@@ -235,6 +235,7 @@ BODY=f'''<main id="inhalt">
 <section id="zusammenarbeit" class="bg-dark" style="padding:80px 0"><div class="wrap">
 <h2 style="color:#F3F4EF;max-width:820px">Wie wir mit Claude arbeiten und was wir dabei gelernt haben</h2>
 <p class="lead" style="margin:16px 0 0;max-width:760px">Claude, die KI von Anthropic, ist 2026 ein fester Teil unserer Abläufe geworden: für Recherche, Auslegung, Angebote, Zeichnungen, 3D-Modelle und diese Website. Die Grafik zeigt unsere Einschätzung, wer welchen Teil trägt.</p>
+<p style="margin:16px 0 0;max-width:760px;font-size:17px;line-height:1.6">Bei der technischen Bewertung trägt die KI mehr als üblich. Der Grund ist unser Regelwerk: zehn Jahre Projekterfahrung, Normen und Vorschriften, so hinterlegt, dass die KI jede Auslegung daran prüfen kann. Ohne diese Grundlage läge der Anteil deutlich niedriger.</p>
 <div class="roles"><div class="r"><span></span><div class="scale-hd"><span class="k">KI</span><span class="m">Mensch</span></div></div>{roles}</div>
 <div class="learn">
 <div><h3>Was besser geworden ist</h3><ul class="checks">
