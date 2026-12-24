@@ -87,6 +87,9 @@ def post(x,y,odd=False):
     return r(x,y,136,84,'#33473F')+c(x+18,y+18,8,'#7E8E86')+r(x+32,y+14,60,7,'#7E8E86')+r(x+12,y+36,112,7,'#7E8E86')+r(x+12,y+50,112,7,'#7E8E86')+r(x+12,y+64,70,7,'#7E8E86')
 F['s']=svg(''.join(post(24+(i%3)*148,22+(i//3)*96,i==4) for i in range(9))+t(24,330,'Was auffällt, hat jemand selbst erlebt',W,16),
   'Neun Beiträge in einem Netzwerk: acht sehen gleich aus, einer in der Mitte erzählt eine eigene Beobachtung')
+QS=[('holz* OR energie*',7),('holz* AND energie*',3),('… NOT möbel*',2),('… NEAR/3 …',1)]
+F['b']=svg(t(24,34,'Vier Abfragen, ein Ziel',M,17,w=700)+''.join(t(24,72+i*66,q,W,17,mono=True)+r(24,82+i*66,n*50,26,P if i<3 else M)+t(34+n*50,102+i*66,f'{n} Treffer',W,16,w=600) for i,(q,n) in enumerate(QS))+t(24,328,'Beispiel mit acht Titeln',T,14),
+  'Vier Abfragen mit abnehmender Trefferzahl: sieben, drei, zwei, ein Treffer')
 OLD=['Anfrage','Rückfragen','Auslegung','Preis','Entscheidung'];NEW=['Auslegung','Preis','Entscheidung','Anfrage','Fertigung']
 F['f']=svg(t(24,32,'Üblich',G,17,w=700)+t(262,32,'Mit Konfigurator',M,17,w=700)+
   ''.join(r(24,48+i*50,194,40,'#33473F')+t(40,74+i*50,f'{i+1}  {a}',W,16,w=600) for i,a in enumerate(OLD))+
@@ -101,7 +104,7 @@ ST=[
  ['Der Infobroker verkauft Zeit, Zugang und Können: die Frage klären, Quellen finden, prüfen, für die Entscheidung aufbereiten.','Unternehmen ohne eigene Recherche. Sie entscheiden mit dem, was gerade auf dem Tisch liegt.','Wissensvorsprung durch Zugang. Er hält, solange der Zugang teuer bleibt.'],
  ('Unser Anfang','In den 1990er-Jahren arbeiten wir gemeinsam als Infobroker. Wir recherchieren für Auftraggeber, prüfen und bereiten auf. Der Kern dieser Arbeit begleitet uns durch alle weiteren Stufen.')),
 (2,'k','1995','AltaVista','Das Web wird durchsuchbar','Finden','Auswahl aus zu vielen Treffern',
- 'Am 15. Dezember 1995 startet AltaVista mit rund 16 Millionen Seiten im Volltext. Gebaut hat es der Computerhersteller Digital Equipment, um seine Server vorzuführen. Schon 1996 liefert AltaVista die Suchergebnisse für Yahoo.',
+ 'Am 15. Dezember 1995 startet AltaVista mit rund 16 Millionen Seiten im Volltext. Gebaut hat es der Computerhersteller Digital Equipment, um seine Server vorzuführen. Boolesche Abfragen, bisher Sache der Profis, stehen damit allen offen. Schon 1996 liefert AltaVista die Suchergebnisse für Yahoo.',
  ['Noch keines. Die Suche ist Werbung für Hardware, später soll ein Portal mit Nachrichten und Einkauf das Geld bringen.','Anbieter, die nur den Zugang zu Informationen verkaufen. Selbst der Datenbank-Pionier Dialog muss die Abrechnung nach Zeit aufgeben.','Ein Vorsprung in der Technik genügt nicht. AltaVista wechselt mehrfach den Besitzer, wird 2003 für 140 Millionen Dollar verkauft und 2013 abgeschaltet.'],None),
 (3,'g','1998','Google','Aus Relevanz wird ein Geschäft','Sortieren','Aufmerksamkeit und Sichtbarkeit',
  'Google wertet Links als Empfehlungen und sortiert damit besser. Im Jahr 2000 nutzen noch 17,7 Prozent der Internetnutzer AltaVista und nur 7 Prozent Google. Im Oktober desselben Jahres startet AdWords mit etwa 350 Werbekunden, buchbar in Selbstbedienung.',
@@ -144,6 +147,21 @@ def stage(s):
 <div><p class="yr">{y} · {a}</p><h2>{sub}</h2><p>{txt}</p>
 <dl><div><dt>Geschäftsmodell</dt><dd>{gm}</dd></div><div><dt>Unter Druck</dt><dd>{dr}</dd></div><div><dt>Lehre für die Strategie</dt><dd>{sr}</dd></div></dl>{o}</div>
 </div></section>'''
+TITEL=['Holzpellets: Energie für kleine Heizwerke','Energiepreise in Europa steigen','Möbel aus Holz: Exporte wachsen','Holzhandel meldet Rekordjahr','Möbelwerk heizt mit Holz und spart Energie','Energie aus Wind und Wasser','Holzmarkt: Förster warnen vor knapper Ware, Energiekonzerne kaufen zu','Stahlpreise unter Druck']
+OPS=[('AND','Beide Begriffe müssen vorkommen. Macht die Liste kürzer.'),('OR','Einer genügt. Fängt Synonyme und andere Sprachen ein.'),('NOT','Schließt ein Thema aus. Wirkungsvoll, aber gefährlich: Gutes kann mit verschwinden.'),('NEAR, ADJ','Die Begriffe stehen nah beieinander. Das trennt Zusammenhang von Zufall.'),('* oder ?','Wortstamm mit offenem Ende: holz* findet auch Holzpellets und Holzmarkt.')]
+DBS=[('Dialog und Knight-Ridder','Der Pionier aus den USA. Der Zeitungskonzern Knight-Ridder kauft Dialog 1988 für 353 Millionen Dollar. Damals sind es über 320 Datenbanken.'),('Data-Star','Der europäische Host mit Sitz in Bern. Er kommt 1993 ebenfalls zu Knight-Ridder.'),('M.A.I.D.','Wirtschafts- und Marktinformationen aus London. Der kleine Anbieter übernimmt 1997 den großen.'),('Reuters Business Briefing','Nachrichten- und Pressearchiv für Unternehmen ab 1994. Geht 1999 mit dem Angebot von Dow Jones in Factiva auf.')]
+BOOL=f'''<section class="stage" id="abfragen" style="--c:{CS['s']}"><div class="wrap">
+<p class="yr">Das Handwerk · Boolesche Suche</p><h2>Wer gut fragte, brauchte nur eine Handvoll Treffer</h2>
+<p style="max-width:760px">Professionelle Datenbanken sortierten in der Regel nicht nach Relevanz. Sie lieferten genau das, was die Abfrage verlangte, und oft kostete jede Minute. Die Recherche begann deshalb auf Papier: Begriffe, Synonyme, Ausschlüsse. Erst dann wurde gewählt.</p>
+<div class="bo"><div class="bq"><p class="bh">Probieren Sie es aus</p><div class="bb" role="group" aria-label="Abfrage wählen"><button type="button" id="bo-0">Breit: OR</button><button type="button" id="bo-1" aria-pressed="true">Enger: AND</button><button type="button" id="bo-2">Ausschließen: NOT</button><button type="button" id="bo-3">Nähe: NEAR</button></div>
+<p class="bl" id="bo-q" aria-live="polite">holz* AND energie*</p><ul id="bo-l">{''.join(f'<li>{x}</li>' for x in TITEL)}</ul><p class="bn">Erfundene Beispieltitel. Hell = Treffer.</p></div>
+<dl class="bd">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in OPS)}</dl></div>
+<h3 class="bt">Die Häuser, in denen das Wissen lag</h3>
+<div class="db">{''.join(f'<div><strong>{a}</strong><p>{b}</p></div>' for a,b in DBS)}</div>
+<div class="fi"><div><h3>Der Kleine schluckt den Großen, zwei Jahre zu spät</h3><p>M.A.I.D. zahlt 1997 für die Datenbanksparte von Knight-Ridder 420 Millionen Dollar und nennt sich danach Dialog Corporation. Da ist AltaVista schon zwei Jahre kostenlos im Netz. Ende 1998 stehen 154 Millionen Pfund Schulden in den Büchern.</p></div>
+<div class="ub" role="img" aria-label="Umsatz 1996: M.A.I.D. 34,6 Millionen Dollar, Knight-Ridder Information 289,8 Millionen Dollar"><p>Umsatz 1996 in Millionen Dollar</p><div><span>M.A.I.D.</span><i style="width:12%"></i><b>34,6</b></div><div><span>Knight-Ridder Information</span><i style="width:100%;background:var(--schall)"></i><b>289,8</b></div></div></div>
+<div class="own"><strong>Was davon in der Arbeit mit KI weiterlebt</strong><p>Ein guter Auftrag an die KI folgt derselben Logik: Begriffe klären, eingrenzen, ausschließen, Quellen verlangen. Ein Unterschied bleibt. Dieselbe boolesche Abfrage liefert im selben Datenbestand immer dieselben Treffer und lässt sich nachprüfen. Eine KI kann auf dieselbe Frage zweimal verschieden antworten. Deshalb verlangen wir Quellen und prüfen sie.</p></div>
+</div></section>'''
 SOCIAL=f'''<section class="stage" id="einheitsbrei" style="--c:{CS['a']}"><div class="wrap in">
 <figure class="fig">{F['s']}</figure>
 <div><p class="yr">Nebenwirkung · Social Media</p><h2>Mehr Beiträge, weniger zu sagen</h2>
@@ -159,9 +177,9 @@ FLIP=f'''<section class="stage" id="forcotech" style="--c:{CS['c']}"><div class=
 <dl><div><dt>Wissen zuerst</dt><dd>Planer legen ihre Schallhaube ohne Anmeldung selbst vorab aus: Akustik, Luftführung, Druckverlust. Ausschreibungstext und BIM-Modell nehmen sie gleich mit.</dd></div><div><dt>Preis offen</dt><dd>Für Standardhauben steht der Listenpreis im Konfigurator. Sonderfälle bearbeiten Menschen.</dd></div><div><dt>Rollen getrennt</dt><dd>Silent Engineering plant von der Anlage bis zum Haubendesign. ABSORA bringt die Akustik, das eigene Material HSA3, Produktion und Montage ein.</dd></div><div><dt>Ende mitgedacht</dt><dd>Der modulare Aufbau erlaubt den modularen Rückbau, etwa bei Systemwechsel oder Mietanlagen, bis zur sortenreinen Trennung.</dd></div></dl>
 <div class="own"><strong>Was sich dadurch verschiebt</strong><p>Wer anfragt, hat schon geplant. Das Gespräch beginnt beim konkreten Projekt. Was früher als Betriebsgeheimnis galt, ist heute der Weg zum Kunden. Knapp und wertvoll bleiben Material, Fertigung und das Urteil im Sonderfall.</p></div></div>
 </div></section>'''
-stages='\n'.join(stage(x)+(SOCIAL if x[0]==8 else '') for x in ST)+FLIP
+stages='\n'.join(stage(x)+(BOOL if x[0]==1 else SOCIAL if x[0]==8 else '') for x in ST)+FLIP
 DUO=[('Frage klären','Gespräch mit dem Auftraggeber: Was soll entschieden werden?','Dasselbe Gespräch. Es ist der Schritt, der sich am wenigsten verändert hat.'),
-('Quellen finden','Wenige kostenpflichtige Datenbanken, Bibliotheken, Telefon','Agenten durchsuchen weltweit offene Quellen, viele gleichzeitig'),
+('Quellen finden','Boolesche Abfragen in kostenpflichtigen Datenbanken, dazu Bibliotheken und Telefon','Agenten durchsuchen weltweit offene Quellen, viele gleichzeitig'),
 ('Prüfen','Zweite Quelle, Rückruf, Erfahrung','Abgleich mit dem eigenen Regelwerk, zweite Quelle, Gegenrechnung. Dazu die Frage, ob die KI richtig gelesen hat'),
 ('Verbinden','Im Kopf und auf Papier','KI schlägt Verbindungen vor, wir verwerfen oder vertiefen'),
 ('Liefern','Ein Bericht','Bericht, Berechnung, Zeichnung, 3D-Modell oder gleich ein Werkzeug')]
@@ -186,6 +204,12 @@ RU=[('Fragen Sie, was billig wird','Alles, was eine neue Technik fast kostenlos 
 rules=''.join(f'<li><strong>{a}</strong><p>{b}</p></li>' for a,b in RU)
 SRC=[('AltaVista: Start und Größe des Index','Tom’s Hardware','https://tomshardware.com/tech-industry/big-tech/search-pioneer-altavistas-star-shone-bright-with-a-clean-and-minimal-ui-30-years-ago-engine-lost-momentum-after-multiple-ownership-changes-and-the-embrace-of-the-web-portal-trend'),
 ('AltaVista: Yahoo, Nutzeranteile 2000, Verkauf, Ende','Wikipedia','https://en.wikipedia.org/wiki/AltaVista'),
+('Knight-Ridder kauft Dialog, 1988','Tech Monitor','https://www.techmonitor.ai/?p=208627'),
+('Knight-Ridder kauft Data-Star, 1993','Information Today','https://searchworks.jioinstitute.edu.in/articles/edb__18987239'),
+('M.A.I.D. übernimmt Knight-Ridder Information, Umsätze 1996','Tech Monitor','https://techmonitor.ai/?p=189265'),
+('Abschluss der Übernahme, November 1997','Knight-Ridder, Form 8-K','https://www.sec.gov/Archives/edgar/data/0000205520/000101905697000338/0001019056-97-000338.txt'),
+('Reuters Business Briefing, 1994','JRank','https://companies.jrank.org/pages/3541/Reuters-Group-Plc.html'),
+('Factiva, 1999','Wikipedia','https://de.wikipedia.org/wiki/Factiva'),
 ('Dialog und das Ende der Abrechnung nach Zeit','The Register, 1999','https://www.theregister.com/on-prem/1999/10/12/oldest-online-info-service-goes-portal/914614'),
 ('AdWords: Start mit 350 Werbekunden','Search Engine Land','https://searchengineland.com/google-adwords-turns-15-a-look-back-at-the-origins-of-a-60-billion-business-234579'),
 ('Nasdaq: Anstieg 1999 und Hoch 2000','Goldman Sachs','https://www.goldmansachs.com/our-firm/history/moments/2000-dot-com-bubble'),
@@ -219,7 +243,7 @@ BODY=f'''<main id="inhalt">
 <ol class="stair">{stair}</ol>
 <p class="stair-note">Die Treppe zeigt die Reihenfolge, keine Messwerte. Jede Stufe führt zum passenden Abschnitt.</p>
 </div></div>
-<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#einheitsbrei">Social Media</a><a href="#forcotech">ForCoTech</a><a href="#weg">Infobroker und KI</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#leitsaetze">Leitsätze</a></nav></div>
+<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#abfragen">Boolesche Suche</a><a href="#einheitsbrei">Social Media</a><a href="#forcotech">ForCoTech</a><a href="#weg">Infobroker und KI</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#leitsaetze">Leitsätze</a></nav></div>
 <section id="muster" style="padding-top:40px"><div class="wrap">
 <h2 style="max-width:820px">Der Wert wandert immer dorthin, wo es knapp wird</h2>
 <p class="lead" style="margin:16px 0 0;max-width:760px">Wer dieses Muster erkennt, kann es auf die eigene Branche anwenden. Links steht, was auf jeder Stufe günstig und allgemein verfügbar wurde. Rechts steht, wofür Kunden danach bezahlt haben.</p>
@@ -276,6 +300,11 @@ const box=[...document.querySelectorAll('.check input')],ti=document.getElementB
 const show=()=>{const on=box.filter(b=>b.checked);
 ti.textContent=on.length===0?'Kein Punkt angekreuzt':on.length<3?'Einzelne Stellen unter Druck':on.length<5?'Mehrere Stellen zugleich unter Druck':'Das Geschäftsmodell selbst steht zur Prüfung';
 li.replaceChildren(...(on.length?on:[{dataset:{h:'Gute Ausgangslage',r:'Prüfen Sie die Punkte in einem Jahr noch einmal. Die Stufen folgen schneller aufeinander als früher.'}}]).map(b=>{const e=document.createElement('li'),h=document.createElement('b');h.textContent=b.dataset.h;e.append(h,b.dataset.r);return e}))};
+const bq=['holz* OR energie*','holz* AND energie*','(holz* AND energie*) NOT möbel*','(holz* NEAR/3 energie*) NOT möbel*'],bl=[...document.querySelectorAll('#bo-l li')],bb=bq.map((_,i)=>document.getElementById('bo-'+i));
+const run=k=>{let n=0;bl.forEach(e=>{const w=e.textContent.toLowerCase().match(/[a-zäöüß]+/g),at=p=>w.flatMap((x,i)=>x.startsWith(p)?[i]:[]),h=at('holz'),g=at('energie'),m=at('möbel').length,
+ok=k===0?h.length||g.length:k===3?!m&&h.some(a=>g.some(b=>Math.abs(a-b)<=3)):h.length&&g.length&&!(k===2&&m);e.className=ok?'on':'';if(ok)n++});
+bb.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));document.getElementById('bo-q').textContent=bq[k]+'  →  '+n+' Treffer'};
+bb.forEach((b,i)=>b.addEventListener('click',()=>run(i)));run(1);
 box.forEach(b=>b.addEventListener('change',show));show()}</script>
 '''
 TITLE='Leitfaden: Von AltaVista zu KI-Agenten – Crossfield Lab'
@@ -290,7 +319,7 @@ def build():
     head=head.replace('</title>','</title>\n<meta name="author" content="Liliana Menduni, Romolo Vicari">',1)
     head=re.sub(r'<link rel="alternate" hreflang[^>]*>\n?','',head)
     head=head.replace('</head>','<link rel="stylesheet" href="leitfaden.css">\n</head>',1)
-    fix=lambda s:re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:|leitfaden\.css)([^"]*)"',r'\1="../\2"',re.sub(r'href="#(?!inhalt|top|einheits|forcotech|stufe|muster|weg|zusammen|ausblick|pruefen|leits|quellen)([^"]+)"',r'href="index.html#\1"',s))
+    fix=lambda s:re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:|leitfaden\.css)([^"]*)"',r'\1="../\2"',re.sub(r'href="#(?!inhalt|top|abfragen|einheits|forcotech|stufe|muster|weg|zusammen|ausblick|pruefen|leits|quellen)([^"]+)"',r'href="index.html#\1"',s))
     out=fix(head)+fix(BODY)+fix(foot).replace('</body>',JS+'</body>')
     (R/'leitfaden'/'index.html').write_text(out,encoding='utf-8'); print('leitfaden ok')
 if __name__=='__main__': build()

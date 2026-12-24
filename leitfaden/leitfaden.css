@@ -96,3 +96,14 @@
 .pulse{animation:pl 2.6s ease-in-out infinite}@keyframes pl{50%{opacity:.25}}
 .flow{stroke-dasharray:6 8;animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-28}}
 @media(prefers-reduced-motion:reduce){.pulse,.flow{animation:none}}
+/* Boolesche Suche */
+.bo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 48px;margin-top:28px;align-items:start}
+.bq{background:var(--ink);color:#DDE3DE;padding:24px}.stage .bq p{color:#DDE3DE}.stage .bq .bh{font-weight:600;color:var(--mint)}
+.bb{display:flex;flex-wrap:wrap;gap:8px}.bb button{min-height:44px;padding:0 14px;font:600 15px var(--sans);color:#F3F4EF;background:transparent;border:1px solid #3B6458;cursor:pointer}.bb button[aria-pressed=true]{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.stage .bq .bl{font-family:var(--mono);font-size:16px;color:var(--mint);margin:18px 0 10px;min-height:3.2em}
+.bq ul{list-style:none;margin:0;padding:0}.bq li{padding:9px 12px;font-size:15px;line-height:1.35;border-bottom:1px solid #22332D;color:#8E9A94}.bq li.on{background:#F3F4EF;color:var(--ink);font-weight:600}
+.stage .bq .bn{font-size:13px;color:#A8B2AC;margin:14px 0 0}.stage .bd{margin:0}.stage .bd>div{grid-template-columns:110px minmax(0,1fr)}.bd dt{font-family:var(--mono);color:var(--schall)}
+.bt{font-size:24px;margin:48px 0 18px}.db{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:2px solid var(--schall);padding-top:18px}.db strong{font-size:18px;line-height:1.25;display:block;margin-bottom:6px}.stage .db p{font-size:15px;line-height:1.5}
+.fi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center;margin-top:32px}.fi h3{font-size:24px;margin-bottom:10px}
+.ub>div{display:grid;grid-template-columns:120px minmax(0,1fr) 60px;gap:12px;align-items:center;margin-top:10px;font-size:15px;line-height:1.25}.ub i{height:34px;background:var(--co2)}.stage .ub p{font-size:14px;color:var(--muted);margin:0}
+@media(max-width:900px){.db{grid-template-columns:repeat(2,minmax(0,1fr))}.bo,.fi{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.db{grid-template-columns:1fr;gap:10px}.stage .bd>div{grid-template-columns:1fr}}
