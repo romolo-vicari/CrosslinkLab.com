@@ -82,6 +82,17 @@ F[9]=svg(person(56,150,O,1.3)+t(56,206,'Auftrag',W,16,'middle',600)+l(90,146,136
   p('M372 254V284H227V256',O,3,k='flow')+t(300,304,'zurück mit Korrektur',O,15,'middle')+t(24,328,'',W),
   'Ein Mensch gibt einen Auftrag, KI-Agenten recherchieren, rechnen und zeichnen, ein Mensch prüft und gibt frei oder schickt zurück')
 
+def post(x,y,odd=False):
+    if odd: return r(x,y,136,84,M)+t(x+12,y+30,'Letzte Woche','#0E1A17',14.5,w=700)+t(x+12,y+50,'auf dem Dach','#0E1A17',14.5,w=700)+t(x+12,y+70,'gemessen: …','#0E1A17',14.5,w=700)
+    return r(x,y,136,84,'#33473F')+c(x+18,y+18,8,'#7E8E86')+r(x+32,y+14,60,7,'#7E8E86')+r(x+12,y+36,112,7,'#7E8E86')+r(x+12,y+50,112,7,'#7E8E86')+r(x+12,y+64,70,7,'#7E8E86')
+F['s']=svg(''.join(post(24+(i%3)*148,22+(i//3)*96,i==4) for i in range(9))+t(24,330,'Was auffällt, hat jemand selbst erlebt',W,16),
+  'Neun Beiträge in einem Netzwerk: acht sehen gleich aus, einer in der Mitte erzählt eine eigene Beobachtung')
+OLD=['Anfrage','Rückfragen','Auslegung','Preis','Entscheidung'];NEW=['Auslegung','Preis','Entscheidung','Anfrage','Fertigung']
+F['f']=svg(t(24,32,'Üblich',G,17,w=700)+t(262,32,'Mit Konfigurator',M,17,w=700)+
+  ''.join(r(24,48+i*50,194,40,'#33473F')+t(40,74+i*50,f'{i+1}  {a}',W,16,w=600) for i,a in enumerate(OLD))+
+  ''.join(r(262,48+i*50,194,40,M if a in('Auslegung','Preis') else O if a=='Anfrage' else '#1F6B57')+t(278,74+i*50,f'{i+1}  {a}','#0E1A17' if a in('Auslegung','Preis','Anfrage') else W,16,w=700) for i,a in enumerate(NEW))+
+  p('M218 168C240 168 240 68 260 68',M,3,k='flow')+p('M218 68C244 68 236 218 260 218',O,3,k='flow')+t(24,328,'Die Leistung kommt vor dem ersten Kontakt',W,16),
+  'Links der übliche Ablauf: Anfrage, Rückfragen, Auslegung, Preis, Entscheidung. Rechts mit Konfigurator: Auslegung, Preis, Entscheidung, Anfrage, Fertigung')
 ICON={1:'<path d="M4 6h22v15H4zM10 26h10M8 11h9M8 15h5"/>',2:'<circle cx="13" cy="13" r="8"/><path d="M19 19l8 8"/>',3:'<circle cx="15" cy="15" r="5"/><path d="M4 5l7 7M26 5l-7 7M4 26l7-7M26 26l-7-7"/>',4:'<path d="M3 24l7-6 6-13 5 17 6 3"/>',5:'<circle cx="15" cy="15" r="5"/><path d="M3 8h5v5M3 22h5v-5M27 8h-5v5M27 22h-5v-5"/>',6:'<path d="M8 22a6 6 0 0 1 0-12 8 8 0 0 1 15 1 5.500 5.500 0 0 1 0 11z"/>',7:'<path d="M3 15h24"/><circle cx="6" cy="15" r="3"/><circle cx="15" cy="15" r="3"/><circle cx="24" cy="15" r="3"/>',8:'<path d="M4 5h22v15H14l-6 6v-6H4zM9 11h12M9 15h7"/>',9:'<path d="M6 6h7v7H6zM17 6h7v7h-7zM6 17h7v7H6zM16 21l3 3 6-7"/>'}
 
 ST=[
@@ -130,7 +141,22 @@ def stage(s):
 <div><p class="yr">{y} · {a}</p><h2>{sub}</h2><p>{txt}</p>
 <dl><div><dt>Geschäftsmodell</dt><dd>{gm}</dd></div><div><dt>Unter Druck</dt><dd>{dr}</dd></div><div><dt>Lehre für die Strategie</dt><dd>{sr}</dd></div></dl>{o}</div>
 </div></section>'''
-stages='\n'.join(map(stage,ST))
+SOCIAL=f'''<section class="stage" id="einheitsbrei" style="--c:{CS['a']}"><div class="wrap in">
+<figure class="fig">{F['s']}</figure>
+<div><p class="yr">Nebenwirkung · Social Media</p><h2>Mehr Beiträge, weniger zu sagen</h2>
+<p>Wenn Formulieren nichts mehr kostet, füllt sich der Feed. Der Prüfdienst Originality.ai stufte im Juli 2026 vier von fünf längeren LinkedIn-Beiträgen als wahrscheinlich KI-gestützt ein. Dazu zählt auch Text, den ein Mensch geschrieben und eine KI geglättet hat. Der Anbieter Pangram kommt mit strengerem Maßstab auf gut 40 Prozent vollständig von KI verfasste Beiträge.</p>
+<p>Das Ergebnis ähnelt sich. In einem Experiment mit Kurzgeschichten bewerteten Leser die Texte mit KI-Ideen einzeln als kreativer. Untereinander waren sie sich aber ähnlicher als die Texte ohne KI. Jeder für sich gewinnt, alle zusammen werden eintöniger.</p>
+<dl><div><dt>Geschäftsmodell</dt><dd>Reichweite durch Menge. Das lohnt sich immer weniger: KI-Beiträge erhielten in einer Auswertung von Originality.ai im Schnitt 45 Prozent weniger Reaktionen.</dd></div><div><dt>Unter Druck</dt><dd>Allgemeine Tipps, Motivationssprüche und Agenturtexte, die zu jeder Firma passen.</dd></div><div><dt>Lehre für die Strategie</dt><dd>Seltener schreiben und nur, was andere nicht wissen können: eine Messung, ein Fehler, eine Entscheidung mit Begründung. KI darf beim Formulieren helfen, der Stoff muss aus der eigenen Arbeit kommen.</dd></div></dl>
+<div class="own"><strong>Und dieser Leitfaden?</strong><p>Auch er ist mit KI entstanden. Unser Maßstab: eigene Erfahrung, belegte Zahlen und zwei Namen, die dafür einstehen.</p></div></div>
+</div></section>'''
+FLIP=f'''<section class="stage" id="forcotech" style="--c:{CS['c']}"><div class="wrap in">
+<figure class="fig">{F['f']}</figure>
+<div><p class="yr">Praxisbeispiel · ForCoTech und ABSORA</p><h2>Wie man ein Geschäftsmodell auf den Kopf stellt</h2>
+<p>Im Schallschutz für technische Anlagen kommt üblicherweise zuerst die Anfrage, dann Rückfragen, Auslegung und Preis. Das Fachwissen bleibt beim Anbieter, bis ein Auftrag in Sicht ist. ForCoTech dreht diese Reihenfolge zusammen mit ABSORA um.</p>
+<dl><div><dt>Wissen zuerst</dt><dd>Planer legen ihre Schallhaube ohne Anmeldung selbst vorab aus: Akustik, Luftführung, Druckverlust. Ausschreibungstext und BIM-Modell nehmen sie gleich mit.</dd></div><div><dt>Preis offen</dt><dd>Für Standardhauben steht der Listenpreis im Konfigurator. Sonderfälle bearbeiten Menschen.</dd></div><div><dt>Rollen getrennt</dt><dd>Silent Engineering plant von der Anlage bis zum Haubendesign. ABSORA bringt die Akustik, das eigene Material HSA3, Produktion und Montage ein.</dd></div><div><dt>Ende mitgedacht</dt><dd>Der modulare Aufbau erlaubt den modularen Rückbau, etwa bei Systemwechsel oder Mietanlagen, bis zur sortenreinen Trennung.</dd></div></dl>
+<div class="own"><strong>Was sich dadurch verschiebt</strong><p>Wer anfragt, hat schon geplant. Das Gespräch beginnt beim konkreten Projekt. Was früher als Betriebsgeheimnis galt, ist heute der Weg zum Kunden. Knapp und wertvoll bleiben Material, Fertigung und das Urteil im Sonderfall.</p></div></div>
+</div></section>'''
+stages='\n'.join(stage(x)+(SOCIAL if x[0]==8 else '') for x in ST)+FLIP
 DUO=[('Frage klären','Gespräch mit dem Auftraggeber: Was soll entschieden werden?','Dasselbe Gespräch. Es ist der Schritt, der sich am wenigsten verändert hat.'),
 ('Quellen finden','Wenige kostenpflichtige Datenbanken, Bibliotheken, Telefon','Agenten durchsuchen weltweit offene Quellen, viele gleichzeitig'),
 ('Prüfen','Zweite Quelle, Rückruf, Erfahrung','Zweite Quelle, Gegenrechnung, Erfahrung. Dazu die Frage, ob die KI richtig gelesen hat'),
@@ -174,6 +200,10 @@ SRC=[('AltaVista: Start und Größe des Index','Tom’s Hardware','https://tomsh
 ('Klicks bei KI-Zusammenfassungen','Pew Research Center','https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/'),
 ('Widerspruch von Google zur Pew-Studie','9to5Google','https://9to5google.com/2025/07/23/google-ai-overview-link-click-study/'),
 ('KI-Agenten: McKinsey-Umfrage 2026','zusammengefasst bei AI Agents Info','https://www.aiagentsinfo.com/reports/ai-agents-in-production-2026'),
+('LinkedIn: Anteil KI-gestützter Beiträge, Juli 2026','AdNews über Originality.ai','https://www.adnews.com.au/news/more-than-four-in-five-linkedin-posts-now-likely-ai-generated'),
+('LinkedIn: Pangram-Studie und Reaktionen auf KI-Beiträge','Tech Times','https://www.techtimes.com/articles/320534/20260715/linkedin-leads-all-platforms-ai-written-posts-study-million-feeds-confirms.htm'),
+('KI-Ideen machen Texte ähnlicher','Doshi und Hauser, Science Advances 2024','https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532'),
+('ForCoTech: Funktionen des Konfigurators','forcotech.com','https://www.forcotech.com/'),
 ('Fristen der KI-Verordnung','William Laurent, Avocat','https://williamlaurentavocat.com/en/notes/ai-act-timeline-digital-omnibus/')]
 src=''.join(f'<li>{a}: <a href="{html.escape(u)}" rel="noopener">{b}</a></li>' for a,b,u in SRC)
 
@@ -182,10 +212,11 @@ BODY=f'''<main id="inhalt">
 <div class="kicker">LEITFADEN · VON ALTAVISTA ZU KI-AGENTEN</div>
 <h1>Jede neue Technik macht etwas billig und etwas anderes knapp.</h1>
 <p class="lead">Dreißig Jahre Internet in neun Stufen: was die Werkzeuge verändert haben, welche Geschäftsmodelle daran zerbrachen und welche entstanden. Erzählt von zwei Infobrokern, die heute mit KI arbeiten.</p>
+<p class="by">Von <strong>Liliana Menduni</strong> und <strong>Romolo Vicari</strong> · Dezember 2026</p>
 <ol class="stair">{stair}</ol>
 <p class="stair-note">Die Treppe zeigt die Reihenfolge, keine Messwerte. Jede Stufe führt zum passenden Abschnitt.</p>
 </div></div>
-<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#weg">Infobroker und KI</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#leitsaetze">Leitsätze</a></nav></div>
+<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#einheitsbrei">Social Media</a><a href="#forcotech">ForCoTech</a><a href="#weg">Infobroker und KI</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#leitsaetze">Leitsätze</a></nav></div>
 <section id="muster" style="padding-top:40px"><div class="wrap">
 <h2 style="max-width:820px">Der Wert wandert immer dorthin, wo es knapp wird</h2>
 <p class="lead" style="margin:16px 0 0;max-width:760px">Wer dieses Muster erkennt, kann es auf die eigene Branche anwenden. Links steht, was auf jeder Stufe günstig und allgemein verfügbar wurde. Rechts steht, wofür Kunden danach bezahlt haben.</p>
@@ -204,7 +235,7 @@ BODY=f'''<main id="inhalt">
 <div class="roles"><div class="r"><span></span><div class="scale-hd"><span class="k">KI</span><span class="m">Mensch</span></div></div>{roles}</div>
 <div class="learn">
 <div><h3>Was besser geworden ist</h3><ul class="checks">
-<li>Technische Angebote mit Zeichnungen und 3D-Modell entstehen in Stunden statt Tagen.</li>
+<li>Entwürfe für technische Angebote mit Zeichnungen und 3D-Modell entstehen in Stunden statt Tagen.</li>
 <li>Ein Ablauf, der einmal sitzt, wird als feste Anleitung gespeichert und beim nächsten Mal wiederholt.</li>
 <li>Zwei Menschen betreuen Werkzeuge und Websites in mehreren Sprachen.</li>
 <li>Die KI widerspricht: Sie meldet doppelte Anfragen, fehlende Daten und unstimmige Preise.</li></ul></div>
@@ -232,7 +263,7 @@ BODY=f'''<main id="inhalt">
 <section id="leitsaetze"><div class="wrap"><h2>Acht Leitsätze für die nächste Stufe</h2><ol class="rules">{rules}</ol>
 <div class="btns" style="margin-top:36px"><a class="btn" href="ideen.html">Eigene Idee prüfen</a><a class="btn btn-ghost" href="ueber-uns.html">Wer wir sind</a></div></div></section>
 <section class="bg-white" id="quellen"><div class="wrap"><h2 style="font-size:26px">Quellen und Entstehung</h2>
-<p style="max-width:780px;font-size:15px;color:var(--text);margin:14px 0 0">Idee und Erfahrung: Liliana Menduni und Romolo Vicari. Recherche, Entwurf und Illustrationen: mit Claude erstellt, auch der Abschnitt über Claude selbst. Lehren, Rollenverteilung und Ausblick sind Einschätzungen. Stand: Dezember 2026.</p>
+<p style="max-width:780px;font-size:15px;color:var(--text);margin:14px 0 0">Autoren: Liliana Menduni und Romolo Vicari. Recherche, Entwurf und Illustrationen sind mit Claude entstanden, auch der Abschnitt über Claude selbst. Lehren, Rollenverteilung und Ausblick sind Einschätzungen. Stand: Dezember 2026.</p>
 <ul class="src">{src}</ul></div></section>
 </main>
 '''
@@ -252,9 +283,10 @@ def build():
     head=re.sub(r'(<meta name="description" content=")[^"]*',lambda m:m[1]+DESC,head)
     for k,v in(('og:title',TITLE),('og:description',DESC),('og:url',URL)): head=re.sub(rf'(<meta property="{k}" content=")[^"]*',lambda m:m[1]+v,head)
     head=re.sub(r'(<link rel="canonical" href=")[^"]*',lambda m:m[1]+URL,head)
+    head=head.replace('</title>','</title>\n<meta name="author" content="Liliana Menduni, Romolo Vicari">',1)
     head=re.sub(r'<link rel="alternate" hreflang[^>]*>\n?','',head)
     head=head.replace('</head>','<link rel="stylesheet" href="leitfaden.css">\n</head>',1)
-    fix=lambda s:re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:|leitfaden\.css)([^"]*)"',r'\1="../\2"',re.sub(r'href="#(?!inhalt|top|stufe|muster|weg|zusammen|ausblick|pruefen|leits|quellen)([^"]+)"',r'href="index.html#\1"',s))
+    fix=lambda s:re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:|leitfaden\.css)([^"]*)"',r'\1="../\2"',re.sub(r'href="#(?!inhalt|top|einheits|forcotech|stufe|muster|weg|zusammen|ausblick|pruefen|leits|quellen)([^"]+)"',r'href="index.html#\1"',s))
     out=fix(head)+fix(BODY)+fix(foot).replace('</body>',JS+'</body>')
     (R/'leitfaden'/'index.html').write_text(out,encoding='utf-8'); print('leitfaden ok')
 if __name__=='__main__': build()

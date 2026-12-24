@@ -3,6 +3,7 @@
 .lf-hero{background:var(--ink);color:#E8EBE4;padding:64px 0 0;overflow:hidden}
 .lf-hero h1{color:#F3F4EF;max-width:900px;margin-bottom:20px;font-size:clamp(34px,5vw,60px)}
 .lf-hero .lead{color:#B9C2BD;max-width:740px;margin:0 0 40px}
+.lf-hero .by{color:#DDE3DE;font-size:17px;margin:-20px 0 40px}.lf-hero .by strong{color:#fff}
 .lf-hero .kicker{color:var(--mint)}
 /* Treppe */
 .stair{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:end}
