@@ -115,6 +115,13 @@ F['d']=svg(quad(60,20,P,'Gründlich','Gute Arbeit,','aber langsam')+quad(262,20,
 F['q']=svg(l(52,24,52,308,T,5)+l(252,24,252,308,T,5)+''.join((l(52,y,252,y,cc,12) if not d else f'<line x1="58" y1="{y}" x2="246" y2="{y}" stroke="{G}" stroke-width="4" stroke-dasharray="4 10"/>')+t(276,y-2,a,cc,17,w=700)+t(276,y+18,b,W if not d else T,14.5) for y,a,b,cc,d in [(56,'KI kontrollieren','Fehler erkennen',M,0),(118,'Urteilen','Sonderfälle lösen',M,0),(180,'Erfahrung sammeln','eigene Fehler machen',M,0),(242,'Routine','übernimmt die KI',G,1),(292,'Einstieg','übernimmt die KI',G,1)]),
   'Eine Leiter: Die oberen Sprossen Erfahrung, Urteil und Kontrolle sind da, die unteren Sprossen Einstieg und Routine fehlen, weil die KI sie übernimmt')
 OLD=['Anfrage','Rückfragen','Auslegung','Preis','Entscheidung'];NEW=['Auslegung','Preis','Entscheidung','Anfrage','Fertigung']
+KE=[('Akquise',K),('Entwicklung',P),('Planung',M),('Administration',M),('Einkauf',O),('Fertigung',O)]
+_kx=lambda i:24+(i if i<3 else 5-i)*148
+F['e']=svg(''.join(l(a,y,b,y,T,3,'flow') for a,b,y in((160,172,75),(308,320,75),(320,308,235),(172,160,235)))+l(388,112,388,198,T,3,'flow')+
+  ''.join(r(_kx(i),38 if i<3 else 198,136,74,'#1F3A33',co)+t(_kx(i)+14,64 if i<3 else 224,str(i+1),co,16,w=700)+t(_kx(i)+14,94 if i<3 else 254,n,W,15.5,w=600) for i,(n,co) in enumerate(KE))+
+  r(24,134,336,42,M)+t(192,161,'Ein Datensatz für alle Schritte','#0E1A17',16,'middle',700)+
+  c(36,298,7,O)+t(52,304,'An jeder Station gibt ein Mensch frei',W,16),
+  'Sechs Stationen als Kette: Akquise, Entwicklung, Planung, Administration, Einkauf, Fertigung. Alle greifen auf denselben Datensatz zu, an jeder Station gibt ein Mensch frei')
 F['f']=svg(t(24,32,'Üblich',G,17,w=700)+t(262,32,'Mit Konfigurator',M,17,w=700)+
   ''.join(r(24,48+i*50,194,40,'#33473F')+t(40,74+i*50,f'{i+1}  {a}',W,16,w=600) for i,a in enumerate(OLD))+
   ''.join(r(262,48+i*50,194,40,M if a in('Auslegung','Preis') else O if a=='Anfrage' else '#1F6B57')+t(278,74+i*50,f'{i+1}  {a}','#0E1A17' if a in('Auslegung','Preis','Anfrage') else W,16,w=700) for i,a in enumerate(NEW))+
@@ -253,6 +260,21 @@ NACH=f'''<section class="stage" id="nachfolge" style="--c:{CS['a']}"><div class=
 <div class="own"><strong>In dieser Reihenfolge</strong><p>Erst die zehn häufigsten Entscheidungen aufschreiben, mit Begründung. Dann die Ausnahmen. Dann jemanden damit arbeiten lassen, der nicht dabei war. Wo er nachfragen muss, fehlt noch etwas. Beginnen Sie Jahre vor der Übergabe.</p></div></div>
 </div></section>'''
 stages='\n'.join(stage(x)+(BOOL if x[0]==1 else SOCIAL+WAHR if x[0]==8 else '') for x in ST)+FLIP+HIST+KAP+DOM+NACH
+KT=[('Projekte gewinnen','Rechercheagenten durchsuchen weltweit Projektmeldungen und Förderaufrufe. Der Konfigurator liefert Anfragen, die schon vorausgelegt sind.','Wen sprechen wir an, und passt das Projekt zu uns?'),
+('Produkte entwickeln','Varianten durchspielen, Strömung simulieren, Bauteile als CAD-Modell ausarbeiten.','Welche Variante wird gebaut und erprobt?'),
+('Planen und anbieten','Auslegung nach dem eigenen Regelwerk, Schallprognose, Zeichnungen, 3D-Modell und Angebotsentwurf.','Annahmen, Preis und Freigabe'),
+('Verwalten','Daten aus Anfragen und Datenblättern erfassen, Angebote ins Kundensystem eintragen, ans Nachfassen erinnern.','Stimmen die erfassten Daten?'),
+('Einkaufen','Aus dem Modell Stückliste und Einkaufsliste ableiten, Preisanfragen in der Sprache des Lieferanten entwerfen.','Lieferant, Menge und Bestellung'),
+('Fertigen und montieren','Zuschnittpläne, Laser- und CAD-Dateien, Montageanweisung Schritt für Schritt.','Maße prüfen, bevor geschnitten wird. Gebaut wird von Hand.')]
+KETTE=f'''<section class="stage" id="kette" style="--c:{CS['g']};background:var(--white)"><div class="wrap">
+<div class="in"><div><p class="yr">Aus unserem Alltag · Die ganze Kette</p><h2>Von der ersten Projektspur bis zur Montageanweisung</h2>
+<p>Viele Betriebe nutzen KI für Texte. Wir setzen Claude entlang der ganzen Wertschöpfung ein: in der Akquise, der Produktentwicklung, der Planung, der Administration, im Einkauf und bei den Produktionsdaten.</p>
+<p>Der größte Gewinn liegt zwischen den Schritten. Maße, Geräte und Mengen werden einmal erfasst und wandern vom Angebot bis in Stückliste, Zuschnitt und Montageanweisung. Was niemand abtippt, kann auch niemand falsch abtippen.</p>
+<div class="own"><strong>Was das für das Geschäftsmodell heißt</strong><p>Zwei Menschen decken ab, wofür sonst Vertrieb, Konstruktion, Einkauf und Arbeitsvorbereitung nötig sind. Material, Fertigung und Montage kommen vom Partner.</p></div></div>
+<figure class="fig">{F['e']}</figure></div>
+<div class="wt v3"><div class="hd"><div>Station</div><div>Was die KI übernimmt</div><div>Was ein Mensch entscheidet</div></div>{''.join(f'<div><strong>{a}</strong><div data-l="KI">{b}</div><div data-l="Mensch">{d}</div></div>' for a,b,d in KT)}</div>
+<p style="max-width:760px;margin-top:26px">Vollautomatisch ist das nicht, und das soll es auch nicht sein. Ein Fehler am Anfang wandert sonst ebenso schnell bis in den Zuschnitt. Deshalb steht an jeder Station eine Freigabe.</p>
+</div></section>'''
 DUO=[('Frage klären','Gespräch mit dem Auftraggeber: Was soll entschieden werden?','Dasselbe Gespräch. Es ist der Schritt, der sich am wenigsten verändert hat.'),
 ('Quellen finden','Boolesche Abfragen in kostenpflichtigen Datenbanken, dazu Bibliotheken und Telefon','Agenten durchsuchen weltweit offene Quellen, viele gleichzeitig'),
 ('Prüfen','Zweite Quelle, Rückruf, Erfahrung','Abgleich mit dem eigenen Regelwerk, zweite Quelle, Gegenrechnung. Dazu die Frage, ob die KI richtig gelesen hat'),
@@ -333,7 +355,7 @@ BODY=f'''<main id="inhalt">
 <ol class="stair">{stair}</ol>
 <p class="stair-note">Die Treppe zeigt die Reihenfolge, keine Messwerte. Jede Stufe führt zum passenden Abschnitt.</p>
 </div></div>
-<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#abfragen">Boolesche Suche</a><a href="#einheitsbrei">Social Media</a><a href="#wahrheit">Wahrheit und Quellen</a><a href="#forcotech">ForCoTech</a><a href="#archiv">Historische Daten</a><a href="#kapital">Kapital und IP</a><a href="#domaene">Fachwissen und KI</a><a href="#nachfolge">Nachfolge</a><a href="#weg">Infobroker und KI</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#kontrolle">Wer kontrolliert?</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#leitsaetze">Leitsätze</a></nav></div>
+<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#abfragen">Boolesche Suche</a><a href="#einheitsbrei">Social Media</a><a href="#wahrheit">Wahrheit und Quellen</a><a href="#forcotech">ForCoTech</a><a href="#archiv">Historische Daten</a><a href="#kapital">Kapital und IP</a><a href="#domaene">Fachwissen und KI</a><a href="#nachfolge">Nachfolge</a><a href="#weg">Infobroker und KI</a><a href="#kette">Die ganze Kette</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#kontrolle">Wer kontrolliert?</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#leitsaetze">Leitsätze</a></nav></div>
 <section id="muster" style="padding-top:40px"><div class="wrap">
 <h2 style="max-width:820px">Der Wert wandert immer dorthin, wo es knapp wird</h2>
 <p class="lead" style="margin:16px 0 0;max-width:760px">Wer dieses Muster erkennt, kann es auf die eigene Branche anwenden. Links steht, was auf jeder Stufe günstig und allgemein verfügbar wurde. Rechts steht, wofür Kunden danach bezahlt haben.</p>
@@ -346,9 +368,10 @@ BODY=f'''<main id="inhalt">
 <div class="duo">{duo}</div>
 <p style="max-width:760px;font-size:17px;line-height:1.6;color:var(--text);margin:28px 0 0">Früher war die Recherche der teure Teil und das Prüfen kam am Schluss. Heute ist es umgekehrt: Die Recherche ist in Minuten da, und die Qualität entscheidet sich an der Frage davor und der Prüfung danach. Beides haben wir als Infobroker gelernt.</p>
 </div></section>
+{KETTE}
 <section id="zusammenarbeit" class="bg-dark" style="padding:80px 0"><div class="wrap">
 <h2 style="color:#F3F4EF;max-width:820px">Wie wir mit Claude arbeiten und was wir dabei gelernt haben</h2>
-<p class="lead" style="margin:16px 0 0;max-width:760px">Claude, die KI von Anthropic, ist 2026 ein fester Teil unserer Abläufe geworden: für Recherche, Auslegung, Angebote, Zeichnungen, 3D-Modelle und diese Website. Die Grafik zeigt unsere Einschätzung, wer welchen Teil trägt.</p>
+<p class="lead" style="margin:16px 0 0;max-width:760px">Claude, die KI von Anthropic, ist 2026 ein fester Teil unserer Abläufe geworden: von der Akquise über Planung und Einkauf bis zu den Produktionsdaten. Die Grafik zeigt unsere Einschätzung, wer welchen Teil trägt.</p>
 <p style="margin:16px 0 0;max-width:760px;font-size:17px;line-height:1.6">Bei der technischen Bewertung trägt die KI mehr als üblich. Der Grund ist unser Regelwerk: zehn Jahre Projekterfahrung, Normen und Vorschriften, so hinterlegt, dass die KI jede Auslegung daran prüfen kann. Ohne diese Grundlage läge der Anteil deutlich niedriger.</p>
 <div class="roles"><div class="r"><span></span><div class="scale-hd"><span class="k">KI</span><span class="m">Mensch</span></div></div>{roles}</div>
 <div class="learn">
@@ -419,7 +442,7 @@ def build():
     head=re.sub(r'<link rel="alternate" hreflang[^>]*>\n?','',head)
     head=re.sub(r'(<a class="lang-switch" href=")[^"]*',r'\1../en/leitfaden/',head)
     head=head.replace('</head>','<link rel="stylesheet" href="leitfaden.css">\n<link rel="alternate" hreflang="de" href="./">\n<link rel="alternate" hreflang="en" href="../en/leitfaden/">\n</head>',1)
-    fix=lambda s:re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:|\./|leitfaden\.css)([^"]*)"',r'\1="../\2"',re.sub(r'href="#(?!inhalt|top|abfragen|domaene|kontrolle|wahrheit|archiv|kapital|nachfolge|einheits|forcotech|stufe|muster|weg|zusammen|ausblick|pruefen|leits|quellen)([^"]+)"',r'href="index.html#\1"',s))
+    fix=lambda s:re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:|\./|leitfaden\.css)([^"]*)"',r'\1="../\2"',re.sub(r'href="#(?!inhalt|top|abfragen|domaene|kontrolle|wahrheit|archiv|kapital|nachfolge|einheits|forcotech|stufe|kette|muster|weg|zusammen|ausblick|pruefen|leits|quellen)([^"]+)"',r'href="index.html#\1"',s))
     out=fix(head)+fix(BODY)+fix(foot).replace('</body>',JS+'</body>')
     (R/'leitfaden'/'index.html').write_text(out,encoding='utf-8'); print('leitfaden ok')
 if __name__=='__main__': build()
