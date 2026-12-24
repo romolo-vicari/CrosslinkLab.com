@@ -107,3 +107,12 @@
 .fi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center;margin-top:32px}.fi h3{font-size:24px;margin-bottom:10px}
 .ub>div{display:grid;grid-template-columns:120px minmax(0,1fr) 60px;gap:12px;align-items:center;margin-top:10px;font-size:15px;line-height:1.25}.ub i{height:34px;background:var(--co2)}.stage .ub p{font-size:14px;color:var(--muted);margin:0}
 @media(max-width:900px){.db{grid-template-columns:repeat(2,minmax(0,1fr))}.bo,.fi{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.db{grid-template-columns:1fr;gap:10px}.stage .bd>div{grid-template-columns:1fr}}
+/* Wahrheit, Kapital, Nachfolge */
+.db{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wh{font-size:22px;margin-bottom:10px}
+.wt{margin-top:30px;border-top:2px solid var(--c)}.wt>div{display:grid;grid-template-columns:minmax(0,.7fr) repeat(3,minmax(0,1fr));gap:8px 24px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.45;color:var(--text)}
+.wt.v3>div{grid-template-columns:minmax(0,.6fr) repeat(2,minmax(0,1.2fr))}.wt .hd{font-size:14px;font-weight:600;color:var(--muted)}.wt strong{font-size:17px;color:var(--ink)}.wt>div:last-child{background:#E6F3EC;box-shadow:-14px 0 #E6F3EC,14px 0 #E6F3EC}
+.wt.v3>div:last-child{background:none;box-shadow:none}
+.tw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;margin-top:36px}
+@media(max-width:760px){.db{grid-template-columns:repeat(2,minmax(0,1fr))}.tw{grid-template-columns:minmax(0,1fr)}.wt .hd{display:none}.wt>div,.wt.v3>div{grid-template-columns:minmax(0,1fr)}.wt [data-l]::before{content:attr(data-l) ": ";font-weight:600;color:var(--ink)}}
+@media(max-width:480px){.db{grid-template-columns:minmax(0,1fr)}}
