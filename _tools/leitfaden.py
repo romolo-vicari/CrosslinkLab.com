@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt leitfaden/index.html – „Vom Suchen zum Handeln“ (nur Deutsch).
+"""Erzeugt leitfaden/index.html – „Vom Suchen zum Handeln“ (Deutsch; Englisch: leitfaden_en.py).
 Wird von build.py aufgerufen; Kopf- und Fußzeile kommen aus index.html."""
 import re, html
 from pathlib import Path
@@ -416,8 +416,9 @@ def build():
     head=re.sub(r'(<link rel="canonical" href=")[^"]*',lambda m:m[1]+URL,head)
     head=head.replace('</title>','</title>\n<meta name="author" content="Liliana Menduni, Romolo Vicari">',1)
     head=re.sub(r'<link rel="alternate" hreflang[^>]*>\n?','',head)
-    head=head.replace('</head>','<link rel="stylesheet" href="leitfaden.css">\n</head>',1)
-    fix=lambda s:re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:|leitfaden\.css)([^"]*)"',r'\1="../\2"',re.sub(r'href="#(?!inhalt|top|abfragen|domaene|kontrolle|wahrheit|archiv|kapital|nachfolge|einheits|forcotech|stufe|muster|weg|zusammen|ausblick|pruefen|leits|quellen)([^"]+)"',r'href="index.html#\1"',s))
+    head=re.sub(r'(<a class="lang-switch" href=")[^"]*',r'\1../en/leitfaden/',head)
+    head=head.replace('</head>','<link rel="stylesheet" href="leitfaden.css">\n<link rel="alternate" hreflang="de" href="./">\n<link rel="alternate" hreflang="en" href="../en/leitfaden/">\n</head>',1)
+    fix=lambda s:re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:|\./|leitfaden\.css)([^"]*)"',r'\1="../\2"',re.sub(r'href="#(?!inhalt|top|abfragen|domaene|kontrolle|wahrheit|archiv|kapital|nachfolge|einheits|forcotech|stufe|muster|weg|zusammen|ausblick|pruefen|leits|quellen)([^"]+)"',r'href="index.html#\1"',s))
     out=fix(head)+fix(BODY)+fix(foot).replace('</body>',JS+'</body>')
     (R/'leitfaden'/'index.html').write_text(out,encoding='utf-8'); print('leitfaden ok')
 if __name__=='__main__': build()

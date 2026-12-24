@@ -17,7 +17,7 @@ Reines HTML + CSS, keine externen Dienste, keine Cookies, keine Fremd-Schriften 
 - `site.js` – Menü auf dem Handy, Radar-Suche und -Filter, Adresse kopieren, Nach-oben-Knopf
 - `favicon.svg` – Symbol im Browser-Tab
 - `projektradar/` – Projekt-Radar Europa & USA (Rechenzentren und Batteriespeicher), seit 20.12.2026 öffentlich und im Menü verlinkt (nur Deutsch; die englischen Seiten verlinken auf die deutsche Fassung); Daten in `projektradar/projekte.json`, Kartengrundlage `projektradar/karte.json` (Natural Earth über world-atlas, gemeinfrei). Wird von `_tools/build.py` und der englischen Übersetzung nicht berührt (nur der Eintrag in `sitemap.xml`).
-- `leitfaden/` – Leitfaden „Von AltaVista zu KI-Agenten“ (nur Deutsch); Texte, Zahlen und Grafiken stehen in `_tools/leitfaden.py`, Gestaltung in `leitfaden/leitfaden.css`
+- `leitfaden/` – Leitfaden „Von AltaVista zu KI-Agenten“ (Deutsch und Englisch); Texte, Zahlen und Grafiken stehen in `_tools/leitfaden.py`, Englisch in `_tools/i18n/leitfaden_en.json`, Gestaltung in `leitfaden/leitfaden.css`
 
 ## Vor dem Veröffentlichen ersetzen (Suchen & Ersetzen in allen Dateien)
 | Platzhalter | durch |
