@@ -50,6 +50,7 @@ def build():
     head=head.replace('</head>','<link rel="stylesheet" href="../../leitfaden/leitfaden.css"/>\n<link rel="alternate" hreflang="de" href="../../leitfaden/"/><link rel="alternate" hreflang="en" href="./"/></head>',1)
     def sw(m): return re.sub(r'href="[^"]*"','href="../../leitfaden/"',m[0])
     head,n=re.subn(r'<a class="lang-switch"[^>]*>',sw,head); assert n==1,'lang-switch'
+    main=main.replace('src="modell3d.jpg"','src="../../leitfaden/modell3d.jpg"')
     out=R/'en/leitfaden'; out.mkdir(exist_ok=True)
     (out/'index.html').write_text(head+main+'\n'+foot.replace('</body>',m3+js+'\n</body>'),encoding='utf-8'); print('leitfaden en ok')
 if __name__=='__main__': build()
