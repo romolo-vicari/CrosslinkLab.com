@@ -29,13 +29,14 @@ def translate(s):
     for i,p in enumerate(parts):
         if not p.startswith('<'): parts[i]=tr(p)
         elif not p.startswith(('<script','<style')):
-            parts[i]=re.sub(r'(aria-label|data-h|data-r|data-l)="([^"]*)"',lambda m:f'{m[1]}="{html.escape(html.unescape(tr(m[2])))}"',p)
+            parts[i]=re.sub(r'(aria-label|data-label|data-h|data-r|data-l)="([^"]*)"',lambda m:f'{m[1]}="{html.escape(html.unescape(tr(m[2])))}"',p)
     return ''.join(parts)
 def build():
     de=(R/'leitfaden/index.html').read_text(encoding='utf-8'); en=(R/'en/index.html').read_text(encoding='utf-8')
     main=translate(de[de.index('<main'):de.index('</main>')+7])
     if missing: raise SystemExit('leitfaden_en: Übersetzung fehlt: '+' | '.join(missing[:8]))
     js=re.search(r'<script>\{.*?</script>',de,re.S)[0]
+    m3=re.search(r'<script>\(\(\)=>\{const e=document\.getElementById\(.m3d.*?</script>',de,re.S)[0]
     for a,b in JS:
         assert a in js,a; js=js.replace(a,b)
     head=en[:en.index('<main')]; foot='<footer'+en.split('<footer',1)[1]
@@ -50,5 +51,5 @@ def build():
     def sw(m): return re.sub(r'href="[^"]*"','href="../../leitfaden/"',m[0])
     head,n=re.subn(r'<a class="lang-switch"[^>]*>',sw,head); assert n==1,'lang-switch'
     out=R/'en/leitfaden'; out.mkdir(exist_ok=True)
-    (out/'index.html').write_text(head+main+'\n'+foot.replace('</body>',js+'\n</body>'),encoding='utf-8'); print('leitfaden en ok')
+    (out/'index.html').write_text(head+main+'\n'+foot.replace('</body>',m3+js+'\n</body>'),encoding='utf-8'); print('leitfaden en ok')
 if __name__=='__main__': build()

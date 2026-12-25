@@ -126,6 +126,12 @@ _rz=[('Heute',1,2,'3 Stunden'),('KI doppelt so schnell',.5,2,'2,5 Stunden'),('Pr
 F['g']=svg(t(24,34,'Zeit je Angebot, nach unserem Fall',W,16,w=600)+''.join(t(24,76+i*78,a,T,16)+r(24,86+i*78,b*108,32,M)+r(24+b*108,86+i*78,d*108,32,O)+t(34+(b+d)*108,108+i*78,z,W,16,w=600) for i,(a,b,d,z) in enumerate(_rz))+
   r(24,302,16,16,M)+t(48,316,'Erstellen',W,15)+r(148,302,16,16,O)+t(172,316,'Prüfzeit',W,15),
   'Balken: heute eine Stunde Erstellen und zwei Stunden Prüfen, zusammen 3 Stunden. Mit doppelt so schneller KI 2,5 Stunden, mit halbierter Prüfung 2 Stunden')
+def _mrow(y,titel,frage,helfer,erg,co):
+    b=t(24,y,titel,co,16,w=700)+r(24,y+12,84,96,'none',W)+t(66,y+66,frage,W,15,'middle',600)
+    for i,n in enumerate(helfer): b+=l(108,y+60,150,y+26+i*34,T,2,'flow')+r(150,y+12+i*34,128,28,'#1F3A33',co)+t(214,y+31+i*34,n,W,15,'middle')+l(278,y+26+i*34,322,y+60,T,2,'flow')
+    return b+r(322,y+12,134,96,co)+t(389,y+66,erg,'#0E1A17',15.5,'middle',700)
+F['v']=svg(_mrow(34,'1995 · Metasuche','Frage',('Suchdienst A','Suchdienst B','Suchdienst C'),'Eine Liste',M)+_mrow(182,'Heute · KI-Agenten','Auftrag',('nachlesen','rechnen','zeichnen'),'Ein Entwurf',O)+t(24,324,'Gleiche Form, andere Helfer',W,16),
+  'Oben die Metasuche von 1995: eine Frage geht an drei Suchdienste, zurück kommt eine Liste. Unten KI-Agenten heute: ein Auftrag geht an Helfer, die nachlesen, rechnen und zeichnen, zurück kommt ein Entwurf')
 F['f']=svg(t(24,32,'Üblich',G,17,w=700)+t(262,32,'Mit Konfigurator',M,17,w=700)+
   ''.join(r(24,48+i*50,194,40,'#33473F')+t(40,74+i*50,f'{i+1}  {a}',W,16,w=600) for i,a in enumerate(OLD))+
   ''.join(r(262,48+i*50,194,40,M if a in('Auslegung','Preis') else O if a=='Anfrage' else '#1F6B57')+t(278,74+i*50,f'{i+1}  {a}','#0E1A17' if a in('Auslegung','Preis','Anfrage') else W,16,w=700) for i,a in enumerate(NEW))+
@@ -137,7 +143,7 @@ ST=[
 (1,'s','Vor 1995','Fachdatenbanken','Wissen gegen Gebühr','Fernzugriff auf Quellen','Die richtige Frage',
  'Vor dem Web lag Fachwissen in Datenbanken, die man anwählte und deren Abfragesprache man beherrschen musste. Abgerechnet wurde nach Verbindungszeit. Wer schlecht fragte, zahlte viel für wenig.',
  ['Der Infobroker verkauft Zeit, Zugang und Können: die Frage klären, Quellen finden, prüfen, für die Entscheidung aufbereiten.','Unternehmen ohne eigene Recherche. Sie entscheiden mit dem, was gerade auf dem Tisch liegt.','Wissensvorsprung durch Zugang. Er hält, solange der Zugang teuer bleibt.'],
- ('Unser Anfang','In den 1990er-Jahren arbeiten wir gemeinsam als Infobroker. Wir recherchieren für Auftraggeber, prüfen und bereiten auf. Der Kern dieser Arbeit begleitet uns durch alle weiteren Stufen.')),
+ ('Unser Anfang','In den 1990er-Jahren arbeiten wir gemeinsam als Infobroker. Unsere ersten Schritte machen wir noch über CompuServe, einen Online-Dienst aus der Zeit vor dem Web. Wir recherchieren für Auftraggeber, prüfen und bereiten auf. Der Kern dieser Arbeit begleitet uns durch alle weiteren Stufen.')),
 (2,'k','1995','AltaVista','Das Web wird durchsuchbar','Finden','Auswahl aus zu vielen Treffern',
  'Am 15. Dezember 1995 startet AltaVista mit rund 16 Millionen Seiten im Volltext. Gebaut hat es der Computerhersteller Digital Equipment, um seine Server vorzuführen. Boolesche Abfragen, bisher Sache der Profis, stehen damit allen offen. Schon 1996 liefert AltaVista die Suchergebnisse für Yahoo.',
  ['Noch keines. Die Suche ist Werbung für Hardware, später soll ein Portal mit Nachrichten und Einkauf das Geld bringen.','Anbieter, die nur den Zugang zu Informationen verkaufen. Selbst der Datenbank-Pionier Dialog muss die Abrechnung nach Zeit aufgeben.','Ein Vorsprung in der Technik genügt nicht. AltaVista wechselt mehrfach den Besitzer, wird 2003 für 140 Millionen Dollar verkauft und 2013 abgeschaltet.'],None),
@@ -268,7 +274,22 @@ NACH=f'''<section class="stage" id="nachfolge" style="--c:{CS['a']}"><div class=
 <dl><div><dt>Für die Übergabe</dt><dd>Der Betrieb hängt weniger an einer Person. Das senkt das Risiko des Käufers und stützt den Preis.</dd></div><div><dt>Für die Übernahme</dt><dd>Mehr Bewerber kommen infrage. Gesucht wird jemand mit Urteilsvermögen, nicht mehr das Ebenbild des Gründers.</dd></div><div><dt>Was bleibt</dt><dd>Beziehungen, Ruf und Haftung lassen sich nicht codieren. Dafür braucht es eine gemeinsame Übergangszeit.</dd></div></dl>
 <div class="own"><strong>In dieser Reihenfolge</strong><p>Erst die zehn häufigsten Entscheidungen aufschreiben, mit Begründung. Dann die Ausnahmen. Dann jemanden damit arbeiten lassen, der nicht dabei war. Wo er nachfragen muss, fehlt noch etwas. Beginnen Sie Jahre vor der Übergabe.</p></div></div>
 </div></section>'''
-stages='\n'.join(band(x[0])+stage(x)+(BOOL if x[0]==1 else SOCIAL+WAHR if x[0]==8 else '') for x in ST)+FLIP+HIST+KAP+DOM+NACH
+VORL=f'''<section class="stage" id="vorlaeufer" style="--c:{CS['c']};background:var(--white)"><div class="wrap"><div class="in">
+<figure class="fig">{F['v']}</figure>
+<div><p class="yr">Vorläufer · Metasuche und Quantensuche</p><h2>Helfer losschicken: Die Idee ist dreißig Jahre alt</h2><p>Im Juli 1995, noch vor AltaVista, startet an der Universität von Washington der MetaCrawler. Er schickt eine Frage gleichzeitig an mehrere Suchdienste und bündelt die Antworten in einer Liste. Seine Entwickler nennen ihn „Softbot“, einen Software-Roboter. 1996 folgt in Hannover MetaGer.</p><p>KI-Agenten haben dieselbe Form: ein Auftrag, mehrere Helfer, ein gebündeltes Ergebnis. Neu ist, dass die Helfer nicht nur finden, sondern auch lesen, rechnen und zeichnen.</p>
+<dl><div><dt>Geschäftsmodell</dt><dd>Die Ergebnisse anderer bündeln und den Nutzern das Suchen an mehreren Stellen ersparen.</dd></div><div><dt>Unter Druck</dt><dd>Wer nur bündelt, hängt an seinen Lieferanten. MetaGer stellte 2024 sein kostenloses Angebot ein, nachdem Yahoo den Vertrag gekündigt hatte.</dd></div><div><dt>Lehre für die Strategie</dt><dd>Wer Agenten auf fremde Modelle und Dienste setzt, erbt dieselbe Abhängigkeit. Eigene Daten und Regeln machen den Unterschied.</dd></div></dl>
+<div class="own"><strong>Und die Quantensuche?</strong><p>1996 zeigt Lov Grover, wie ein Quantencomputer eine ungeordnete Liste durchsuchen könnte: bei einer Million Einträgen mit rund 800 Schritten statt im Schnitt mit 500.000. Im Alltag der Suchmaschinen kam das nicht an, denn ein guter Index ist schon geordnet und findet auch so schnell. Der Wert liegt wieder in der Ordnung und nicht in der Rechenkraft.</p></div></div></div></div></section>'''
+MODELL='''<section class="stage" id="modell" style="--c:var(--green);background:var(--bg,#F3F4EF)"><div class="wrap">
+<p class="yr">Zum Ausprobieren · 3D-Modell</p><h2 style="max-width:820px">Eine Schallhaube zum Drehen und Zerlegen</h2><p style="max-width:760px">Zu unseren Angeboten gehört heute ein drehbares 3D-Modell. Es entsteht aus denselben Daten wie Zeichnung und Stückliste. Blenden Sie Teile aus, folgen Sie der Luft durch die Haube oder ziehen Sie alles auseinander.</p>
+<div class="m3" id="m3d"><div class="m3-c" data-label="Drehbares 3D-Modell einer Schallhaube mit Gerät, Rahmen, Paneelen und Schalldämpfern. Mit den Pfeiltasten drehen."></div><p class="m3-no">Das 3D-Modell braucht einen Browser mit WebGL.</p>
+<div class="m3-u"><fieldset class="m3-t"><legend>Teile ein- und ausblenden</legend><label><input type="checkbox" data-g="fund" checked><span>Fundament</span></label><label><input type="checkbox" data-g="geraet" checked><span>Gerät</span></label><label><input type="checkbox" data-g="rahmen" checked><span>Rahmen</span></label><label><input type="checkbox" data-g="wand" checked><span>Wandpaneele</span></label><label><input type="checkbox" data-g="dach" checked><span>Dach</span></label><label><input type="checkbox" data-g="innen" checked><span>Akustikverkleidung</span></label><label><input type="checkbox" data-g="zuluft" checked><span>Zuluftschalldämpfer</span></label><label><input type="checkbox" data-g="abluft" checked><span>Abluftschalldämpfer</span></label><label><input type="checkbox" data-g="trennung" checked><span>Lufttrennung</span></label><label><input type="checkbox" data-g="luft" checked><span>Luftströmung</span></label><label><input type="checkbox" data-g="masse"><span>Maße</span></label></fieldset>
+<div class="m3-s"><div class="m3-b" role="group" aria-label="Ansicht"><button type="button" data-v="iso">Schräg</button><button type="button" data-v="vorn">Vorn</button><button type="button" data-v="seite">Seite</button><button type="button" data-v="oben">Oben</button><button type="button" data-z=".86" aria-label="Vergrößern">+</button><button type="button" data-z="1.16" aria-label="Verkleinern">−</button></div>
+<label class="m3-r"><span>Auseinanderziehen</span><input type="range" min="0" max="100" value="0" data-s="zer"></label>
+<label class="m3-r"><span>Deckkraft Paneele</span><input type="range" min="10" max="100" value="100" data-s="deck"></label></div></div>
+<span class="mz" hidden>Länge 6,0 m</span><span class="mz" hidden>Breite 3,0 m</span><span class="mz" hidden>Höhe 3,2 m</span></div>
+<p class="m3-n">Vereinfachtes Beispielmodell, kein Kundenprojekt. Ziehen dreht das Modell.</p><p style="max-width:760px;margin-top:18px">Was sich zerlegen lässt, lässt sich auch zurückbauen: Rahmen, Paneele und Schalldämpfer bleiben getrennte Teile, vom ersten Entwurf bis zum Recycling.</p>
+</div></section>'''
+stages='\n'.join(band(x[0])+stage(x)+(BOOL if x[0]==1 else SOCIAL+WAHR if x[0]==8 else VORL if x[0]==9 else '') for x in ST)+FLIP+HIST+KAP+DOM+NACH
 KT=[('Projekte gewinnen','Rechercheagenten durchsuchen weltweit Projektmeldungen und Förderaufrufe. Der Konfigurator liefert Anfragen, die schon vorausgelegt sind.','Wen sprechen wir an, und passt das Projekt zu uns?'),
 ('Produkte entwickeln','Varianten durchspielen, Strömung simulieren, Bauteile als CAD-Modell ausarbeiten.','Welche Variante wird gebaut und erprobt?'),
 ('Planen und anbieten','Auslegung nach dem eigenen Regelwerk, Schallprognose, Zeichnungen, 3D-Modell und Angebotsentwurf.','Annahmen, Preis und Freigabe'),
@@ -349,6 +370,12 @@ RU=[('Fragen Sie, was billig wird','Alles, was eine neue Technik fast kostenlos 
 rules=''.join(f'<li><strong>{a}</strong><p>{b}</p></li>' for a,b in RU)
 SRC=[('AltaVista: Start und Größe des Index','Tom’s Hardware','https://tomshardware.com/tech-industry/big-tech/search-pioneer-altavistas-star-shone-bright-with-a-clean-and-minimal-ui-30-years-ago-engine-lost-momentum-after-multiple-ownership-changes-and-the-embrace-of-the-web-portal-trend'),
 ('AltaVista: Yahoo, Nutzeranteile 2000, Verkauf, Ende','Wikipedia','https://en.wikipedia.org/wiki/AltaVista'),
+('MetaCrawler, Juli 1995', 'University of Washington', 'https://www.w3.org/pub/Conferences/WWW4/Papers/169'),
+('MetaCrawler als „Softbot“, November 1996', 'Selberg und Etzioni', 'https://homes.cs.washington.edu/~etzioni/papers/ieee-metacrawler.html'),
+('MetaGer: Start 1996', 'MetaGer', 'https://metager.org/about'),
+('MetaGer: Ende des kostenlosen Angebots 2024', 'Wikipedia', 'https://en.wikipedia.org/wiki/MetaGer'),
+('Quantensuche nach Grover', 'Wikipedia', 'https://en.wikipedia.org/wiki/Grover%27s_algorithm'),
+('Grenzen der Quantensuche bei Datenbanken', 'Christof Zalka, arXiv', 'https://arxiv.org/pdf/quant-ph/9901068'),
 ('Knight-Ridder kauft Dialog, 1988','Tech Monitor','https://www.techmonitor.ai/?p=208627'),
 ('Knight-Ridder kauft Data-Star, 1993','Information Today','https://searchworks.jioinstitute.edu.in/articles/edb__18987239'),
 ('M.A.I.D. übernimmt Knight-Ridder Information, Umsätze 1996','Tech Monitor','https://techmonitor.ai/?p=189265'),
@@ -405,7 +432,7 @@ BODY=f'''<main id="inhalt">
 <ol class="stair">{stair}</ol>
 <p class="stair-note">Die Treppe zeigt die Reihenfolge, keine Messwerte. Jede Stufe führt zum passenden Abschnitt.</p>
 </div></div>
-<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#kurz">Kurzfassung</a><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#abfragen">Boolesche Suche</a><a href="#einheitsbrei">Social Media</a><a href="#wahrheit">Wahrheit und Quellen</a><a href="#forcotech">ForCoTech</a><a href="#archiv">Historische Daten</a><a href="#kapital">Kapital und IP</a><a href="#domaene">Fachwissen und KI</a><a href="#nachfolge">Nachfolge</a><a href="#weg">Infobroker und KI</a><a href="#kette">Die ganze Kette</a><a href="#fall">Ein echter Fall</a><a href="#rechnung">Kosten und Grenzen</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#kontrolle">Wer kontrolliert?</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#plan">90-Tage-Plan</a><a href="#leitsaetze">Leitsätze</a></nav></div>
+<div class="wrap"><nav class="lf-jump" aria-label="Abschnitte"><a href="#kurz">Kurzfassung</a><a href="#muster">Das Muster</a><a href="#stufe-1">Neun Stufen</a><a href="#abfragen">Boolesche Suche</a><a href="#einheitsbrei">Social Media</a><a href="#wahrheit">Wahrheit und Quellen</a><a href="#vorlaeufer">Metasuche</a><a href="#forcotech">ForCoTech</a><a href="#archiv">Historische Daten</a><a href="#kapital">Kapital und IP</a><a href="#domaene">Fachwissen und KI</a><a href="#nachfolge">Nachfolge</a><a href="#weg">Infobroker und KI</a><a href="#kette">Die ganze Kette</a><a href="#modell">3D-Modell</a><a href="#fall">Ein echter Fall</a><a href="#rechnung">Kosten und Grenzen</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#kontrolle">Wer kontrolliert?</a><a href="#ausblick">Ausblick</a><a href="#pruefen">Selbsttest</a><a href="#plan">90-Tage-Plan</a><a href="#leitsaetze">Leitsätze</a></nav></div>
 {KURZ}
 <section id="muster" style="padding-top:40px"><div class="wrap">
 <h2 style="max-width:820px">Der Wert wandert immer dorthin, wo es knapp wird</h2>
@@ -421,6 +448,7 @@ BODY=f'''<main id="inhalt">
 <p style="max-width:760px;font-size:17px;line-height:1.6;color:var(--text);margin:28px 0 0">Früher war die Recherche der teure Teil und das Prüfen kam am Schluss. Heute ist es umgekehrt: Die Recherche ist in Minuten da, und die Qualität entscheidet sich an der Frage davor und der Prüfung danach. Beides haben wir als Infobroker gelernt.</p>
 </div></section>
 {KETTE}
+{MODELL}
 {FALL}
 {RECH}
 <section id="zusammenarbeit" class="bg-dark" style="padding:80px 0"><div class="wrap">
@@ -473,6 +501,7 @@ BODY=f'''<main id="inhalt">
 <ul class="src">{src}</ul></div></section>
 </main>
 '''
+M3JS='''<script>(()=>{const e=document.getElementById('m3d'),l=document.querySelector('link[href*="leitfaden.css"]');if(!e||!l)return;new IntersectionObserver((q,o)=>{if(!q[0].isIntersecting)return;o.disconnect();const s=document.createElement('script');s.src=l.href.replace('leitfaden.css','modell3d.js');s.onerror=()=>e.classList.add('m3-off');document.body.appendChild(s)},{rootMargin:'900px'}).observe(e)})()</script>'''
 JS='''<script>{
 const box=[...document.querySelectorAll('.check input')],ti=document.getElementById('lf-t'),li=document.getElementById('lf-r');
 const show=()=>{const on=box.filter(b=>b.checked);
@@ -499,6 +528,6 @@ def build():
     head=re.sub(r'(<a class="lang-switch" href=")[^"]*',r'\1../en/leitfaden/',head)
     head=head.replace('</head>','<link rel="stylesheet" href="leitfaden.css">\n<link rel="alternate" hreflang="de" href="./">\n<link rel="alternate" hreflang="en" href="../en/leitfaden/">\n</head>',1)
     fix=lambda s:re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:|\./|leitfaden\.css)([^"]*)"',r'\1="../\2"',re.sub(r'href="#(?!inhalt|top|abfragen|domaene|kontrolle|wahrheit|archiv|kapital|nachfolge|einheits|forcotech|stufe|kette|muster|weg|zusammen|ausblick|pruefen|leits|quellen)([^"]+)"',r'href="index.html#\1"',s))
-    out=fix(head)+fix(BODY)+fix(foot).replace('</body>',JS+'</body>')
+    out=fix(head)+fix(BODY)+fix(foot).replace('</body>',M3JS+JS+'</body>')
     (R/'leitfaden'/'index.html').write_text(out,encoding='utf-8'); print('leitfaden ok')
 if __name__=='__main__': build()
