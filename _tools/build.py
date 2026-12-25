@@ -640,6 +640,10 @@ for _n in range(1,10):
     open(_pp,'w',encoding='utf-8').write(_ps)
 print('foerderung ok', len(FOE), 'Aufrufe')
 
+# ================= Konzeptentwicklung =================
+import runpy as _rpe
+_rpe.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'konzeptentwicklung.py'), run_name='__main__')
+
 # ================= Vorschau-Tags (Open Graph) für LinkedIn & Co. =================
 import glob
 SITE='https://crossfield-labs.com/'

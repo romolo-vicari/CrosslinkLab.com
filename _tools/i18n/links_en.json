@@ -6,5 +6,7 @@
  "https://esilent-schallhauben.com/de/bess-planung.html": "https://esilent-schallhauben.com/en/index.html",
  "https://www.forcotech.com/iot/": "https://www.forcotech.com/en/iot/",
  "../leitfaden/": "leitfaden/",
- "leitfaden/": "leitfaden/"
+ "leitfaden/": "leitfaden/",
+ "../leitfaden/#modell": "leitfaden/#modell",
+ "../leitfaden/#fall": "leitfaden/#fall"
 }
