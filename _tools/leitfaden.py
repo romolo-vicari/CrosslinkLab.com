@@ -528,7 +528,7 @@ def build():
     head=idx.split('<main id="inhalt">')[0]; foot='<footer'+idx.split('<footer',1)[1]
     head=re.sub(r'<title>.*?</title>',f'<title>{TITLE}</title>',head)
     head=re.sub(r'(<meta name="description" content=")[^"]*',lambda m:m[1]+DESC,head)
-    for k,v in(('og:title',TITLE),('og:description',DESC),('og:url',URL)): head=re.sub(rf'(<meta property="{k}" content=")[^"]*',lambda m:m[1]+v,head)
+    for k,v in(('og:title',TITLE),('og:description',DESC),('og:url',URL),('og:image','https://crossfield-labs.com/og-leitfaden.png')): head=re.sub(rf'(<meta property="{k}" content=")[^"]*',lambda m:m[1]+v,head)
     head=re.sub(r'(<link rel="canonical" href=")[^"]*',lambda m:m[1]+URL,head)
     head=head.replace('</title>','</title>\n<meta name="author" content="Liliana Menduni, Romolo Vicari">',1)
     head=re.sub(r'<link rel="alternate" hreflang[^>]*>\n?','',head)
