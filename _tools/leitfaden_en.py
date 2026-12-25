@@ -41,7 +41,7 @@ def build():
         assert a in js,a; js=js.replace(a,b)
     head=en[:en.index('<main')]; foot='<footer'+en.split('<footer',1)[1]
     head=re.sub(r'<title>.*?</title>',f'<title>{TITLE}</title>\n<meta name="author" content="Liliana Menduni, Romolo Vicari"/>',head,flags=re.S)
-    for a,v in(('name="description"',DESC),('property="og:title"',TITLE),('property="og:description"',DESC),('property="og:url"',URL)):
+    for a,v in(('name="description"',DESC),('property="og:title"',TITLE),('property="og:description"',DESC),('property="og:url"',URL),('property="og:image"','https://crossfield-labs.com/og-guide.png')):
         head,n=re.subn(rf'<meta content="[^"]*" {a}/>',f'<meta content="{v}" {a}/>',head); assert n==1,a
     head=re.sub(r'<link href="[^"]*" rel="canonical"/>',f'<link href="{URL}" rel="canonical"/>',head)
     head=re.sub(r'<link href="[^"]*" hreflang="[a-z]+" rel="alternate"/>','',head)
