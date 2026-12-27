@@ -644,6 +644,9 @@ print('foerderung ok', len(FOE), 'Aufrufe')
 import runpy as _rpe
 _rpe.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'konzeptentwicklung.py'), run_name='__main__')
 
+# ================= Artikel =================
+_rpe.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'artikel.py'), run_name='__main__')
+
 # ================= Vorschau-Tags (Open Graph) für LinkedIn & Co. =================
 import glob
 SITE='https://crossfield-labs.com/'

@@ -8,5 +8,7 @@
  "../leitfaden/": "leitfaden/",
  "leitfaden/": "leitfaden/",
  "../leitfaden/#modell": "leitfaden/#modell",
- "../leitfaden/#fall": "leitfaden/#fall"
+ "../leitfaden/#fall": "leitfaden/#fall",
+ "https://www.forcotech.com/news/geraeuschanalyse-vorausschauende-wartung/": "https://www.forcotech.com/en/news/geraeuschanalyse-vorausschauende-wartung/",
+ "https://www.forcotech.com/news/hvac-iot-cyberrisiken-waermepumpen/": "https://www.forcotech.com/en/news/hvac-iot-cyberrisiken-waermepumpen/"
 }
