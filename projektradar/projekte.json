@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-20",
+"stand": "2026-12-28",
 "hinweis": "Von Claude per Web-Recherche zusammengestellt; Angaben an der Quelle prüfen. Beteiligte Firmen nur mit Firmennamen, keine Personendaten.",
 "projekte": [
 {
@@ -913,6 +913,29 @@
 "quelle": "https://es.linkedin.com/in/aliciapgv",
 "beteiligte_firmen": "",
 "firmen_quelle": ""
+},
+{
+"id": "P47",
+"typ": "Rechenzentrum",
+"projekt": "Data Center Zanica („Triangolone“)",
+"betreiber": "Astra Partners (Betreiber offen)",
+"ort": "Zanica / Grassobbio (Bergamo)",
+"region": "Italien",
+"land": "IT",
+"lat": 45.65,
+"lon": 9.7,
+"mw": 279.0,
+"mwh": null,
+"mw_basis": "Anschluss",
+"status": "Geplant",
+"schall_signal": "Bürgerinitiative",
+"abwaerme": "unbekannt",
+"stand": "2026-12",
+"quelle": "https://www.ilgiorno.it/bergamo/cronaca/data-center-grassobbio-zanica-ecrmk251",
+"beteiligte_firmen": "Real Estate SPV Project 2415 S.r.l. (Projektgesellschaft)",
+"firmen_quelle": "https://www.bergamonews.it/2026/11/30/data-center-a-zanica-rifondazione-comunista-presenta-16-osservazioni-al-comune-servono-risposte-prima-di-procedere/941077",
+"schall_hinweis": "600 Ventilatoren, 200 Kondensatoren und 111 Dieselaggregate geplant; Nachbargemeinde Grassobbio und ein Bürgerkomitee dagegen. Laut Komitee nachts 58 dB an einem Wohnhaus (Grenzwert 55 dB, heute 56,5 dB) und volle Umweltprüfung (VAS) angeordnet.",
+"schall_quelle": "https://www.territorioetrasparenza.it/"
 },
 {
 "id": "B01",
