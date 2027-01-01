@@ -249,5 +249,31 @@
    "text": "A working paper reviews US noise rules for data centres and proposes three protection tiers, the strictest with 40 dBA at night, supplemented by limits on low-frequency noise (dBC). Higher tiers require continuous monitoring stations; not yet peer-reviewed.",
    "synergie": "Idea: Continuous noise data at data centres could steer dry-cooler control so that night-time noise and cooling limits are met together."
   }
+ },
+ {
+  "feld": "schall",
+  "typ": "Studie",
+  "titel": "Rechenzentrumslärm: dBA unterschätzt tieffrequentes Brummen deutlich",
+  "text": "Eine Auswertung von Online-Aufnahmen an 23 Rechenzentren fand an 15 Standorten starke Tieffrequenzanteile und an 20 einen deutlichen Einzelton; dBA kann das Brummen um etwa 10–40 dB unterschätzen. Konferenzbeitrag, noch nicht begutachtet.",
+  "trl": "–",
+  "quelle": "Acoustical Society of America / EurekAlert!",
+  "url": "https://www.eurekalert.org/news-releases/1155232",
+  "datum": "Dezember 2026",
+  "synergie": "Idee: Tonalitäts- und dBC-Monitoring an Rückkühlern koppeln, damit die Kühlregelung tonale Drehzahlbereiche meidet.",
+  "synergie_feld": "kuehl",
+  "querschnitt": [
+   "Sensorik & KI"
+  ],
+  "orte_fix": [
+   "rechenzentrum"
+  ],
+  "region": "nordamerika",
+  "partner": "American University",
+  "hinzugefuegt": "2027-01-01",
+  "en": {
+   "titel": "Data-centre noise: dBA markedly underestimates low-frequency hum",
+   "text": "An analysis of online recordings from 23 data centres found strong low-frequency content at 15 sites and a distinct tone at 20; dBA can understate the hum by roughly 10–40 dB. Conference paper, not yet peer-reviewed.",
+   "synergie": "Idea: Couple tonality and dBC monitoring on dry coolers so that cooling control avoids tonal fan-speed ranges."
+  }
  }
 ]

@@ -119,5 +119,57 @@
    "text": "A peer-reviewed simulation study from Beijing optimises the coupling of data-centre waste heat and district heating for five cities in northern China. Compared with systems without heat recovery, energy demand in the heating season falls by 23 to 64 % depending on the city.",
    "synergie": "Idea: Because the savings depend on the interplay between cooling load and heat demand, the dry-cooler enclosure and heat extraction should be controlled together."
   }
+ },
+ {
+  "feld": "abwaerme",
+  "typ": "Konzept",
+  "titel": "Rechenzentrums-Abwärme soll DAC-Pilotanlage in Dänemark beheizen",
+  "text": "atNorth, die Universität Süddänemark und Partner prüfen, ob Abwärme des geplanten 500-MW-Rechenzentrums DEN02 Direct Air Capture beheizen kann. Geschätzt sind rund 130 t CO₂ pro Jahr für einen Piloten; die Machbarkeitsstudie endet im Januar 2027.",
+  "trl": "3–5",
+  "quelle": "DatacenterDynamics / Bioenergy International",
+  "url": "https://www.datacenterdynamics.com/en/news/atnorth/",
+  "datum": "Dezember 2026",
+  "synergie": "Idee: Niedertemperatur-Abwärme aus Flüssigkühlung direkt als Regenerationswärme für Sorbens-DAC am Rechenzentrumsstandort einsetzen.",
+  "synergie_feld": "co2",
+  "querschnitt": [
+   "Kreislauf"
+  ],
+  "orte_fix": [
+   "rechenzentrum"
+  ],
+  "region": "europa",
+  "partner": "atNorth, University of Southern Denmark, Søren Jensen Engineering, Solar A/S",
+  "hinzugefuegt": "2027-01-01",
+  "en": {
+   "titel": "Data centre waste heat to power a DAC pilot plant in Denmark",
+   "text": "atNorth, the University of Southern Denmark and partners are assessing whether waste heat from the planned 500 MW DEN02 data centre can heat direct air capture. A pilot is estimated at around 130 t of CO₂ per year; the feasibility study concludes in January 2027.",
+   "synergie": "Idea: Use low-temperature waste heat from liquid cooling directly as regeneration heat for sorbent-based DAC at the data centre site."
+  }
+ },
+ {
+  "feld": "abwaerme",
+  "typ": "Regulierung",
+  "titel": "EWSA fordert Marktregeln für 300 TWh ungenutzte Abwärme in Europa",
+  "text": "Der Europäische Wirtschafts- und Sozialausschuss beziffert die jährlich verlorene Abwärme aus Fabriken, Rechenzentren und Städten auf über 300 TWh. Er empfiehlt Standard-Wärmelieferverträge, Risikoteilung und Abwärme schon in der Rechenzentrumsplanung.",
+  "trl": "–",
+  "quelle": "Europäischer Wirtschafts- und Sozialausschuss / The Brussels Times",
+  "url": "https://www.brusselstimes.com/eu-affairs/2467860/300twh-heat-wasted-could-warm-millions-of-homes-across-europe-eu-body-says",
+  "datum": "Dezember 2026",
+  "synergie": "Idee: Standardisierte Wärmelieferverträge so gestalten, dass Rechenzentren ihre Rückkühler im Winter zurückfahren und Kühlenergie wie Lärm sparen.",
+  "synergie_feld": "kuehl",
+  "querschnitt": [
+   "Kreislauf"
+  ],
+  "orte_fix": [
+   "rechenzentrum",
+   "quartier"
+  ],
+  "region": "europa",
+  "hinzugefuegt": "2027-01-01",
+  "en": {
+   "titel": "EESC calls for market rules for 300 TWh of unused waste heat in Europe",
+   "text": "The European Economic and Social Committee puts the waste heat lost every year from factories, data centres and cities at more than 300 TWh. It recommends standard heat purchase agreements, risk-sharing and considering waste heat from the outset in data centre planning.",
+   "synergie": "Idea: Design standardised heat purchase agreements so that data centres can throttle their dry coolers in winter, saving cooling energy and noise."
+  }
  }
 ]

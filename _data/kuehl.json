@@ -226,5 +226,84 @@
    "text": "An automated lab in Japan produced and measured 11,520 coatings made of PVDF and five pigments; networks trained on them show that more data steadily lowers prediction error. Preprint, not yet peer-reviewed.",
    "synergie": "Idea: The same method could be used to design a radiative-cooling top coat for enclosure panels, keeping housings cooler in the sun."
   }
+ },
+ {
+  "feld": "kuehl",
+  "typ": "KI",
+  "titel": "KI-Kühlregelung im Hyperscale-Rechenzentrum: 38,8 % weniger Ventilöffnung",
+  "text": "Ein KI-Modell auf Basis realer Betriebsdaten eines südkoreanischen Hyperscale-Rechenzentrums schlug rund 14 Monate lang Kühl-Betriebspunkte vor; die Öffnung der Kaltwasserventile sank um etwa 38,8 %. Energieeinsparungen nennt die Firmenmitteilung nicht.",
+  "trl": "6–7",
+  "quelle": "Asia Economy (Firmenmitteilung LS Electric)",
+  "url": "https://view.asiae.co.kr/en/article/2026122208451222524",
+  "datum": "Dezember 2026",
+  "synergie": "Idee: Die KI-Betriebspunktwahl um höhere Rücklauftemperaturen erweitern, damit mehr Abwärme auf nutzbarem Niveau für Wärmepumpen anfällt.",
+  "synergie_feld": "abwaerme",
+  "querschnitt": [
+   "Sensorik & KI"
+  ],
+  "orte_fix": [
+   "rechenzentrum"
+  ],
+  "region": "asien-pazifik",
+  "partner": "LS Sauter (LS Electric), Naver Cloud",
+  "hinzugefuegt": "2027-01-01",
+  "en": {
+   "titel": "AI cooling control in a hyperscale data centre: 38.8% less valve opening",
+   "text": "An AI model based on real operating data from a South Korean hyperscale data centre proposed cooling operating points for about 14 months; chilled-water valve opening fell by about 38.8%. The company announcement does not quantify energy savings.",
+   "synergie": "Idea: Extend the AI's choice of operating points to higher return temperatures so that more waste heat is available at a usable level for heat pumps."
+  }
+ },
+ {
+  "feld": "kuehl",
+  "typ": "Studie",
+  "titel": "Kreislaufstrategien für Wärmepumpen: Wiederaufbereitung bringt am meisten",
+  "text": "Eine RWTH-Studie bewertet sechs Kreislaufstrategien für Wohngebäude-Wärmepumpen: Wiederaufbereitung senkt Gesundheitswirkungen um 10 %, mit künftigem Strommix um 23 %. Wartung alle zwei statt zehn Jahre erhöht den Ozonabbau um 17 % und kostet 1413 € mehr.",
+  "trl": "5–7",
+  "quelle": "Journal of Cleaner Production (Elsevier), Verzeichniseintrag",
+  "url": "https://globalresearchspace.com/space?star=W7252831949",
+  "datum": "Dezember 2026",
+  "synergie": "Idee: Rücknahme und Wiederaufbereitung von Wärmepumpen mit demontierbaren Einhausungen koppeln, damit Gerät und Schallschutz gemeinsam weiterverwendet werden.",
+  "synergie_feld": "schall",
+  "querschnitt": [
+   "Kreislauf"
+  ],
+  "orte_fix": [
+   "dach",
+   "quartier"
+  ],
+  "region": "europa",
+  "partner": "RWTH Aachen University",
+  "hinzugefuegt": "2027-01-01",
+  "en": {
+   "titel": "Circular strategies for heat pumps: remanufacturing delivers the most",
+   "text": "An RWTH study assesses six circular strategies for residential heat pumps: remanufacturing cuts human-health impacts by 10%, or 23% with a future electricity mix. Servicing every two rather than ten years raises ozone depletion by 17% and costs EUR 1,413 more.",
+   "synergie": "Idea: Link heat pump take-back and remanufacturing with demountable enclosures so that unit and noise protection are reused together."
+  }
+ },
+ {
+  "feld": "kuehl",
+  "typ": "Produkt",
+  "titel": "CO₂-Kaltwassersatz bis 10 MW für Rechenzentren: Fabrik für 2 GW pro Jahr",
+  "text": "Das kalifornische Start-up Karman hat 320 Mio. US-$ eingesammelt, um einen Kaltwassersatz mit dem natürlichen Kältemittel CO₂ (bis 10 MW, laut Firma ohne Wasserverbrauch) zu fertigen; Auslieferung ab Sommer 2027. Messdaten fehlen noch.",
+  "trl": "6–7",
+  "quelle": "NaturalRefrigerants.com",
+  "url": "https://naturalrefrigerants.com/news/karman-industries-raises-320-million-to-accelerate-the-production-of-its-packaged-co2-chil/",
+  "datum": "Dezember 2026",
+  "synergie": "Idee: Abwärme des CO₂-Kaltwassersatzes in ein Fernwärmenetz einspeisen und so Kühlung und Heizung koppeln.",
+  "synergie_feld": "abwaerme",
+  "querschnitt": [
+   "Kreislauf"
+  ],
+  "orte_fix": [
+   "rechenzentrum"
+  ],
+  "region": "nordamerika",
+  "partner": "Karman Industries",
+  "hinzugefuegt": "2027-01-01",
+  "en": {
+   "titel": "CO₂ chiller up to 10 MW for data centres: factory for 2 GW a year",
+   "text": "Californian start-up Karman has raised USD 320 million to build a chiller using the natural refrigerant CO₂ (up to 10 MW, with no water use according to the company); deliveries are due from summer 2027. Measured data are not yet available.",
+   "synergie": "Idea: Feed waste heat from the CO₂ chiller into a district heating network, linking cooling and heating."
+  }
  }
 ]

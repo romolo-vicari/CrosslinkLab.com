@@ -3,9 +3,9 @@
   "titel": "Wärmepumpen und Kältetechnik – 8. Energieforschungsprogramm",
   "programm": "BMWE, Projektträger Jülich",
   "ebene": "Deutschland",
-  "frist": "laufend; Stichtage 31. Januar, 30. April, 31. August, 31. Oktober",
-  "frist_datum": "2027-01-31",
-  "wer": "Unternehmen mit Betriebsstätte oder Niederlassung in Deutschland, Hochschulen und Forschungseinrichtungen, auch im Verbund",
+  "frist": "laufend, Einreichung unbefristet möglich; Stichtage 28. Februar, 30. Juni, 30. November",
+  "frist_datum": "2027-02-28",
+  "wer": "Unternehmen der gewerblichen Wirtschaft und Angehörige der Freien Berufe mit Betriebsstätte oder Niederlassung in Deutschland, Hochschulen und Forschungseinrichtungen mit FuE-Kapazitäten in Deutschland, Gebietskörperschaften; auch im Verbund",
   "text": "Unbefristeter Förderschwerpunkt für Forschung, Entwicklung und Demonstration rund um Wärmepumpen und Kältetechnik – passend für Pilotanlagen mit Schallschutz und Vorkühlung. Antrag über einen deutschen Partner.",
   "passt_zu": [
    "P-001",
@@ -13,14 +13,14 @@
    "P-005"
   ],
   "url": "https://www.ptj.de/foerdermoeglichkeiten/angewandte-energieforschung/8-efp/waermepumpen-und-kaeltetechnik",
-  "quelle": "Projektträger Jülich",
-  "geprueft": "2026-12-15",
+  "quelle": "Projektträger Jülich; Förderdatenbank des Bundes",
+  "geprueft": "2027-01-01",
   "en": {
    "titel": "Heat pumps and refrigeration – 8th Energy Research Programme",
    "programm": "German Federal Ministry for Economic Affairs and Energy (BMWE), Project Management Jülich",
    "ebene": "Germany",
-   "frist": "ongoing; cut-off dates 31 January, 30 April, 31 August, 31 October",
-   "wer": "Companies with a place of business or branch in Germany, universities and research institutions, also in consortia",
+   "frist": "ongoing, submission possible at any time; cut-off dates 28 February, 30 June, 30 November",
+   "wer": "Commercial companies and members of the liberal professions with a place of business or branch in Germany, universities and research institutions with R&D capacity in Germany, local authorities; also in consortia",
    "text": "Open-ended funding priority for research, development and demonstration in heat pumps and refrigeration – suitable for pilot installations with noise control and pre-cooling. Application via a German partner."
   }
  },
@@ -38,7 +38,7 @@
   ],
   "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-8-climate-energy-and-mobility_horizon-2026-2027_en.pdf",
   "quelle": "Europäische Kommission, Arbeitsprogramm Horizon Europe 2026–2027, Cluster 5",
-  "geprueft": "2026-12-15",
+  "geprueft": "2027-01-01",
   "en": {
    "titel": "Horizon Europe: waste heat from IT rooms and small edge data centres",
    "programm": "Horizon Europe, Cluster 5 (HORIZON-CL5-2027-05-D4-06)",
@@ -62,7 +62,7 @@
   ],
   "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
   "quelle": "European Innovation Council (Europäische Kommission)",
-  "geprueft": "2026-12-15",
+  "geprueft": "2027-01-01",
   "en": {
    "titel": "EIC Accelerator 2027",
    "programm": "European Innovation Council",
@@ -76,23 +76,23 @@
   "titel": "LIFE-Programm 2027 – Vorschau",
   "programm": "EU-Programm für Umwelt- und Klimapolitik (LIFE)",
   "ebene": "EU",
-  "frist": "Aufrufe 2027 erwartet im Frühjahr 2027; Termine sind noch nicht veröffentlicht",
+  "frist": "Termine für die Aufrufe 2027 sind noch nicht veröffentlicht",
   "frist_datum": null,
   "wer": "Unternehmen, Kommunen, Verbände und Forschung, meist im Konsortium",
-  "text": "Fördert Demonstration und Markteinführung in Klimaschutz, Klimaanpassung und Energiewende – ein möglicher Weg für Projekte mit Kommunen wie den Lärmschutzwall oder die Technikzentrale auf dem Gründach.",
+  "text": "Fördert Demonstration und Markteinführung in Klimaschutz, Klimaanpassung und Energiewende – ein möglicher Weg für Projekte mit Kommunen wie die Technikzentrale auf dem Gründach.",
   "passt_zu": [
    "P-005"
   ],
   "url": "https://cinea.ec.europa.eu/life-calls-proposals-2026_en",
   "quelle": "CINEA, Europäische Kommission",
-  "geprueft": "2026-12-15",
+  "geprueft": "2027-01-01",
   "en": {
    "titel": "LIFE Programme 2027 – preview",
    "programm": "EU Programme for the Environment and Climate Action (LIFE)",
    "ebene": "EU",
-   "frist": "2027 calls expected in spring 2027; dates not yet published",
+   "frist": "Dates for the 2027 calls have not yet been published",
    "wer": "Companies, municipalities, associations and research, usually in consortia",
-   "text": "Funds demonstration and market uptake in climate protection, climate adaptation and the energy transition – a possible route for projects with municipalities such as the noise berm or the plant room on the green roof."
+   "text": "Funds demonstration and market uptake in climate protection, climate adaptation and the energy transition – a possible route for projects with municipalities such as the plant room on the green roof."
   }
  },
  {
@@ -109,7 +109,7 @@
   ],
   "url": "https://www.bandi.regione.lombardia.it/servizi/servizio/bandi/dettaglio/ricerca-innovazione/ricerca-sviluppo-innovazione/rafforza-innova-RLF12025044783",
   "quelle": "Regione Lombardia, Bandi e Servizi",
-  "geprueft": "2026-12-15",
+  "geprueft": "2027-01-01",
   "en": {
    "titel": "Rafforza & Innova – technology transfer for SMEs in Lombardy",
    "programm": "Lombardy Region, ERDF Regional Programme 2021–2027",
@@ -123,23 +123,23 @@
   "titel": "Innovation Fund 2026 – Aufruf für KMU",
   "programm": "EU-Innovationsfonds, Europäische Kommission (CINEA)",
   "ebene": "EU",
-  "frist": "Geöffnet seit 4. Dezember 2026; Stichtage 23. März 2027 und 23. September 2027",
+  "frist": "Geöffnet seit 4. Dezember 2026; Stichtage 23. März 2027 und (vorläufig) 23. September 2027",
   "frist_datum": "2027-03-23",
-  "wer": "Kleine und mittlere Unternehmen",
-  "text": "Erster eigener Aufruf des Innovationsfonds für kleinere Klimaschutzprojekte von KMU. Ob eine Demonstrationsanlage, die Abwärme für die CO₂-Abscheidung nutzt, in eine der Kategorien fällt, ist im Ausschreibungstext zu prüfen.",
+  "wer": "Kleine und mittlere Unternehmen; in Konsortien müssen alle Partner KMU sein",
+  "text": "Erster eigener Aufruf des Innovationsfonds für kleinere Klimaschutzprojekte von KMU mit Investitionskosten zwischen 2,5 und 20 Mio. €. Ob eine Demonstrationsanlage, die Abwärme für die CO₂-Abscheidung nutzt, in eine der Kategorien fällt und diese Größe erreicht, ist im Ausschreibungstext zu prüfen.",
   "passt_zu": [
    "P-002"
   ],
-  "url": "https://cinea.ec.europa.eu/funding-opportunities/calls-proposals/innovation-fund-2026-sme-call_en",
-  "quelle": "CINEA, Europäische Kommission",
-  "geprueft": "2026-12-15",
+  "url": "https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-sme-call_en",
+  "quelle": "Europäische Kommission, GD Klimapolitik",
+  "geprueft": "2027-01-01",
   "en": {
    "titel": "Innovation Fund 2026 – SME call",
    "programm": "EU Innovation Fund, European Commission (CINEA)",
    "ebene": "EU",
-   "frist": "Open since 4 December 2026; cut-off dates 23 March 2027 and 23 September 2027",
-   "wer": "Small and medium-sized enterprises",
-   "text": "First dedicated Innovation Fund call for smaller climate projects by SMEs. Whether a demonstration plant using waste heat for CO₂ capture falls within one of the categories needs to be checked in the call text."
+   "frist": "Open since 4 December 2026; cut-off dates 23 March 2027 and (provisionally) 23 September 2027",
+   "wer": "Small and medium-sized enterprises; in consortia all partners must be SMEs",
+   "text": "First dedicated Innovation Fund call for smaller climate projects by SMEs with capital expenditure between €2.5 million and €20 million. Whether a demonstration plant using waste heat for CO₂ capture falls within one of the categories and reaches this size needs to be checked in the call text."
   }
  },
  {
@@ -156,7 +156,7 @@
   ],
   "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-7-digital-industry-and-space_horizon-2026-2027_en.pdf",
   "quelle": "Europäische Kommission, Arbeitsprogramm Horizon Europe 2026–2027, Cluster 4",
-  "geprueft": "2026-12-15",
+  "geprueft": "2027-01-01",
   "en": {
    "titel": "Horizon Europe: energy efficiency and sustainability of AI data centres",
    "programm": "Horizon Europe, Cluster 4 (HORIZON-CL4-2027-04-DATA-09)",
@@ -164,6 +164,55 @@
    "frist": "Open since 17 November 2026, deadline 18 March 2027",
    "wer": "International consortia of research and industry",
    "text": "Innovation action on cooling and thermal management, waste heat reuse and the integration of data centres into the energy system. Complements the Cluster 5 topic on waste heat from IT rooms and suits cooling, noise and waste heat at data centres."
+  }
+ },
+ {
+  "titel": "Brevetti 2023 – Zuschuss für europäische und internationale Patente",
+  "programm": "Regione Lombardia, PR FESR 2021–2027 (Maßnahme Brevetti 2023)",
+  "ebene": "Region Lombardei",
+  "frist": "Laufende Einreichung bis 25. Februar 2027 (12 Uhr) oder bis die Mittel ausgeschöpft sind",
+  "frist_datum": "2027-02-25",
+  "wer": "Kleine und mittlere Unternehmen (im Handelsregister eingetragen und aktiv) sowie Freiberufler mit Umsatzsteuernummer, jeweils mit Sitz oder Betriebsstätte in der Lombardei",
+  "text": "Pauschaler Zuschuss für neue europäische oder internationale Patentanmeldungen oder die Erweiterung einer italienischen Anmeldung beim EPA oder bei der WIPO. Passt, um Neuerungen wie die Schallhaube mit Verdunstungskühlung oder die Technikzentrale auf dem Gründach zu schützen.",
+  "passt_zu": [
+   "P-001",
+   "P-003",
+   "P-005"
+  ],
+  "url": "https://www.openinnovation.regione.lombardia.it/it/file/7471/62d3de68/Bando+Brevetti+2023_aggiornato+13+11+2025.pdf",
+  "quelle": "Regione Lombardia, Open Innovation (Ausschreibungstext und Dekrete DDS 13165/2025, 3621/2026, 8322/2026)",
+  "geprueft": "2027-01-01",
+  "en": {
+   "titel": "Brevetti 2023 – grant for European and international patents",
+   "programm": "Lombardy Region, ERDF Regional Programme 2021–2027 (Brevetti 2023 measure)",
+   "ebene": "Lombardy Region",
+   "frist": "Rolling submission until 25 February 2027 (12 noon) or until funds are exhausted",
+   "wer": "Small and medium-sized enterprises (registered and active in the Companies Register) and self-employed professionals with a VAT number, each with a registered office or operating site in Lombardy",
+   "text": "Lump-sum grant for new European or international patent applications or the extension of an Italian application to the EPO or WIPO. Suits protecting innovations such as the acoustic enclosure with evaporative cooling or the plant room on the green roof."
+  }
+ },
+ {
+  "titel": "Eurostars Call 12 – internationale F&E-Projekte von KMU",
+  "programm": "Eurostars (Eureka / Europäische Partnerschaft für innovative KMU); in Italien MUR und MIMIT, in Deutschland DLR",
+  "ebene": "EU",
+  "frist": "Geöffnet seit 17. Dezember 2026, Einreichung bis 4. März 2027 (14 Uhr Brüsseler Zeit)",
+  "frist_datum": "2027-03-04",
+  "wer": "Konsortium unter Führung eines innovativen KMU aus einem Eurostars-Land, mindestens zwei unabhängige Partner aus mindestens zwei Eurostars-Ländern (einer davon aus der EU oder einem assoziierten Land); KMU tragen mindestens 50 % des Budgets",
+  "text": "Fördert marktnahe Forschung und Entwicklung von KMU mit internationalen Partnern über höchstens 36 Monate; die Förderung richtet sich nach den Regeln jedes Landes. Passt für ein deutsch-italienisches Projekt zu Schallhauben mit gemessenen Kennwerten oder mit Verdunstungskühlung.",
+  "passt_zu": [
+   "P-001",
+   "P-003"
+  ],
+  "url": "https://tu-dresden.de/forschung-transfer/services-fuer-forschende/european-project-center/news/eurostars-startet-mit-erstem-call-in-2027",
+  "quelle": "TU Dresden, European Project Center; Hezelburcht; euacc.ai",
+  "geprueft": "2027-01-01",
+  "en": {
+   "titel": "Eurostars Call 12 – international R&D projects by SMEs",
+   "programm": "Eurostars (Eureka / European Partnership on Innovative SMEs); in Italy MUR and MIMIT, in Germany DLR",
+   "ebene": "EU",
+   "frist": "Open since 17 December 2026, deadline 4 March 2027 (2 pm Brussels time)",
+   "wer": "Consortium led by an innovative SME from a Eurostars country, at least two independent partners from at least two Eurostars countries (one of them from the EU or an associated country); SMEs must account for at least 50% of the budget",
+   "text": "Funds near-market research and development by SMEs with international partners for up to 36 months; funding follows each country's national rules. Suits a German–Italian project on acoustic enclosures with measured performance data or with evaporative cooling."
   }
  }
 ]
