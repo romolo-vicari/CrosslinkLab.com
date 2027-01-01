@@ -208,5 +208,31 @@
    "text": "Riga Technical University carbonated fines from demolition concrete; mass rose by about 3 %, but the degree of carbonation remained low. At 20 % cement replacement flexural strength rose, while at 7–13 % compressive strength fell.",
    "synergie": "Idea: Make foundations and plinths for acoustic enclosures from carbonated recycled concrete and report the bound CO₂ in the life-cycle balance."
   }
+ },
+ {
+  "feld": "co2",
+  "typ": "Regulierung",
+  "titel": "EU-Kreislaufwirtschaftsgesetz: Pflicht-Audits vor Abriss und Sanierung",
+  "text": "Die EU-Kommission schlägt mit dem Circular Economy Act digitale Pflicht-Audits vor größeren Abriss- und Sanierungsvorhaben vor; Bau und Abbruch verursachen rund 40 % des EU-Abfalls. Noch ein Vorschlag: Parlament und Rat müssen zustimmen.",
+  "trl": "–",
+  "quelle": "Europäische Kommission",
+  "url": "https://commission.europa.eu/news-and-media/news/stronger-circular-economy-more-resource-independent-europe-2026-12-15_en",
+  "datum": "Dezember 2026",
+  "synergie": "Idee: Rückbau-Audits um Einhausungen und Schallschutzbauteile erweitern, damit Metalle und Absorber sortenrein zurückgewonnen werden.",
+  "synergie_feld": "schall",
+  "querschnitt": [
+   "Kreislauf"
+  ],
+  "orte_fix": [
+   "quartier",
+   "rechenzentrum"
+  ],
+  "region": "europa",
+  "hinzugefuegt": "2027-01-01",
+  "en": {
+   "titel": "EU Circular Economy Act: mandatory audits before demolition and renovation",
+   "text": "With the Circular Economy Act, the European Commission proposes mandatory digital audits ahead of larger demolition and renovation projects; construction and demolition account for around 40% of EU waste. Still a proposal: Parliament and Council must agree.",
+   "synergie": "Idea: Extend demolition audits to enclosures and noise-control components so that metals and absorbers can be recovered by material type."
+  }
  }
 ]
